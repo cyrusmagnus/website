@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: veldt
+slug: veldt
 title: Veldt
 headline: Made for the long way round
 summary: "A season-long campaign for an outdoor apparel brand, shot across three deserts with one rule: the person is always small and the orange is always loud."
@@ -35,6 +38,7 @@ credits:
     name: Yuki Tanabe
 featured: true
 order: 5
+draft: true
 ---
 
 ## The brief

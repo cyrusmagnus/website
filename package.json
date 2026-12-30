@@ -27,11 +27,13 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "release:check": "npm run check && npm run build && npm run format:check",
+    "check:production-origin": "node --experimental-strip-types scripts/check-production-origin.mjs",
+    "release:check": "pnpm run check && pnpm run build && pnpm run format:check && pnpm run check:production-origin",
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",

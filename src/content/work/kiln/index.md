@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: kiln
+slug: kiln
 title: Kiln
 headline: A shop that feels hand-thrown
 summary: An online shop and launch campaign for a Brooklyn ceramics studio, where every glaze is shot in hard sunlight on a single, unmissable yellow.
@@ -32,6 +35,7 @@ credits:
 website: "#"
 featured: true
 order: 4
+draft: true
 ---
 
 ## The brief

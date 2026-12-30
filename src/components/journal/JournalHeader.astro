@@ -1,20 +1,29 @@
 ---
-import { journalCategories, journalCategoryKeys, type JournalCategory } from "@/config/journal";
+import type { JournalCategory } from "@/config/journal";
+import { getUiText } from "@/i18n/utils";
 import { noOrphan } from "@/lib/format";
 import { journalCategoryHref } from "@/lib/journal";
+import type { Locale } from "@/lib/i18n";
 
 interface Props {
   title: string;
   lead: string;
   current?: JournalCategory;
+  locale?: Locale;
+  availableCategories?: JournalCategory[];
 }
 
-const { title, lead, current } = Astro.props;
+const { title, lead, current, locale = "en", availableCategories = [] } = Astro.props;
+const categoryLabelKeys = {
+  process: "journal.categories.process",
+  craft: "journal.categories.craft",
+  studio: "journal.categories.studio",
+} as const;
 const tabs = [
-  { label: "All", href: "/journal/", active: !current },
-  ...journalCategoryKeys.map((key) => ({
-    label: journalCategories[key].label,
-    href: journalCategoryHref(key),
+  { label: getUiText(locale, "common.all"), href: locale === "ru" ? "/ru/journal/" : "/journal/", active: !current },
+  ...availableCategories.map((key) => ({
+    label: getUiText(locale, categoryLabelKeys[key]),
+    href: locale === "ru" ? `/ru/journal/category/${key}/` : journalCategoryHref(key),
     active: key === current,
   })),
 ];
@@ -26,19 +35,21 @@ const tabs = [
   </h1>
   <div class="rise mt-10 flex flex-wrap items-end justify-between gap-6" style="--i:3">
     <p class="lead max-w-[46ch]">{noOrphan(lead)}</p>
-    <nav aria-label="Journal categories">
-      <ul class="flex flex-wrap gap-2">
-        {
-          tabs.map((tab) => (
-            <li>
-              <a href={tab.href} class="chip tab" aria-current={tab.active ? "page" : undefined}>
-                {tab.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    {availableCategories.length > 0 && (
+      <nav aria-label={getUiText(locale, "a11y.journalCategories")}>
+        <ul class="flex flex-wrap gap-2">
+          {
+            tabs.map((tab) => (
+              <li>
+                <a href={tab.href} class="chip tab" aria-current={tab.active ? "page" : undefined}>
+                  {tab.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    )}
   </div>
 </section>
 

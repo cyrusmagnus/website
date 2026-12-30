@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: juniper
+slug: juniper
 title: Juniper
 headline: Botanicals, served bright
 summary: Identity and packaging for an alcohol-free botanical aperitif from Oslo, built around one luminous green and the way it catches the light in a glass.
@@ -31,6 +34,7 @@ credits:
     name: Yuki Tanabe
 featured: false
 order: 7
+draft: true
 ---
 
 ## The brief

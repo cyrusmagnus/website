@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from "astro";
+import WorkDetailPage from "@/pages/work/[slug].astro";
+import { getWork, nextWork, workRouteManifest, type Work } from "@/lib/work";
+
+export const getStaticPaths = (async () => {
+  const [work, englishWork] = await Promise.all([getWork("ru"), getWork("en")]);
+  const allWork = [...englishWork, ...work];
+  workRouteManifest(allWork);
+  return work.map((item) => ({
+    params: { slug: item.data.slug },
+    props: { item, next: nextWork(work, item), allWork },
+  }));
+}) satisfies GetStaticPaths;
+
+const { item, next, allWork } = Astro.props as { item: Work; next: Work; allWork: Work[] };
+---
+
+<WorkDetailPage item={item} next={next} allWork={allWork} />

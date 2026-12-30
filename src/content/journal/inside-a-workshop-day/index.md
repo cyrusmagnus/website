@@ -1,9 +1,13 @@
 ---
+locale: en
+translationKey: workshop-day
+slug: inside-a-workshop-day
 title: Inside a workshop day
 description: What actually happens on the first day of a Lucenta project, from the first coffee to the one sentence everyone signs off on.
 date: 2026-06-18
 category: studio
 authors: [lena-brandt]
+draft: true
 cover: ./cover.jpg
 coverAlt: A studio table covered in printed mood boards, colour chips and cut paper shapes
 ---

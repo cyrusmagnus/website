@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: lumio
+slug: lumio
 title: Lumio
 headline: Light, sold in the dark
 summary: A website and refreshed identity for a Copenhagen lighting studio, designed so every lamp is shown doing the one thing it was made for.
@@ -38,6 +41,7 @@ credits:
 website: "#"
 featured: true
 order: 2
+draft: true
 ---
 
 ## The brief

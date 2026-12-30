@@ -1,94 +1,135 @@
 import type { Discipline } from "@/config/work";
+import type { Locale } from "@/lib/i18n";
 
 export interface Service {
-  /** Matches a discipline, so the service can link to the work it produced. */
+  /** Matches a discipline for optional related-work links. */
   key: Discipline;
   title: string;
-  /** One line on the homepage list. */
   summary: string;
-  /** A paragraph on the services page. */
   description: string;
   deliverables: string[];
-  /** The project whose cover floats beside this service on hover. */
   project: string;
 }
 
-export const services: Service[] = [
-  {
-    key: "identity",
-    title: "Brand identity",
-    summary: "Names, marks, type, colour and the rules that hold them together.",
+/** No specific services or deliverables have been approved for publication yet. */
+export const services: Service[] = [];
+
+interface ExpertiseArea {
+  id: string;
+  title: string;
+  description: string;
+  topicsLabel: string;
+  topics: readonly string[];
+}
+
+export const expertiseCopy = {
+  en: {
+    title: "SEO Expertise",
     description:
-      "We start with what a company believes and end with a system anyone on the team can use: a mark that works at sixteen pixels, a palette with a point of view, a typeface that sounds like the founders talking. Every identity ships with guidelines people actually open.",
-    deliverables: [
-      "Strategy and positioning",
-      "Naming",
-      "Logo and marque",
-      "Typography and colour",
-      "Brand guidelines",
-      "Launch toolkit",
+      "SEO expertise of Nikita Kiryasov: technical SEO, search analytics, and website optimization.",
+    heading: "SEO Expertise",
+    intro: "Professional areas of focus in search engine optimization.",
+    areas: [
+      {
+        id: "technical-seo",
+        title: "Technical SEO",
+        description:
+          "Technical SEO covers the site foundations that affect how search engines discover, crawl, and understand pages.",
+        topicsLabel: "Focus areas",
+        topics: [
+          "Indexing and crawling",
+          "Site architecture",
+          "Canonical and hreflang",
+          "Redirects",
+          "Technical audits",
+        ],
+      },
+      {
+        id: "search-analytics",
+        title: "Search Analytics",
+        description:
+          "Search analytics brings together search and website data to understand organic traffic and monitor search visibility.",
+        topicsLabel: "Focus areas",
+        topics: [
+          "Google Search Console",
+          "GA4 and Yandex Metrica",
+          "Organic search traffic analysis",
+          "Visibility and ranking monitoring",
+        ],
+      },
+      {
+        id: "website-optimization",
+        title: "Website Optimization",
+        description:
+          "Website optimization connects search intent with useful landing-page structure, on-page elements, content, and internal links.",
+        topicsLabel: "Focus areas",
+        topics: [
+          "Keyword research and semantic core",
+          "Landing-page structure",
+          "On-page SEO",
+          "Content",
+          "Internal linking",
+        ],
+      },
     ],
-    project: "halden",
   },
-  {
-    key: "digital",
-    title: "Digital",
-    summary: "Websites and online shops built to be looked at, then used.",
+  ru: {
+    title: "SEO-компетенции",
     description:
-      "Sites that load fast, read well and still feel like an event. We design and build in the same room, so motion, type and content decisions are made with the code open. We hand over a CMS your team can run without calling us.",
-    deliverables: [
-      "UX and content design",
-      "Art direction",
-      "Web design",
-      "Front-end development",
-      "E-commerce",
-      "CMS and handover",
+      "Профессиональные направления Никиты Кирясова в SEO: техническое SEO, поисковая аналитика и оптимизация сайтов.",
+    heading: "SEO-компетенции",
+    intro: "Профессиональные направления в поисковой оптимизации.",
+    areas: [
+      {
+        id: "technical-seo",
+        title: "Техническое SEO",
+        description:
+          "Техническое SEO охватывает основы сайта, от которых зависит, как поисковые системы находят, сканируют и понимают страницы.",
+        topicsLabel: "Основные темы",
+        topics: [
+          "Индексация и сканирование",
+          "Архитектура сайта",
+          "Canonical и hreflang",
+          "Редиректы",
+          "Технический аудит",
+        ],
+      },
+      {
+        id: "search-analytics",
+        title: "Поисковая аналитика",
+        description:
+          "Поисковая аналитика объединяет данные поиска и сайта, чтобы изучать органический трафик и отслеживать видимость в поиске.",
+        topicsLabel: "Основные темы",
+        topics: [
+          "Google Search Console",
+          "GA4 и Яндекс Метрика",
+          "Анализ поискового трафика",
+          "Мониторинг видимости и позиций",
+        ],
+      },
+      {
+        id: "website-optimization",
+        title: "Оптимизация сайтов",
+        description:
+          "Оптимизация сайтов связывает поисковый спрос со структурой посадочных страниц, on-page SEO, контентом и внутренними ссылками.",
+        topicsLabel: "Основные темы",
+        topics: [
+          "Семантическое ядро",
+          "Структура посадочных страниц",
+          "On-page SEO",
+          "Контент",
+          "Внутренняя перелинковка",
+        ],
+      },
     ],
-    project: "lumio",
   },
+} satisfies Record<
+  Locale,
   {
-    key: "packaging",
-    title: "Packaging",
-    summary: "Boxes, bottles and bags that win the shelf from two metres away.",
-    description:
-      "Packaging is a brand's loudest moment. We design ranges that hold together as a family and stand alone as single objects, working with printers and converters from the first sketch so the finish on the shelf matches the render.",
-    deliverables: [
-      "Range architecture",
-      "Structural design",
-      "Labels and finishes",
-      "Print management",
-      "Photography direction",
-    ],
-    project: "kitebird",
-  },
-  {
-    key: "campaign",
-    title: "Campaign",
-    summary: "Art direction, photography and film for launches that travel.",
-    description:
-      "From one hero image to a season of content, we write the idea, cast it, shoot it and cut it for every format it will live in. One studio, one point of view, from the moodboard to the last six-second cut-down.",
-    deliverables: [
-      "Campaign concepts",
-      "Art direction",
-      "Photography",
-      "Motion and film",
-      "Social formats",
-    ],
-    project: "veldt",
-  },
-  {
-    key: "spatial",
-    title: "Spatial",
-    summary: "Restaurants, hotels and shops where the brand becomes a room.",
-    description:
-      "When a brand needs walls, we work with architects and fit-out teams on the parts guests touch: signage, wayfinding, menus, uniforms, the colour of the grout. The space should feel like the identity before anyone reads a word.",
-    deliverables: [
-      "Interior concepts",
-      "Signage and wayfinding",
-      "Menus and print",
-      "Uniforms and objects",
-      "Opening campaigns",
-    ],
-    project: "ostra",
-  },
-];
+    title: string;
+    description: string;
+    heading: string;
+    intro: string;
+    areas: readonly ExpertiseArea[];
+  }
+>;

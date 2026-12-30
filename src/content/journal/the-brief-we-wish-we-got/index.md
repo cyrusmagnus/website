@@ -1,4 +1,8 @@
 ---
+locale: en
+draft: true
+translationKey: useful-brief
+slug: the-brief-we-wish-we-got
 title: The brief we wish every client sent
 description: Six questions that make a design brief useful, and the ones that do not matter as much as you think.
 date: 2026-10-09

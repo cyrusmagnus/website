@@ -1,0 +1,23 @@
+---
+import JournalHeader from "@/components/journal/JournalHeader.astro";
+import { getUiText } from "@/i18n/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { journalPageCopy } from "@/config/journal";
+
+const locale = "ru" as const;
+const { title, description } = journalPageCopy.ru;
+const alternates = { en: "/journal/", ru: "/ru/journal/" } as const;
+---
+
+<BaseLayout
+  locale={locale}
+  alternates={alternates}
+  switcherFallbackKey="journal"
+  title={title}
+  description={description}
+>
+  <JournalHeader title={title} lead={description} locale={locale} availableCategories={[]} />
+  <div class="shell pb-[clamp(5rem,10vw,10rem)]">
+    <p class="lead">{getUiText(locale, "journal.nothingPublished")}</p>
+  </div>
+</BaseLayout>

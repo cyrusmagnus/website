@@ -9,7 +9,8 @@ interface Props {
 }
 
 const { work, eager = false, class: className } = Astro.props;
-const { title, headline, cover, coverAlt, disciplines, year, color } = work.data;
+const { title, headline, cover, coverAlt, disciplines, topics, year, color } = work.data;
+const focus = topics.length ? topics.join(", ") : disciplines.map(disciplineLabel).join(", ");
 ---
 
 <article class:list={["work-card group", className]} data-work-item data-disciplines={disciplines.join(" ")} style={`--tint:${color}`}>
@@ -32,7 +33,7 @@ const { title, headline, cover, coverAlt, disciplines, year, color } = work.data
         </h2>
         <p class="subhead mt-1.5 text-lg text-ink-2">{headline}</p>
       </div>
-      <p class="meta pt-1">{disciplines.map(disciplineLabel).join(", ")} · {year}</p>
+      <p class="meta pt-1">{focus} · {year}</p>
     </div>
   </a>
 </article>

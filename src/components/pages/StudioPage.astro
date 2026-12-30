@@ -1,0 +1,58 @@
+---
+import { profile } from "@/config/studio";
+import { routePathFor, siteRoutes } from "@/config/routes";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getWork } from "@/lib/work";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = profile[locale];
+const work = await getWork(locale);
+const alternates = {
+  en: routePathFor(siteRoutes, "about", "en"),
+  ru: routePathFor(siteRoutes, "about", "ru"),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  alternates={alternates}
+  showSiteDetails={false}
+  includeSiteSchema={false}
+>
+  <section class="shell pt-[calc(var(--header-h)+clamp(4rem,10vw,9rem))] pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="about-title">
+    <header class="max-w-[52rem]">
+      <p class="meta rise" style="--i:1">{copy.label}</p>
+      <h1 id="about-title" class="display display-xl mt-5" style="--i:2">
+        <span class="mask-line"><span>{copy.heading}</span></span>
+      </h1>
+      <p class="display display-md mt-8 text-mute" style="--i:3">{copy.name}</p>
+      <p class="lead mt-4">{copy.role}</p>
+    </header>
+
+    <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="areas-title">
+      <h2 id="areas-title" class="meta">{copy.areasTitle}</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {copy.areas.map((area) => <li class="display display-sm">{area}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="approach-title">
+      <h2 id="approach-title" class="meta">{copy.approachTitle}</h2>
+      <p class="lead mt-5 max-w-[48ch]">{copy.approach}</p>
+    </section>
+
+    <nav class="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap gap-x-8 gap-y-4" aria-label={copy.heading}>
+      <a class="link-under text-ink" href={routePathFor(siteRoutes, "expertise", locale)}>{copy.expertiseLink}</a>
+      {work.length > 0 && (
+        <a class="link-under text-ink" href={routePathFor(siteRoutes, "work", locale)}>{copy.workLink}</a>
+      )}
+    </nav>
+  </section>
+</BaseLayout>

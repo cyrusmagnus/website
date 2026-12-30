@@ -1,87 +1,98 @@
-import { siteConfig } from "@/config/site";
+import { siteSeoDefaults } from "@/config/site";
+import { getUiText } from "@/i18n/utils";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { entryHref, type Entry } from "@/lib/journal";
 import type { Person } from "@/lib/people";
 import { workHref, type Work } from "@/lib/work";
 
-const absolute = (path: string) => new URL(path, siteConfig.siteUrl).toString();
+const absolute = (path: string, origin: string) => new URL(path, origin).toString();
 
-const organization = {
-  "@type": "Organization",
-  "@id": absolute("/#organization"),
-  name: siteConfig.name,
-  legalName: siteConfig.legalName,
-  url: siteConfig.siteUrl,
-  logo: absolute("/favicon.svg"),
-  email: siteConfig.email,
-  sameAs: siteConfig.socials
-    .filter((social) => social.href.startsWith("http"))
-    .map((social) => social.href),
+const breadcrumbs = (items: { name: string; path: string }[], locale: Locale, origin: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: getUiText(locale, "nav.home"), path: "/" }, ...items].map(
+    (item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absolute(item.path, origin),
+    }),
+  ),
+});
+
+export const websiteSchema = (locale: Locale, origin?: string) => {
+  if (!origin) return undefined;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absolute("/#website", origin),
+    name: siteSeoDefaults[locale]?.title,
+    url: origin,
+    description: siteSeoDefaults[locale]?.description,
+    inLanguage: locale,
+  };
 };
 
-const breadcrumbs = (items: { name: string; path: string }[]) => ({
-  "@type": "BreadcrumbList",
-  itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.name,
-    item: absolute(item.path),
-  })),
-});
+export const workSchema = (
+  work: Work,
+  image: string,
+  locale: Locale,
+  origin?: string,
+  path = workHref(work, locale),
+) => {
+  if (!origin) return undefined;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: `${work.data.title}: ${work.data.headline}`,
+        description: work.data.summary,
+        image: absolute(image, origin),
+        dateCreated: String(work.data.year),
+        url: absolute(path, origin),
+        inLanguage: locale,
+      },
+      breadcrumbs(
+        [
+          { name: getUiText(locale, "nav.work"), path: "/work/" },
+          { name: work.data.title, path },
+        ],
+        locale,
+        origin,
+      ),
+    ],
+  };
+};
 
-export const websiteSchema = () => ({
-  "@context": "https://schema.org",
-  "@graph": [
-    organization,
-    {
-      "@type": "WebSite",
-      "@id": absolute("/#website"),
-      name: siteConfig.name,
-      url: siteConfig.siteUrl,
-      description: siteConfig.description,
-      inLanguage: siteConfig.language,
-      publisher: { "@id": absolute("/#organization") },
-    },
-  ],
-});
-
-export const workSchema = (work: Work, image: string) => ({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CreativeWork",
-      name: `${work.data.title}: ${work.data.headline}`,
-      description: work.data.summary,
-      image: absolute(image),
-      dateCreated: String(work.data.year),
-      url: absolute(workHref(work)),
-      creator: { "@id": absolute("/#organization") },
-    },
-    organization,
-    breadcrumbs([
-      { name: "Work", path: "/work/" },
-      { name: work.data.title, path: workHref(work) },
-    ]),
-  ],
-});
-
-export const articleSchema = (entry: Entry, authors: Person[], image?: string) => ({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      headline: entry.data.title,
-      description: entry.data.description,
-      image: image ? absolute(image) : undefined,
-      datePublished: entry.data.date.toISOString(),
-      dateModified: (entry.data.updated ?? entry.data.date).toISOString(),
-      author: authors.map((person) => ({ "@type": "Person", name: person.data.name })),
-      publisher: organization,
-      mainEntityOfPage: absolute(entryHref(entry)),
-      inLanguage: siteConfig.language,
-    },
-    breadcrumbs([
-      { name: "Journal", path: "/journal/" },
-      { name: entry.data.title, path: entryHref(entry) },
-    ]),
-  ],
-});
+export const articleSchema = (
+  entry: Entry,
+  _authors: Person[],
+  image: string | undefined,
+  locale: Locale,
+  origin?: string,
+) => {
+  if (!origin) return undefined;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: entry.data.title,
+        description: entry.data.description,
+        image: image ? absolute(image, origin) : undefined,
+        datePublished: entry.data.date.toISOString(),
+        dateModified: (entry.data.updated ?? entry.data.date).toISOString(),
+        mainEntityOfPage: absolute(entryHref(entry, locale), origin),
+        inLanguage: locale,
+      },
+      breadcrumbs(
+        [
+          { name: getUiText(locale, "nav.journal"), path: localizePath(locale, "/journal/") },
+          { name: entry.data.title, path: entryHref(entry, locale) },
+        ],
+        locale,
+        origin,
+      ),
+    ],
+  };
+};

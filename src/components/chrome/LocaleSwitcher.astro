@@ -1,0 +1,46 @@
+---
+import { getLocaleSwitchHref, siteRoutes, type SiteRouteKey } from "@/config/routes";
+import { getUiText } from "@/i18n/utils";
+import { LOCALES, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+  alternates?: Partial<Record<Locale, string>>;
+  fallbackKey?: SiteRouteKey;
+}
+
+const { locale, pathname, alternates, fallbackKey = "home" } = Astro.props;
+const languageLabelKey = {
+  en: "language.english",
+  ru: "language.russian",
+} as const;
+const alternatives = LOCALES.flatMap((targetLocale) => {
+  if (targetLocale === locale) return [];
+  const href = alternates?.[targetLocale] ?? getLocaleSwitchHref(siteRoutes, pathname, locale, targetLocale, fallbackKey);
+  return href ? [{ locale: targetLocale, href }] : [];
+});
+---
+
+{alternatives.length > 0 && (
+  <nav aria-label={getUiText(locale, "a11y.languageSwitcher")} class="flex items-center gap-1 text-sm font-medium">
+    <span
+      lang={locale}
+      aria-current="page"
+      aria-label={getUiText(locale, languageLabelKey[locale])}
+      class="px-1.5 py-1 underline decoration-2 underline-offset-4"
+    >
+      {locale.toUpperCase()}
+    </span>
+    {alternatives.map(({ locale: targetLocale, href }) => (
+      <a
+        href={href}
+        lang={targetLocale}
+        aria-label={getUiText(targetLocale, languageLabelKey[targetLocale])}
+        class="rounded-full px-1.5 py-1 transition-opacity hover:opacity-70"
+      >
+        {targetLocale.toUpperCase()}
+      </a>
+    ))}
+  </nav>
+)}

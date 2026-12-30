@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: halden
+slug: halden
 title: Halden
 headline: Roasted in daylight
 summary: A new identity and packaging range for a Lisbon roaster that only roasts in the morning, built around the one thing their customers already loved.
@@ -37,6 +40,7 @@ credits:
     name: Lucenta Studio
 featured: true
 order: 1
+draft: true
 ---
 
 ## The brief

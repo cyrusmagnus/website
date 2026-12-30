@@ -1,19 +1,79 @@
 ---
 import Button from "@/components/ui/Button.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteRoutes } from "@/config/routes";
+import { siteConfig } from "@/config/site";
+import { getUiText } from "@/i18n/utils";
+
+const pageCopy = [
+  {
+    locale: "en",
+    title: getUiText("en", "errors.notFoundTitle"),
+    description: getUiText("en", "errors.notFoundDescription"),
+    homeLabel: getUiText("en", "common.backHome"),
+    workLabel: getUiText("en", "common.seeWork"),
+    homePath: siteRoutes.home.en,
+    workPath: siteRoutes.work.en,
+    pageTitle: "Page not found",
+    metaDescription: "The page you were looking for has moved or never existed.",
+  },
+  {
+    locale: "ru",
+    title: getUiText("ru", "errors.notFoundTitle"),
+    description: getUiText("ru", "errors.notFoundDescription"),
+    homeLabel: getUiText("ru", "common.backHome"),
+    workLabel: getUiText("ru", "common.seeWork"),
+    homePath: siteRoutes.home.ru,
+    workPath: siteRoutes.work.ru,
+    pageTitle: "Страница не найдена",
+    metaDescription: "Запрошенная страница была перемещена или не существует.",
+  },
+] as const;
 ---
 
-<BaseLayout title="Page not found" description="The page you were looking for has moved or never existed." noindex>
+<BaseLayout title={pageCopy[0].pageTitle} description={pageCopy[0].metaDescription} noindex>
   <section class="shell flex min-h-svh flex-col justify-end pt-(--header-h) pb-[clamp(3rem,8vw,7rem)]">
-    <h1 class="display display-xxl">
-      <span class="mask-line" style="--i:1"><span>Lost the light.</span></span>
-    </h1>
-    <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--i:4">
-      <p class="lead max-w-[34ch]">This page has moved or never existed. The work is still where it always&nbsp;was.</p>
-      <div class="flex flex-wrap gap-3">
-        <Button href="/" label="Back home" />
-        <Button href="/work/" label="See the work" variant="ghost" arrow={false} />
-      </div>
-    </div>
+    {
+      pageCopy.map((copy, index) => (
+        <div
+          data-404-panel
+          data-locale={copy.locale}
+          data-page-title={copy.pageTitle}
+          data-site-name={siteConfig.name}
+          data-description={copy.metaDescription}
+          hidden={index !== 0}
+        >
+          <h1 class="display display-xxl">
+            <span class="mask-line" style="--i:1"><span>{copy.title}</span></span>
+          </h1>
+          <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--i:4">
+            <p class="lead max-w-[34ch]">{copy.description}</p>
+            <div class="flex flex-wrap gap-3">
+              <Button href={copy.homePath} label={copy.homeLabel} />
+              <Button href={copy.workPath} label={copy.workLabel} variant="ghost" arrow={false} />
+            </div>
+          </div>
+        </div>
+      ))
+    }
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const locale = /^\/ru(?:\/|$)/.test(window.location.pathname) ? "ru" : "en";
+    const panels = document.querySelectorAll("[data-404-panel]");
+    const activePanel = document.querySelector(`[data-404-panel][data-locale="${locale}"]`);
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.locale !== locale;
+    });
+
+    if (!activePanel) return;
+
+    document.documentElement.lang = locale;
+    document.title = `${activePanel.dataset.pageTitle} | ${activePanel.dataset.siteName}`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", activePanel.dataset.description ?? "");
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", locale === "ru" ? "ru_RU" : "en_US");
+  })();
+</script>

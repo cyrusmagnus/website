@@ -1,0 +1,30 @@
+---
+import Hero from "@/components/home/Hero.astro";
+import Manifesto from "@/components/home/Manifesto.astro";
+import { homeCopy } from "@/config/home";
+import { routePathFor, siteRoutes } from "@/config/routes";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = homeCopy[locale];
+const alternates = {
+  en: routePathFor(siteRoutes, "home", "en"),
+  ru: routePathFor(siteRoutes, "home", "ru"),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  alternates={alternates}
+  showSiteDetails={false}
+>
+  <Hero locale={locale} />
+  <Manifesto locale={locale} />
+</BaseLayout>

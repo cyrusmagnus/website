@@ -1,25 +1,59 @@
 ---
+import LocaleSwitcher from "@/components/chrome/LocaleSwitcher.astro";
 import Icon from "@/components/ui/Icon.astro";
 import Roll from "@/components/ui/Roll.astro";
-import { footerNavigation, legalNavigation, siteConfig } from "@/config/site";
+import { routePathFor, siteRoutes, type SiteRouteKey } from "@/config/routes";
+import { footerNavigation, legalNavigation, siteConfig, siteNames } from "@/config/site";
+import { getUiText } from "@/i18n/utils";
+import type { Locale } from "@/lib/i18n";
 import { outbound } from "@/lib/links";
 import { socialIcon } from "@/lib/socials";
 
+interface Props {
+  locale: Locale;
+  pathname: string;
+  alternates?: Partial<Record<Locale, string>>;
+  switcherFallbackKey?: SiteRouteKey;
+  showSiteDetails?: boolean;
+}
+
+const { locale, pathname, alternates, switcherFallbackKey = "home", showSiteDetails = true } = Astro.props;
+const contactHref = routePathFor(siteRoutes, "contact", locale);
+const footerColumns = footerNavigation
+  .map((column) => ({
+    title: getUiText(locale, column.titleKey),
+    links: column.links.flatMap((link) => {
+      const path = routePathFor(siteRoutes, link.route, locale);
+      if (!path) return [];
+      return [{
+        href: link.anchor ? `${path}#${link.anchor}` : path,
+        label: getUiText(locale, link.labelKey),
+      }];
+    }),
+  }))
+  .filter((column) => column.links.length > 0);
+const legalLinks = legalNavigation.flatMap((link) => {
+  const path = routePathFor(siteRoutes, link.route, locale);
+  if (!path) return [];
+  return [{ href: path, label: getUiText(locale, link.labelKey) }];
+});
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer on-ink">
   <div class="shell pt-[clamp(5rem,3rem+6vw,9rem)]">
-    <a href={siteConfig.action.href} class="footer-cta group flex items-center gap-[0.15em]">
-      <span class="display display-xl">Let's talk</span>
-      <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" class="size-[0.5em]" stroke={1.5} /></span>
-    </a>
+    {showSiteDetails && contactHref && (
+      <a href={contactHref} class="footer-cta group flex items-center gap-[0.15em]">
+        <span class="display display-xl">{getUiText(locale, "common.letsTalk")}</span>
+        <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" class="size-[0.5em]" stroke={1.5} /></span>
+      </a>
+    )}
 
     <div class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under">{siteConfig.email}</a>
+      {showSiteDetails && <div class="lg:col-span-4">
+        {siteConfig.email && <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under">{siteConfig.email}</a>}
         <p class="mt-5 max-w-sm text-mute">{siteConfig.summary}</p>
-        <ul class="mt-8 flex flex-wrap gap-2">
+        {siteConfig.socials.length > 0 && <ul class="mt-8 flex flex-wrap gap-2">
           {
             siteConfig.socials.map((social) => (
               <li>
@@ -29,10 +63,10 @@ const year = new Date().getFullYear();
               </li>
             ))
           }
-        </ul>
-      </div>
+        </ul>}
+      </div>}
       {
-        footerNavigation.map((column) => (
+        footerColumns.map((column) => (
           <nav aria-label={column.title} class="lg:col-span-2">
             <p class="meta">{column.title}</p>
             <ul class="mt-4 grid gap-2">
@@ -47,7 +81,7 @@ const year = new Date().getFullYear();
           </nav>
         ))
       }
-      <div class="grid gap-8 sm:grid-cols-2 lg:col-span-4">
+      {showSiteDetails && <div class="grid gap-8 sm:grid-cols-2 lg:col-span-4">
         {
           siteConfig.studios.map((studio) => (
             <div>
@@ -63,22 +97,23 @@ const year = new Date().getFullYear();
             </div>
           ))
         }
-      </div>
+      </div>}
     </div>
   </div>
 
   <div class="shell mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line py-6 text-sm text-mute">
-    <p>© {year} {siteConfig.legalName}.</p>
+    <p>© {year} {siteNames[locale]}.</p>
     <div class="flex items-center gap-6">
       {
-        legalNavigation.map((link) => (
+        legalLinks.map((link) => (
           <a href={link.href} class="link">
             {link.label}
           </a>
         ))
       }
+      <LocaleSwitcher locale={locale} pathname={pathname} alternates={alternates} fallbackKey={switcherFallbackKey} />
       <a href="#top" class="inline-flex items-center gap-1.5 text-ink">
-        <Roll text="Back to top" />
+        <Roll text={getUiText(locale, "common.backToTop")} />
         <Icon name="arrow-up" class="size-3.5" />
       </a>
     </div>

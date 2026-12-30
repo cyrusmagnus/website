@@ -5,40 +5,55 @@ import JournalHeader from "@/components/journal/JournalHeader.astro";
 import Pagination from "@/components/journal/Pagination.astro";
 import { journalCategories, journalCategoryKeys, journalPageSize } from "@/config/journal";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getUiText } from "@/i18n/utils";
 import { getJournal, journalCategoryHref } from "@/lib/journal";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const entries = await getJournal();
-  return journalCategoryKeys.flatMap((category) =>
-    paginate(
-      entries.filter((entry) => entry.data.category === category),
-      { params: { category }, props: { category }, pageSize: journalPageSize },
-    ),
+  const availableCategories = journalCategoryKeys.filter((category) =>
+    entries.some((entry) => entry.data.category === category),
   );
+  return availableCategories.flatMap((category) => {
+    const categoryEntries = entries.filter((entry) => entry.data.category === category);
+    return paginate(categoryEntries, {
+      params: { category },
+      props: { category, availableCategories },
+      pageSize: journalPageSize,
+    });
+  });
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { page, category } = Astro.props as Props;
-const { label, description } = journalCategories[category];
+const { page, category, availableCategories } = Astro.props as Props & {
+  availableCategories: (typeof journalCategoryKeys)[number][];
+};
+const locale = "en" as const;
+const { description } = journalCategories[category];
+const categoryLabelKeys = {
+  process: "journal.categories.process",
+  craft: "journal.categories.craft",
+  studio: "journal.categories.studio",
+} as const;
+const label = getUiText(locale, categoryLabelKeys[category]);
 ---
 
-<BaseLayout title={page.currentPage === 1 ? label : `${label}, page ${page.currentPage}`} description={description} prevUrl={page.url.prev} nextUrl={page.url.next}>
-  <JournalHeader title={label} lead={description} current={category} />
+<BaseLayout locale={locale} switcherFallbackKey="journal" title={page.currentPage === 1 ? `${label} — Insights` : `${label} — Insights, page ${page.currentPage}`} description={description} prevUrl={page.url.prev} nextUrl={page.url.next}>
+  <JournalHeader title={label} lead={description} current={category} locale={locale} availableCategories={availableCategories} />
   <div class="shell pb-[clamp(5rem,10vw,10rem)]">
     {
       page.data.length > 0 ? (
         <EntryGrid entries={page.data} />
       ) : (
         <p class="lead">
-          Nothing filed under {label.toLowerCase()} yet.{" "}
+          {getUiText(locale, "journal.emptyCategory")} {" "}
           <a href="/journal/" class="link-under text-ink">
-            See every entry
+            {getUiText(locale, "journal.allEntries")}
           </a>
           .
         </p>
       )
     }
-    <Pagination current={page.currentPage} last={page.lastPage} base={journalCategoryHref(category)} />
+    <Pagination current={page.currentPage} last={page.lastPage} base={journalCategoryHref(category)} locale={locale} />
   </div>
 </BaseLayout>

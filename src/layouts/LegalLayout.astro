@@ -1,6 +1,7 @@
 ---
-import { formatDate } from "@/lib/format";
+import { siteRoutes } from "@/config/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { localeFromPathname, type Locale } from "@/lib/i18n";
 
 /** The layout for the Markdown pages in `src/pages/legal`. */
 interface Props {
@@ -13,16 +14,25 @@ interface Props {
 }
 
 const { title, description, updated } = Astro.props.frontmatter;
+const locale: Locale = localeFromPathname(Astro.url.pathname) ?? "en";
+const dateLocale = locale === "ru" ? "ru-RU" : "en-GB";
+const formattedDate = new Intl.DateTimeFormat(dateLocale, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date(updated));
+const routeKey = Astro.url.pathname.includes("terms") ? "terms" : "privacy";
+const route = siteRoutes[routeKey];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} locale={locale} alternates={route}>
   <article class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))] pb-[clamp(5rem,10vw,9rem)]">
     <div class="mx-auto max-w-[44rem]">
       <header>
         <h1 class="display display-xl">
           <span class="mask-line" style="--i:1"><span>{title}</span></span>
         </h1>
-        <p class="meta rise mt-6" style="--i:2">Last updated <time datetime={updated}>{formatDate(new Date(updated))}</time></p>
+        <p class="meta rise mt-6" style="--i:2">{locale === "ru" ? "Обновлено" : "Last updated"} <time datetime={updated}>{formattedDate}</time></p>
       </header>
       <div class="prose mt-14">
         <slot />

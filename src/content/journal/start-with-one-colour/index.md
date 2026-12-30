@@ -1,4 +1,8 @@
 ---
+locale: en
+draft: true
+translationKey: single-colour
+slug: why-we-start-with-one-colour
 title: Why we start every identity with a single colour
 description: Before a logo, before a typeface, we pick one colour and defend it. Here is why that order works, and how we choose.
 date: 2026-10-28

@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: kitebird
+slug: kitebird
 title: Kitebird
 headline: Headphones with a sense of humour
 summary: Brand, packaging and a launch site for a headphone company that thinks listening should be fun, starting with a range in colours nobody else would ship.
@@ -33,6 +36,7 @@ credits:
     name: Tomás Reyes
 featured: false
 order: 8
+draft: true
 ---
 
 ## The brief

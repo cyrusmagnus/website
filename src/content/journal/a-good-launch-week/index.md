@@ -1,9 +1,13 @@
 ---
+locale: en
+translationKey: launch-week
+slug: what-a-good-launch-week
 title: What a good launch week looks like
 description: The website is live, the bags are on shelves, and now the real work begins. How we plan the seven days around a launch.
 date: 2026-08-26
 category: process
 authors: [jonah-pierce]
+draft: true
 cover: ./cover.jpg
 coverAlt: A lit match with a bright flame and a curl of smoke against black
 ---

@@ -1,28 +1,55 @@
 ---
+import LocaleSwitcher from "@/components/chrome/LocaleSwitcher.astro";
 import Logo from "@/components/ui/Logo.astro";
 import Roll from "@/components/ui/Roll.astro";
-import { navigation, siteConfig } from "@/config/site";
+import { routePathFor, siteRoutes, type SiteRouteKey } from "@/config/routes";
+import { navigation, siteNames } from "@/config/site";
+import { getUiText } from "@/i18n/utils";
+import type { Locale } from "@/lib/i18n";
 
 interface Props {
+  locale: Locale;
+  pathname: string;
+  alternates?: Partial<Record<Locale, string>>;
+  switcherFallbackKey?: SiteRouteKey;
   tone?: "light" | "dark";
   /** The bar's colour before the motion script reads what sits under it. */
   surface?: string;
+  showSiteDetails?: boolean;
 }
 
-const { tone = "light", surface } = Astro.props;
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const { locale, pathname, alternates, switcherFallbackKey = "home", tone = "light", surface, showSiteDetails = true } = Astro.props;
+const homeHref = routePathFor(siteRoutes, "home", locale);
+const contactHref = routePathFor(siteRoutes, "contact", locale);
+const links = navigation.flatMap((link) => {
+  const path = routePathFor(siteRoutes, link.route, locale);
+  if (!path) return [];
+  return [
+    {
+      href: link.anchor ? `${path}#${link.anchor}` : path,
+      label: getUiText(locale, link.labelKey),
+    },
+  ];
+});
+const isCurrent = (href: string) => {
+  const path = href.split("#", 1)[0];
+  return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(path);
+};
 ---
 
 <header class="site-header" data-header data-tone={tone} style={surface ? `--surface:${surface}` : undefined}>
   <div class="shell flex h-(--header-h) items-center justify-between gap-6">
-    <a href="/" class="relative z-10" aria-label={`${siteConfig.name}, home`}>
-      <Logo />
-    </a>
-    <nav aria-label="Main" class="hidden lg:block">
+    {homeHref ? (
+      <a href={homeHref} class="relative z-10" aria-label={`${siteNames[locale]}, ${getUiText(locale, "a11y.home")}`}>
+        <Logo locale={locale} />
+      </a>
+    ) : (
+      <span class="relative z-10"><Logo locale={locale} /></span>
+    )}
+    <nav aria-label={getUiText(locale, "a11y.mainNavigation")} class="hidden lg:block">
       <ul class="flex items-center gap-9 text-[0.975rem] font-medium">
         {
-          navigation.map((link) => (
+          links.map((link) => (
             <li>
               <a href={link.href} class="nav-link" aria-current={isCurrent(link.href) ? "page" : undefined}>
                 <Roll text={link.label} />
@@ -33,10 +60,13 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
       </ul>
     </nav>
     <div class="flex items-center gap-2">
-      <a href={siteConfig.action.href} class="header-cta hidden sm:inline-flex">
-        <Roll text={siteConfig.action.label} />
-      </a>
-      <button type="button" class="header-menu" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu" data-menu-open>
+      <div class="hidden lg:block"><LocaleSwitcher locale={locale} pathname={pathname} alternates={alternates} fallbackKey={switcherFallbackKey} /></div>
+      {showSiteDetails && contactHref && (
+        <a href={contactHref} class="header-cta hidden sm:inline-flex">
+          <Roll text={getUiText(locale, "common.startProject")} />
+        </a>
+      )}
+      <button type="button" class="header-menu" aria-label={getUiText(locale, "a11y.menu")} aria-haspopup="dialog" aria-controls="menu" data-menu-open>
         <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>

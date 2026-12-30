@@ -23,40 +23,43 @@ The favicon is [public/favicon.svg](./public/favicon.svg).
 
 ## Navigation
 
-The header reads `navigation` in [src/config/site.ts](./src/config/site.ts). It slides away while scrolling down and returns on the way up, and it reads what sits underneath it to choose light or dark text: images and dark or deep-coloured sections get light text, everything else dark. The bar is solid, in the colour of the section below it. A section can force a tone with `data-tone="light"` or `data-tone="dark"`. Below `64rem` the links move into a full-screen menu.
+The header reads `navigation` in [src/config/site.ts](./src/config/site.ts). Entries use semantic route keys from [src/config/routes.ts](./src/config/routes.ts) and UI dictionary keys; only paths present in the route table are rendered. Add a locale path to that table when its page exists. The header slides away while scrolling down and returns on the way up, and reads what sits underneath it to choose light or dark text: images and dark or deep-coloured sections get light text, everything else dark. The bar is solid, in the colour of the section below it. A section can force a tone with `data-tone="light"` or `data-tone="dark"`. Below `64rem` the links move into a full-screen menu.
 
-The footer columns are `footerNavigation`; its Services column lists every service from [src/config/services.ts](./src/config/services.ts). The links under the footer and at the top of the legal pages are `legalNavigation`.
+The footer columns are `footerNavigation`; the Expertise column links to the localized Expertise page. The links under the footer and at the top of the legal pages are `legalNavigation`. The language switcher uses only explicit paired paths or a configured locale home route; it stays hidden when neither exists.
 
 ## Work
 
 Each project is a folder in [src/content/work](./src/content/work) with an `index.md`, its `cover.jpg`, and any stills. The folder name is the id and the URL: `halden/` becomes `/work/halden/`. The body of `index.md` is the case study.
 
-| Field         | Notes                                                                                                              |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `title`       | The client's name, up to 24 characters. It is set very large, so shorter is better.                                |
-| `headline`    | The italic line under the name, up to 60 characters.                                                               |
-| `summary`     | 40 to 240 characters, used on the case study and as the meta description.                                          |
-| `disciplines` | One or more keys from [src/config/work.ts](./src/config/work.ts). They drive the filters on the work index.        |
-| `sector`      | A short label, such as "Coffee roaster".                                                                           |
-| `year`        | The year the project launched. The work index is sorted newest first.                                              |
-| `location`    | Optional.                                                                                                          |
-| `color`       | The project's own colour as a six-digit hex. It paints the case study header, the list hover and the dot on cards. |
-| `ink`         | `light` or `dark`: the text colour that reads best on `color`.                                                     |
-| `cover`       | A landscape image, at least 2000px wide.                                                                           |
-| `coverAlt`    | Describes the cover.                                                                                               |
-| `stills`      | A list of `{ src, alt }`. The first sits beside the testimonial (portrait works best); the rest run full width.    |
-| `results`     | Up to four `{ value, label }` figures.                                                                             |
-| `testimonial` | Optional `{ quote, name, role }`.                                                                                  |
-| `credits`     | A list of `{ role, name }`.                                                                                        |
-| `website`     | Optional link to the live project.                                                                                 |
-| `featured`    | Featured projects appear on the homepage, in `order`, up to `selectedWork.limit`.                                  |
-| `draft`       | Hidden from production builds.                                                                                     |
+| Field            | Notes                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `locale`         | `en` or `ru`; only entries with real content generate a detail route.                                              |
+| `translationKey` | Stable project identity shared by translations; never infer pairing from slug.                                     |
+| `slug`           | Language-specific lowercase URL slug; English remains `/work/[slug]/`, Russian uses `/ru/work/[slug]/`.            |
+| `title`          | The client's name, up to 24 characters. It is set very large, so shorter is better.                                |
+| `headline`       | The italic line under the name, up to 60 characters.                                                               |
+| `summary`        | 40 to 240 characters, used on the case study and as the meta description.                                          |
+| `disciplines`    | One or more keys from [src/config/work.ts](./src/config/work.ts). They drive the filters on the work index.        |
+| `sector`         | A short label, such as "Coffee roaster".                                                                           |
+| `year`           | The year the project launched. The work index is sorted newest first.                                              |
+| `location`       | Optional.                                                                                                          |
+| `color`          | The project's own colour as a six-digit hex. It paints the case study header, the list hover and the dot on cards. |
+| `ink`            | `light` or `dark`: the text colour that reads best on `color`.                                                     |
+| `cover`          | A landscape image, at least 2000px wide.                                                                           |
+| `coverAlt`       | Describes the cover.                                                                                               |
+| `stills`         | A list of `{ src, alt }`. The first sits beside the testimonial (portrait works best); the rest run full width.    |
+| `results`        | Up to four `{ value, label }` figures.                                                                             |
+| `testimonial`    | Optional `{ quote, name, role }`.                                                                                  |
+| `credits`        | A list of `{ role, name }`.                                                                                        |
+| `website`        | Optional link to the live project.                                                                                 |
+| `featured`       | Featured projects appear on the homepage, in `order`, up to `selectedWork.limit`.                                  |
+| `draft`          | Hidden from production builds.                                                                                     |
 
 The disciplines themselves are in [src/config/work.ts](./src/config/work.ts). Add, rename or remove keys there; a project that names a key that no longer exists fails the build.
 
 ## Services
 
-[src/config/services.ts](./src/config/services.ts) lists the services in order. Each has a `key` that matches a discipline (so the services page can list related work), a `title`, a short `summary` for the homepage, a longer `description`, a list of `deliverables`, and a `project`: the folder name of the project whose cover appears beside it on the services page and trails the cursor on the homepage list.
+[src/config/services.ts](./src/config/services.ts) contains the bilingual `expertiseCopy` used by `/services/` and `/ru/services/`: localized page metadata, three SEO areas, their descriptions, and topic lists. Topics describe areas of focus, not case-study evidence or promised deliverables. The legacy `services` collection is empty until specific services and deliverables are approved; the Expertise page does not render demo projects or work links.
 
 ## People
 
@@ -64,19 +67,19 @@ Each person is a folder in [src/content/people](./src/content/people) with an `i
 
 ## Journal
 
-Each entry is a folder in [src/content/journal](./src/content/journal) with an `index.md` or `index.mdx` and an optional cover. The frontmatter holds `title`, `description`, `date`, optional `updated`, a `category` from [src/config/journal.ts](./src/config/journal.ts), `authors` (people folder names, lead author first), `cover` and `coverAlt`, and optional `work` (project folder names, shown as cards under the entry). The `featured` entry leads the first page of the journal. Entries per page are set by `journalPageSize`.
+Each entry is a folder in [src/content/journal](./src/content/journal) with an `index.md` or `index.mdx` and an optional cover. The frontmatter holds `locale` (`en` or `ru`), stable `translationKey`, language-specific `slug`, `title`, `description`, `date`, optional `updated`, a `category` from [src/config/journal.ts](./src/config/journal.ts), `authors` (people folder names, lead author first), `cover` and `coverAlt`, optional `work` (project folder names, shown as cards under the entry), and `draft`. The `featured` entry leads the first page of its locale's journal. Entries per page are set by `journalPageSize`. English uses `/journal/[slug]/`; Russian uses `/ru/journal/[slug]/`. A Russian detail route is emitted only when a published Russian entry exists; translations pair by `translationKey`, not by slug.
 
 ## Pages
 
 - **Homepage**: the copy is in [src/config/home.ts](./src/config/home.ts). `hero.lines` are the lines of the headline, and `hero.capsuleLine` is the one that ends in the capsule of cycling project covers. `manifesto.text` is the paragraph that lights up word by word. `figures` are the counters, `testimonial` the quote under the client marquee.
 - **Studio**: [src/config/studio.ts](./src/config/studio.ts) holds the lead, story paragraphs, the four `approach` steps (also used on the services page), `recognition`, and the careers band. The two studio photographs are in [src/assets/studio](./src/assets/studio).
 - **Clients**: [src/config/clients.ts](./src/config/clients.ts) lists the logos in the homepage marquee and the studio grid. Each `logo` is the name of an SVG in [src/assets/clients](./src/assets/clients), drawn in `currentColor`.
-- **Contact**: [src/config/contact.ts](./src/config/contact.ts) holds the lead, the budget and timing options, the thank-you message, and the FAQ. The interest chips come from the services.
+- **Contact**: [src/config/contact.ts](./src/config/contact.ts) holds the lead, budget and timing options, and the English FAQ. The interest chips come from the services; Russian form labels/options use the locale copy in `src/config/localized-pages.ts`.
 - **Legal**: the privacy and terms pages are Markdown in [src/pages/legal](./src/pages/legal).
 
 ## Contact Form
 
-The form posts to `siteConfig.contact.action` once `siteConfig.contact.enabled` is `true` and `action` is set, using the `method` beside them. It works with Formspree, Basin, Netlify Forms or your own endpoint. Fields are `name`, `email`, `company`, `timing`, `interests` (repeated), `budget` and `message`. Until an endpoint is set, the form validates and shows its thank-you message without sending anything.
+The form posts to `siteConfig.contact.action` once `siteConfig.contact.enabled` is `true` and `action` is set, using the `method` beside them. It works with Formspree, Basin, Netlify Forms or your own endpoint. Fields are `name`, `email`, `company`, `timing`, `interests` (repeated), `budget` and `message`. Until an endpoint is configured, the submit control is disabled and no success message is shown. No data is sent or stored; the form fields and localized labels can still be inspected.
 
 ## Motion
 

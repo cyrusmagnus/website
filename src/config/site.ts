@@ -1,90 +1,103 @@
-import { services } from "@/config/services";
+import type { UiKey } from "@/i18n/utils";
+import type { SiteRouteKey } from "@/config/routes";
+import type { Locale } from "@/lib/i18n";
+import { resolveProductionOrigin } from "./site-origin.ts";
+
+const productionSiteUrl = resolveProductionOrigin(process.env.SITE_URL);
+
+export const localeMetadata = {
+  ru: { htmlLang: "ru", openGraphLocale: "ru_RU" },
+  en: { htmlLang: "en", openGraphLocale: "en_GB" },
+} satisfies Record<Locale, { htmlLang: string; openGraphLocale: string }>;
+
+export const siteNames = {
+  en: "Nikita Kiryasov",
+  ru: "Никита Кирясов",
+} satisfies Record<Locale, string>;
+
+export const publicIdentity = {
+  en: { name: siteNames.en, role: "SEO Specialist" },
+  ru: { name: siteNames.ru, role: "SEO-специалист" },
+} satisfies Record<Locale, { name: string; role: string }>;
 
 export const siteConfig = {
-  name: "Lucenta",
-  /** The company's full name, used in the footer and the legal line. */
-  legalName: "Lucenta Studio Ltd",
-  tagline: "Brand and digital design studio",
+  name: siteNames.en,
+  /** Legal entity details have not been provided. */
+  legalName: "",
+  tagline: publicIdentity.en.role,
   /** A sentence under the logo in the footer. */
-  summary:
-    "An independent design studio in Lisbon and New York, building brands, websites and packaging that are impossible to scroll past.",
-  title: "Lucenta - An Astro theme for design studios, agencies and portfolios",
-  description:
-    "Lucenta is an independent brand and digital design studio in Lisbon and New York. We make identities, websites, packaging and campaigns for companies that would rather be seen.",
-  siteUrl: "https://lucenta.xocoweb.workers.dev",
-  language: "en",
-  locale: "en_GB",
+  summary: "Personal SEO portfolio of Nikita Kiryasov, SEO Specialist.",
+  title: "Nikita Kiryasov — SEO Portfolio",
+  description: "SEO portfolio of Nikita Kiryasov, SEO Specialist.",
+  /** Approved production origin from SITE_URL; unset until the domain is selected. */
+  siteUrl: productionSiteUrl,
+  /** Existing unprefixed routes contain English copy until their locale migration. */
+  language: "en" as const,
   dateLocale: "en-GB",
-  socialImage: "/og-image.png",
-  email: "hello@example.com",
-  /** The call to action in the header, the menu and the footer. */
-  action: { label: "Start a project", href: "/contact/" },
+  /** No approved social-card image; omit image metadata until a neutral asset is prepared. */
+  socialImage: "",
+  email: "",
+  /** No public contact channel has been approved yet. */
+  action: { label: "Contact", href: "/contact/" },
   /** The short line beside the status dot in the header and hero. Leave empty to hide both. */
-  availability: "Booking projects for February 2027",
+  availability: "",
   /** The contact form. It stays disabled until `enabled` is true and `action` is set. */
   contact: {
     enabled: false,
     action: "",
     method: "post",
   },
-  studios: [
-    {
-      city: "Lisbon",
-      address: ["Rua das Flores 28", "1200-195 Lisboa"],
-      phone: "+351 000 000 000",
-      timeZone: "Europe/Lisbon",
-    },
-    {
-      city: "New York",
-      address: ["87 Kent Avenue", "Brooklyn, NY 11249"],
-      phone: "(123) 000-0100",
-      timeZone: "America/New_York",
-    },
-  ],
-  socials: [
-    { label: "Instagram", href: "#" },
-    { label: "Behance", href: "#" },
-    { label: "Dribbble", href: "#" },
-    { label: "LinkedIn", href: "#" },
-  ],
+  studios: [] as {
+    city: string;
+    address: string[];
+    phone: string;
+    timeZone: string;
+  }[],
+  socials: [] as { label: string; href: string }[],
+};
+
+export const siteSeoDefaults: Partial<Record<Locale, { title: string; description: string }>> = {
+  en: { title: siteConfig.title, description: siteConfig.description },
+  ru: {
+    title: "Никита Кирясов — SEO-портфолио",
+    description: "SEO-портфолио Никиты Кирясова, SEO-специалиста.",
+  },
 };
 
 export interface NavLink {
-  label: string;
-  href: string;
+  route: SiteRouteKey;
+  labelKey: UiKey;
+  anchor?: string;
 }
 
 export const navigation: NavLink[] = [
-  { label: "Work", href: "/work/" },
-  { label: "Services", href: "/services/" },
-  { label: "Studio", href: "/studio/" },
-  { label: "Journal", href: "/journal/" },
-  { label: "Contact", href: "/contact/" },
+  { route: "work", labelKey: "nav.work" },
+  { route: "expertise", labelKey: "nav.expertise" },
+  { route: "about", labelKey: "nav.about" },
+  { route: "journal", labelKey: "nav.journal" },
+  { route: "contact", labelKey: "nav.contact" },
 ];
 
 export interface NavColumn {
-  title: string;
+  titleKey: UiKey;
   links: NavLink[];
 }
 
 export const footerNavigation: NavColumn[] = [
   {
-    title: "Studio",
+    titleKey: "nav.about",
     links: [
-      { label: "Work", href: "/work/" },
-      { label: "Studio", href: "/studio/" },
-      { label: "Journal", href: "/journal/" },
-      { label: "Contact", href: "/contact/" },
+      { route: "work", labelKey: "nav.work" },
+      { route: "about", labelKey: "nav.about" },
+      { route: "journal", labelKey: "nav.journal" },
+      { route: "contact", labelKey: "nav.contact" },
     ],
   },
   {
-    title: "Services",
-    links: services.map((service) => ({ label: service.title, href: `/services/#${service.key}` })),
+    titleKey: "nav.expertise",
+    links: [{ route: "expertise", labelKey: "nav.expertise" }],
   },
 ];
 
 /** The small links under the footer. */
-export const legalNavigation: NavLink[] = [
-  { label: "Privacy", href: "/legal/privacy/" },
-  { label: "Terms", href: "/legal/terms/" },
-];
+export const legalNavigation: NavLink[] = [];

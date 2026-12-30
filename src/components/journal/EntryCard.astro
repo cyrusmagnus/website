@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getUiText } from "@/i18n/utils";
 import { formatShortDate } from "@/lib/format";
 import { entryHref, journalCategoryLabel, type Entry } from "@/lib/journal";
 
@@ -11,11 +12,11 @@ interface Props {
 }
 
 const { entry, wide = false, class: className } = Astro.props;
-const { title, description, cover, coverAlt, category, date } = entry.data;
+const { title, description, cover, coverAlt, category, date, locale } = entry.data;
 ---
 
 <article class:list={["entry reveal group", wide && "entry-wide", className]}>
-  <a href={entryHref(entry)} class="entry-link">
+  <a href={entryHref(entry, locale)} class="entry-link">
     {
       cover && (
         <div class="media entry-media">
@@ -31,9 +32,12 @@ const { title, description, cover, coverAlt, category, date } = entry.data;
     }
     <div class="entry-body">
       <p class="meta flex items-center gap-3">
-        <span class="text-ink">{journalCategoryLabel(category)}</span>
+        <span class="text-ink">{journalCategoryLabel(category, locale)}</span>
         <span aria-hidden="true">·</span>
         <time datetime={date.toISOString()} >{formatShortDate(date)}</time>
+        {import.meta.env.DEV && entry.data.draft && (
+          <span class="chip chip-sm">{getUiText(locale, "journal.draftPreview")}</span>
+        )}
       </p>
       <h3 class:list={["mt-3", wide ? "display display-md" : "entry-title"]}>
         <span class="link">{title}</span>

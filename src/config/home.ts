@@ -1,11 +1,29 @@
-/** Homepage copy. */
-export const hero = {
-  lines: ["We make brands", "impossible", "to scroll past."],
-  /** The line that ends in the capsule of cycling project covers. */
-  capsuleLine: 1,
-  intro:
-    "Lucenta is an independent design studio for companies that would rather be seen. Identity, digital, packaging and campaigns, made by one small team in Lisbon and New York.",
-};
+/** Approved homepage copy for the personal SEO portfolio. */
+export const homeCopy = {
+  en: {
+    name: "Nikita Kiryasov",
+    role: "SEO Specialist",
+    intro: "Technical SEO, search analytics, and website optimization.",
+    focusTitle: "Areas of focus",
+    focusText: "Technical SEO · Search analytics · Website optimization",
+    pendingWork:
+      "Case studies and articles will be added when their content is ready for publication.",
+    title: "Nikita Kiryasov — SEO Portfolio",
+    description:
+      "The personal SEO portfolio of Nikita Kiryasov, SEO Specialist, focused on technical SEO, search analytics, and website optimization.",
+  },
+  ru: {
+    name: "Никита Кирясов",
+    role: "SEO-специалист",
+    intro: "Техническое SEO, поисковая аналитика и оптимизация сайтов.",
+    focusTitle: "Профессиональные направления",
+    focusText: "Техническое SEO · Поисковая аналитика · Оптимизация сайтов",
+    pendingWork: "Кейсы и статьи появятся после подготовки материалов к публикации.",
+    title: "Никита Кирясов — SEO-портфолио",
+    description:
+      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика и оптимизация сайтов.",
+  },
+} as const;
 
 export const selectedWork = {
   title: "Recent projects",

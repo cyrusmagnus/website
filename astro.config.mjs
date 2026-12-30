@@ -6,11 +6,19 @@ import tailwindcss from "@tailwindcss/vite";
 import { siteConfig } from "./src/config/site.ts";
 
 export default defineConfig({
-  site: siteConfig.siteUrl,
+  ...(siteConfig.siteUrl ? { site: siteConfig.siteUrl } : {}),
   trailingSlash: "always",
+  i18n: {
+    locales: ["en", "ru"],
+    defaultLocale: "en",
+    routing: { prefixDefaultLocale: false },
+  },
   /* Class scoping lets a component's styles reach child components it passes `class` to. */
   scopedStyleStrategy: "class",
-  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("rss.xml") })],
+  integrations: [
+    mdx(),
+    ...(siteConfig.siteUrl ? [sitemap({ filter: (page) => !page.endsWith("rss.xml") })] : []),
+  ],
   markdown: {
     shikiConfig: { theme: "github-dark-default" },
   },

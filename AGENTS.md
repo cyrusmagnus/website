@@ -1,5 +1,9 @@
 # Astro Website Agent Guide
 
+## Обязательное использование Ponytail skills
+
+Для каждой задачи по написанию, исправлению, рефакторингу, проверке кода или выбору зависимостей обязательно применяй skill `ponytail` до начала работы. Прочитай его файл `C:\Users\admin\.pi\agent\git\github.com\DietrichGebert\ponytail\skills\ponytail\SKILL.md` и следуй его указаниям; уровень по умолчанию — `full`. Для специализированных задач дополнительно используй подходящий Ponytail skill (например, `ponytail-review` для ревью, `ponytail-audit` для аудита репозитория, `ponytail-debt` для списка shortcut-комментариев). Не применяй Ponytail к простым вопросам, не связанным с кодингом.
+
 ## Scope and priorities
 
 These instructions apply to the entire repository unless a more specific

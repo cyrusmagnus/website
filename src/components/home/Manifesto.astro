@@ -1,31 +1,24 @@
 ---
-import Button from "@/components/ui/Button.astro";
-import { figures, manifesto } from "@/config/home";
+import { homeCopy } from "@/config/home";
+import type { Locale } from "@/lib/i18n";
 
-const words = manifesto.text.split(" ");
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = homeCopy[locale];
+const words = copy.focusText.split(" ");
 ---
 
-<section class="section" aria-label={manifesto.label}>
+<section class="section" aria-labelledby="focus-title">
   <div class="shell">
-    <p class="display manifesto max-w-[30ch]" data-words style={`--n:${words.length}`}>
+    <h2 id="focus-title" class="meta reveal">{copy.focusTitle}</h2>
+    <p class="display manifesto mt-8 max-w-[30ch]" data-words style={`--n:${words.length}`}>
       {words.map((word, index) => <span style={`--w:${index}`}>{`${word} `}</span>)}
     </p>
-    <Button href={manifesto.link.href} label={manifesto.link.label} class="reveal mt-12" />
+    <p class="mt-8 max-w-[48ch] text-mute">{copy.pendingWork}</p>
   </div>
-
-  <dl class="shell mt-[clamp(4rem,8vw,8rem)] grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
-    {
-      figures.map((figure) => (
-        <div class="reveal flex flex-col">
-          <dt class="meta">{figure.label}</dt>
-          <dd class="display display-lg mt-auto pt-4">
-            <span data-count={figure.value}>{figure.value}</span>
-            {figure.suffix}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
 </section>
 
 <style>

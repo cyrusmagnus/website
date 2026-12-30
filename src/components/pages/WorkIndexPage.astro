@@ -1,0 +1,161 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import WorkCard from "@/components/work/WorkCard.astro";
+import { localizedPages } from "@/config/localized-pages";
+import { routePathFor, siteRoutes } from "@/config/routes";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Locale } from "@/lib/i18n";
+import { disciplineCounts, disciplineLabel, getWork, workHref } from "@/lib/work";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const work = await getWork(locale);
+const filters = disciplineCounts(work);
+const isEnglish = locale === "en";
+const copy = localizedPages.ru.work;
+const selectedDiscipline = Astro.url.searchParams.get("discipline") ?? "all";
+const selectedLayout = Astro.url.searchParams.get("layout") === "list" ? "list" : "grid";
+const filteredWork = selectedDiscipline === "all" || !filters.some(({ key }) => key === selectedDiscipline)
+  ? work
+  : work.filter(({ data }) => data.disciplines.includes(selectedDiscipline as (typeof filters)[number]["key"]));
+const title = isEnglish ? "SEO Work" : "SEO-портфолио";
+const description = isEnglish
+  ? "SEO work by Nikita Kiryasov across technical SEO, search analytics, and website optimization."
+  : copy.description;
+const alternates = {
+  en: routePathFor(siteRoutes, "work", "en"),
+  ru: routePathFor(siteRoutes, "work", "ru"),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternates={alternates}
+  showSiteDetails={isEnglish}
+  includeSiteSchema={isEnglish}
+>
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>{isEnglish ? "SEO work" : copy.heading}</span></span>
+    </h1>
+    <p class="lead rise mt-8 max-w-[44ch]" style="--i:2">
+      {isEnglish
+        ? "Technical SEO, search analytics, and website optimization."
+        : "Техническое SEO, поисковая аналитика и оптимизация сайтов."}
+    </p>
+
+    {work.length > 0 && (
+      <form class="rise mt-12 flex flex-wrap items-center gap-3" action={Astro.url.pathname}>
+        <label class="meta" for="discipline">{isEnglish ? "Filter by discipline" : "По направлению"}</label>
+        <select class="chip" id="discipline" name="discipline" value={selectedDiscipline}>
+          <option value="all">{isEnglish ? "All work" : "Все проекты"} ({work.length})</option>
+          {filters.map(({ key, count }) => (
+            <option value={key} selected={selectedDiscipline === key}>
+              {disciplineLabel(key)} ({count})
+            </option>
+          ))}
+        </select>
+        <button class="chip" type="submit">{isEnglish ? "Apply" : "Показать"}</button>
+      </form>
+    )}
+  </section>
+
+  <section class="shell pt-10 pb-[clamp(5rem,10vw,10rem)]" aria-label={isEnglish ? "SEO work" : "SEO-проекты"}>
+    {work.length > 0 && (
+      <form class="mb-8 flex items-center gap-2" action={Astro.url.pathname}>
+        <input type="hidden" name="discipline" value={selectedDiscipline} />
+        <span class="meta">{isEnglish ? "Layout" : "Вид"}</span>
+        <button class="chip" type="submit" name="layout" value="grid" aria-pressed={selectedLayout === "grid"}>
+          {isEnglish ? "Grid" : "Сетка"}
+        </button>
+        <button class="chip" type="submit" name="layout" value="list" aria-pressed={selectedLayout === "list"}>
+          {isEnglish ? "List" : "Список"}
+        </button>
+      </form>
+    )}
+    {filteredWork.length > 0 ? (
+      <>
+        <div class="work-grid" hidden={selectedLayout !== "grid"}>
+          {filteredWork.map((item, index) => <WorkCard work={item} eager={index < 2} />)}
+        </div>
+        <ul class="work-list" hidden={selectedLayout !== "list"}>
+          {filteredWork.map((item) => (
+            <li class="work-row">
+              <a href={workHref(item)} class="work-row-link">
+                <span class="meta">{item.data.year}</span>
+                <span class="display display-md">{item.data.title}</span>
+                <span class="subhead hidden text-lg md:block">{item.data.headline}</span>
+                <span class="meta hidden lg:block">{item.data.disciplines.map(disciplineLabel).join(", ")}</span>
+                <Icon name="arrow-up-right" class="size-6 justify-self-end" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : work.length > 0 ? (
+      <p class="lead">{isEnglish ? "No work matches this discipline." : "По этому направлению проектов пока нет."}</p>
+    ) : (
+      <p class="lead max-w-[44ch]">
+        {isEnglish ? "There are no published SEO case studies yet." : "Опубликованных SEO-кейсов пока нет."}
+      </p>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .work-grid {
+    display: grid;
+    gap: clamp(3rem, 5vw, 5rem) clamp(1rem, 2vw, 2rem);
+  }
+
+  @media (min-width: 48rem) {
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .work-grid > :nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+
+    .work-grid > :nth-child(3n + 1) :global(.card-media) {
+      aspect-ratio: 21 / 10;
+    }
+
+    .work-grid > :nth-child(3n) {
+      margin-top: clamp(0rem, 8vw, 9rem);
+    }
+  }
+
+  .work-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .work-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .work-row-link {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 2.2vw, 2rem) 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .work-row-link {
+      grid-template-columns: 5rem 1.1fr 1fr auto;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .work-row-link {
+      grid-template-columns: 5rem 1.1fr 1fr 14rem auto;
+    }
+  }
+</style>

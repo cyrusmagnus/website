@@ -1,9 +1,13 @@
 ---
+locale: en
+translationKey: motion-first
+slug: designing-for-motion-first
 title: Designing for motion first
 description: Most brands now meet people on a screen that moves. We sketch how an identity behaves before we decide how it looks still.
 date: 2026-09-17
 category: craft
 authors: [lena-brandt]
+draft: true
 cover: ./cover.jpg
 coverAlt: A cobalt blue spinning top blurred with motion on a pale surface
 work: [lumio]

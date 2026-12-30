@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: ostra
+slug: ostra
 title: Ostra
 headline: A seafood bar in full colour
 summary: Name, identity and interiors for a twenty-seat oyster bar in Porto that wanted to feel like a party, not a fish market.
@@ -33,6 +36,7 @@ credits:
     name: Lena Brandt
 featured: true
 order: 3
+draft: true
 ---
 
 ## The brief

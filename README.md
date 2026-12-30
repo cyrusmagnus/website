@@ -63,17 +63,17 @@ Preview the production build locally:
 npm run preview
 ```
 
-Before shipping a change, run type checking, the production build, and the formatter check together:
+Before shipping a change, run type checking, the production build, formatter check, and production-origin validation together:
 
 ```bash
-npm run release:check
+pnpm run release:check
 ```
 
 ## Customization
 
 See [CUSTOMIZATION.md](./CUSTOMIZATION.md) for site settings, the logo, navigation, the work, people and journal collections, services, the homepage, studio and contact pages, the contact form, the motion attributes, and the theme's design tokens.
 
-Set `siteConfig.siteUrl` in [src/config/site.ts](./src/config/site.ts) before building: canonical URLs, share images, the sitemap, and the feed are all derived from it. The build is static, so any host that serves a directory works: `vercel.json` is included for Vercel and `wrangler.jsonc` for Cloudflare Workers, and Netlify, GitHub Pages, and object storage behind a CDN need no configuration beyond `npm run build`.
+Set `SITE_URL` to the confirmed production origin before a public release. It may remain unset for local work: `astro dev` uses the request origin (localhost by default), and a static build without `SITE_URL` omits canonical and absolute Open Graph URLs and does not generate a sitemap. Such non-release output may use localhost in feed/share links and must not be published. `pnpm run release:check` blocks release unless `SITE_URL` is a valid HTTPS origin. The build is static, so any host that serves a directory works: `vercel.json` is included for Vercel and `wrangler.jsonc` for Cloudflare Workers, and Netlify, GitHub Pages, and object storage behind a CDN need no configuration beyond `pnpm run build`.
 
 ## Content
 

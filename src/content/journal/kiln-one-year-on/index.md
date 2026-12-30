@@ -1,4 +1,8 @@
 ---
+locale: en
+draft: true
+translationKey: kiln-one-year-on
+slug: kiln-one-year-on
 title: Kiln, one year on
 description: A year after launching the Kiln shop, we went back to see what worked, what broke and what the studio changed without us.
 date: 2026-07-30

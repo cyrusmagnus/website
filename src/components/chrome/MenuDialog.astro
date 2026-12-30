@@ -1,27 +1,61 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import LocaleSwitcher from "@/components/chrome/LocaleSwitcher.astro";
 import Logo from "@/components/ui/Logo.astro";
-import { navigation, siteConfig } from "@/config/site";
+import { routePathFor, siteRoutes, type SiteRouteKey } from "@/config/routes";
+import { navigation, siteConfig, siteNames } from "@/config/site";
+import { getUiText } from "@/i18n/utils";
+import type { Locale } from "@/lib/i18n";
 import { outbound } from "@/lib/links";
 import { socialIcon } from "@/lib/socials";
 
-const path = Astro.url.pathname;
+interface Props {
+  locale: Locale;
+  pathname: string;
+  alternates?: Partial<Record<Locale, string>>;
+  switcherFallbackKey?: SiteRouteKey;
+  showSiteDetails?: boolean;
+}
+
+const { locale, pathname, alternates, switcherFallbackKey = "home", showSiteDetails = true } = Astro.props;
+const homeHref = routePathFor(siteRoutes, "home", locale);
+const links = navigation.flatMap((link) => {
+  const path = routePathFor(siteRoutes, link.route, locale);
+  if (!path) return [];
+  return [
+    {
+      href: link.anchor ? `${path}#${link.anchor}` : path,
+      label: getUiText(locale, link.labelKey),
+    },
+  ];
+});
+const isCurrent = (href: string) => {
+  const path = href.split("#", 1)[0];
+  return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(path);
+};
 ---
 
-<dialog id="menu" class="menu on-ink" aria-label="Menu">
+<dialog id="menu" class="menu on-ink" aria-label={getUiText(locale, "a11y.menu")}>
   <div class="shell flex min-h-full flex-col">
     <div class="flex h-(--header-h) items-center justify-between">
-      <a href="/" aria-label={`${siteConfig.name}, home`}><Logo /></a>
-      <button type="button" class="menu-close" aria-label="Close menu" data-menu-close>
+      <div class="flex items-center gap-5">
+        {homeHref ? (
+          <a href={homeHref} aria-label={`${siteNames[locale]}, ${getUiText(locale, "a11y.home")}`}><Logo locale={locale} /></a>
+        ) : (
+          <span><Logo locale={locale} /></span>
+        )}
+        <LocaleSwitcher locale={locale} pathname={pathname} alternates={alternates} fallbackKey={switcherFallbackKey} />
+      </div>
+      <button type="button" class="menu-close" aria-label={getUiText(locale, "a11y.closeMenu")} data-menu-close>
         <Icon name="x" class="size-7" stroke={1.5} />
       </button>
     </div>
-    <nav aria-label="Menu" class="flex-1 py-10">
+    <nav aria-label={getUiText(locale, "a11y.mainNavigation")} class="flex-1 py-10">
       <ul>
         {
-          navigation.map((link, index) => (
+          links.map((link, index) => (
             <li class="menu-item" style={`--i:${index}`}>
-              <a href={link.href} class="display menu-link" aria-current={path.startsWith(link.href) ? "page" : undefined}>
+              <a href={link.href} class="display menu-link" aria-current={isCurrent(link.href) ? "page" : undefined}>
                 <span class="meta">{String(index + 1).padStart(2, "0")}</span>
                 {link.label}
               </a>
@@ -30,9 +64,10 @@ const path = Astro.url.pathname;
         }
       </ul>
     </nav>
-    <div class="menu-foot grid gap-6 py-8 sm:grid-cols-2">
-      <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under justify-self-start">{siteConfig.email}</a>
-      <ul class="flex flex-wrap gap-3 sm:justify-end">
+    {showSiteDetails && (siteConfig.email || siteConfig.socials.length > 0) && (
+      <div class="menu-foot grid gap-6 py-8 sm:grid-cols-2">
+        {siteConfig.email && <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under justify-self-start">{siteConfig.email}</a>}
+        <ul class="flex flex-wrap gap-3 sm:justify-end">
         {
           siteConfig.socials.map((social) => (
             <li>
@@ -42,8 +77,9 @@ const path = Astro.url.pathname;
             </li>
           ))
         }
-      </ul>
-    </div>
+        </ul>
+      </div>
+    )}
   </div>
 </dialog>
 

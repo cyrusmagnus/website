@@ -1,15 +1,28 @@
+export const journalPageCopy = {
+  en: {
+    title: "Insights",
+    description:
+      "SEO notes and research on technical SEO, search analytics, website optimization, and SEO research.",
+  },
+  ru: {
+    title: "Материалы",
+    description:
+      "Заметки и исследования о техническом SEO, поисковой аналитике, оптимизации сайтов и SEO-исследованиях.",
+  },
+} as const;
+
 export const journalCategories = {
   process: {
-    label: "Process",
-    description: "How a project actually moves, from the first call to the launch week.",
+    label: "Methods",
+    description: "Notes on methods and how work moves through different stages.",
   },
   craft: {
-    label: "Craft",
-    description: "Practical notes on type, colour, motion and building things that last.",
+    label: "Practice",
+    description: "Practical notes on tools, techniques, and approaches.",
   },
   studio: {
-    label: "Studio",
-    description: "News, new people and life inside the two studios.",
+    label: "Field Notes",
+    description: "Observations and notes from day-to-day professional work.",
   },
 } as const;
 

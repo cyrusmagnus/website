@@ -3,24 +3,34 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { journalCategoryKeys } from "@/config/journal";
 import { disciplineKeys } from "@/config/work";
+import { workClaimSchema, workEvidenceTableSchema } from "@/lib/work-evidence-schema";
 
 /** Entries live in a folder each, so the folder name is the id that references use. */
 const folderId = ({ entry }: { entry: string }) => entry.replace(/\/index\.mdx?$/, "");
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a six-digit hex colour");
-
 /** One folder per project: `index.md`, the cover, and any stills it lists. */
 const work = defineCollection({
   loader: glob({ base: "./src/content/work", pattern: "*/index.{md,mdx}", generateId: folderId }),
   schema: ({ image }) =>
     z.object({
-      /** The client's name, set huge on cards and the project page. */
-      title: z.string().max(24),
-      /** The line under the name. */
-      headline: z.string().max(60),
+      /** Stable language and translation identity; localized entries may use different slugs. */
+      locale: z.enum(["en", "ru"]),
+      translationKey: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      /** Localized client name, also used as the case title. */
+      title: z.string().min(1).max(24),
+      /** Localized case headline and search description. */
+      headline: z.string().min(1).max(60),
       summary: z.string().min(40).max(240),
+      /** Existing site taxonomy; SEO topics can be supplied without changing its filters. */
       disciplines: z.array(z.enum(disciplineKeys)).min(1),
-      sector: z.string(),
+      topics: z.array(z.string().trim().min(1)).default([]),
+      /** Optional facts remain absent until confirmed; values are localized with this entry. */
+      sector: z.string().optional(),
+      market: z.string().optional(),
+      period: z.string().optional(),
+      role: z.string().optional(),
       year: z.number().int(),
       location: z.string().optional(),
       /** The project's own colour: the page header and the hover wash on cards. */
@@ -30,6 +40,32 @@ const work = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       stills: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      /** Static visual evidence; source URLs are intentionally not part of this public model. */
+      evidenceMedia: z
+        .array(
+          z
+            .object({
+              kind: z.enum(["diagram", "screenshot", "comparison"]),
+              image: image(),
+              alt: z.string().trim().min(1),
+              caption: z.string().trim().min(1),
+              description: z.string().trim().min(1),
+              table: workEvidenceTableSchema.optional(),
+            })
+            .superRefine((media, context) => {
+              if (media.kind === "comparison" && !media.table) {
+                context.addIssue({
+                  code: "custom",
+                  message: "Comparison media requires an accessible data table",
+                  path: ["table"],
+                });
+              }
+            }),
+        )
+        .default([]),
+      /** Status-labelled case statements; measured SEO results require traceable context. */
+      claims: z.array(workClaimSchema).default([]),
+      /** Legacy Lucenta demo data; retained until its dedicated removal task. */
       results: z
         .array(z.object({ value: z.string(), label: z.string() }))
         .max(4)
@@ -40,6 +76,7 @@ const work = defineCollection({
       /** Stacked on the homepage, by `order`. */
       featured: z.boolean().default(false),
       order: z.number().default(100),
+      /** Publication gate: drafts do not get production routes, feeds, or sitemap entries. */
       draft: z.boolean().default(false),
     }),
 });
@@ -70,6 +107,10 @@ const journal = defineCollection({
   schema: ({ image }) =>
     z
       .object({
+        /** Stable language and translation identity; localized entries may use different slugs. */
+        locale: z.enum(["en", "ru"]),
+        translationKey: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         title: z.string().max(110),
         description: z.string().min(40).max(220),
         date: z.coerce.date(),

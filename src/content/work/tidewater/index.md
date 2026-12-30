@@ -1,4 +1,7 @@
 ---
+locale: en
+translationKey: tidewater
+slug: tidewater
 title: Tidewater
 headline: A hotel that holds the light
 summary: Identity, signage and opening campaign for a fourteen-room hotel in a pink cubist building on the coast, built from the colours the walls already had.
@@ -29,6 +32,7 @@ credits:
     name: Nadia Kerr
 featured: false
 order: 6
+draft: true
 ---
 
 ## The brief
