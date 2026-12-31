@@ -14,18 +14,39 @@
 
 Пример проходит gate без публикации клиентских данных: неполные доказательства и неустановленный вклад/разрешения блокируют утверждение.
 
-## Кандидаты на отдельные кейсы
+## Pickles: подготовленные кейсы и следующие кандидаты
 
-| №   | Проект                    | Направления                                 | Рынок           | Состояние плана                                                          |
-| --- | ------------------------- | ------------------------------------------- | --------------- | ------------------------------------------------------------------------ |
-| 1   | Drivo                     | Не предоставлено                            | Не предоставлен | Кандидат; собрать факты и доказательства                                 |
-| 2   | Okko                      | Не предоставлено                            | Не предоставлен | Кандидат; собрать факты и доказательства                                 |
-| 3   | Frank Media               | Не предоставлено                            | Не предоставлен | Кандидат; собрать факты и доказательства                                 |
-| 4   | Frostix                   | Не предоставлено                            | Не предоставлен | Кандидат; собрать факты и доказательства                                 |
-| 5   | Soft Business Group (SBG) | B2B SEO, Technical SEO, International SEO   | Узбекистан      | Полный черновой план ниже; подтверждения и атрибуция требуют верификации |
-| 6   | Slabshop                  | E-commerce SEO, Technical SEO, SEO Strategy | Узбекистан      | Полный черновой план ниже; подтверждения и атрибуция требуют верификации |
+Три выбранных кейса — Flametree, Frostix GEO и Drivo GEO — добавлены в `src/content/work` на русском и английском языках. Все шесть локализованных записей имеют `draft: true`; правила публикации не менялись.
 
-Первые четыре проекта перечислены как кандидаты; никаких результатов или описаний для них этот документ не предполагает.
+### Следующие опубликованные SEO/GEO-кейсы Pickles
+
+Это редакционный список источников для следующих итераций, а не новые записи коллекции. Ссылки ведут на опубликованные кейсы Pickles; до отдельной адаптации не добавлять для них неподтверждённое персональное участие или результаты.
+
+| №   | Кейс               | Направление | Исходный кейс                                           |
+| --- | ------------------ | ----------- | ------------------------------------------------------- |
+| 1   | HADAT Cosmetics    | SEO         | [Pickles](https://pickles.team/cases/hadat)             |
+| 2   | СберУниверситет    | SEO         | [Pickles](https://pickles.team/cases/edtech-project)    |
+| 3   | Drivo              | SEO         | [Pickles](https://pickles.team/cases/drivoperformance)  |
+| 4   | BUREAU 01          | SEO         | [Pickles](https://pickles.team/cases/art)               |
+| 5   | EV8                | SEO         | [Pickles](https://pickles.team/cases/ev8)               |
+| 6   | Car2Sell           | SEO         | [Pickles](https://pickles.team/cases/car2sell)          |
+| 7   | United Elite Group | SEO         | [Pickles](https://pickles.team/cases/unitedelitegroup)  |
+| 8   | Logistics Orient   | SEO         | [Pickles](https://pickles.team/cases/logistics-project) |
+| 9   | Cryptus Academy    | SEO         | [Pickles](https://pickles.team/cases/cryptus)           |
+| 10  | Okko               | SEO         | [Pickles](https://pickles.team/cases/okko)              |
+| 11  | Frank Media        | SEO         | [Pickles](https://pickles.team/cases/frank-media)       |
+| 12  | Frank RG           | SEO         | [Pickles](https://pickles.team/cases/frank-rg)          |
+| 13  | Пироговый Дворик   | SEO         | [Pickles](https://pickles.team/cases/pirogov-dvorik)    |
+| 14  | HotelLab           | GEO         | [Pickles](https://pickles.team/cases/hotellab-geo)      |
+
+Dodo Brands и DMED на исходной странице были помечены как будущие кейсы без опубликованных страниц; в список опубликованных источников они не включены.
+
+### Другие внутренние кандидаты
+
+| Проект                    | Направления                                 | Рынок      | Состояние плана                                                          |
+| ------------------------- | ------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| Soft Business Group (SBG) | B2B SEO, Technical SEO, International SEO   | Узбекистан | Полный черновой план ниже; подтверждения и атрибуция требуют верификации |
+| Slabshop                  | E-commerce SEO, Technical SEO, SEO Strategy | Узбекистан | Полный черновой план ниже; подтверждения и атрибуция требуют верификации |
 
 ---
 

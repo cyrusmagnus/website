@@ -3,84 +3,60 @@ locale: en
 translationKey: frostix
 slug: frostix
 title: Frostix
-headline: Multilingual SEO and AI-search monitoring
-summary: An SEO case draft about Russian and German search demand for a German e-commerce site, catalog architecture, technical SEO, content, and separate AI-answer monitoring. Reported figures remain attributed to Pickles.
+headline: SEO and GEO for an online grocery store
+summary: "A Pickles team case for Frostix in Germany: Russian- and German-language search, technical and on-page SEO, AI-answer monitoring, and clearly attributed team results."
 disciplines: [digital]
-topics: [Multilingual SEO, Technical SEO, GEO]
-sector: E-commerce
+topics: [SEO, GEO, Multilingual SEO, Technical SEO]
+sector: Online grocery
 market: Germany · Russian- and German-language site
-period: 2026 (period cited in the published Pickles case)
-role: SEO workstream participant; exact individual attribution pending confirmation
+period: "2026"
+role: Pickles SEO-team participant; the source does not assign individual tasks or results
 year: 2026
 color: "#263447"
 ink: light
 cover: ./cover.webp
-coverAlt: Concept artwork of an e-commerce storefront with German and Russian language markers, representing multilingual SEO in Germany
+coverAlt: Concept artwork of an online grocery storefront with German and Russian language markers
 stills: []
 evidenceMedia: []
 claims:
-  - status: audit-finding
-    statement: The published Pickles case reports that 29% of 226 monitored SEO queries ranked in the top 10 on 2 July 2026. This is a sample-level snapshot, not a share of all site queries; the primary tracking export and detailed tracking settings are not available here.
-    metric: Share of monitored SEO queries ranking in the top 10
-    period: Snapshot on 2 July 2026; sample of 226 queries
-    sourceId: frostix-metric
+  - status: measured-seo-result
+    statement: Pickles reports that 29% of 226 monitored high-volume Russian- and German-language queries ranked in the top 10 on 2 July 2026.
+    metric: Share of monitored high-volume queries ranking in the top 10
+    period: 2 July 2026; 226 queries
+    sourceId: pickles-frostix-geo
+  - status: measured-seo-result
+    statement: Frostix appeared second or third in AI recommendations for key grocery searches in Germany; visibility was about 60% in a sample of about 300 prompts.
+    metric: AI-answer visibility in the reported prompt sample
+    period: Sample of about 300 commercial and informational prompts
+    sourceId: pickles-frostix-geo
+  - status: measured-seo-result
+    statement: From January through November 2026, Pickles tracked 1,962 ChatGPT-referred sessions and 61 orders attributed to ChatGPT.
+    metric: ChatGPT-referred sessions and ChatGPT-attributed orders
+    period: January–November 2026
+    sourceId: pickles-frostix-geo
 featured: false
 order: 100
 draft: true
 ---
 
-import { Image } from "astro:assets";
-import processImage from "./process-review.webp";
-import evidenceImage from "./evidence-review.webp";
+## Project and task
 
-## Context and project languages
+Frostix is an online grocery store serving Germany in Russian and German. The published case describes a mismatch between bilingual search demand and the catalog structure, alongside indexing and internal-linking issues and inconsistent brand signals. The task was to connect customer questions with the right category, product, and information pages, while addressing technical SEO and measuring AI-answer visibility separately from organic rankings.
 
-Frostix is an e-commerce case for the German market. The source describes a Russian- and German-language site. Those are the **site languages**; this portfolio case is published as an **English and Russian** pair. They are separate language contexts.
+## Work by the Pickles team
 
-## Search demand by language
+The team grouped Russian- and German-language searches by category and purchase intent, then connected that demand to catalog pages. A **42-point SEO, AEO, and GEO audit** became a roadmap covering speed, indexing, answer structure, structured data, external mentions, and AI-visibility monitoring. The team also worked on catalog navigation and internal links, aligned metadata with language and intent, improved category and product descriptions, and monitored indexing, rankings, and query performance.
 
-The published case describes clustering queries in Russian and German. Keeping the language groups distinct helps connect each language's demand with the site's relevant pages without implying that one translated keyword list or one set of results represents both audiences. The source pack does not provide the query lists or their coverage.
+## Nikita's participation
 
-## Categories, product pages and technical SEO
+Nikita participated in SEO projects with the Pickles team. The published case describes the team's work and does not assign these tasks or outcomes to individual specialists. The figures below are reported by Pickles, not presented as Nikita's personal KPIs.
 
-The documented team workstreams include indexing and catalog architecture, metadata, content and external mentions. These cover the relationship between category and product pages, the technical conditions for indexation, and on-page content. The available materials do not enumerate specific audit findings, page counts or individual production changes; none are invented here. Internal linking belongs to the architecture and discovery work, but the source does not document a page-level link audit or a verified release.
+## Team results reported by Pickles
 
-## Content optimization and external mentions
+- Frostix appeared **second or third** in AI recommendations for key searches about buying Russian groceries in Germany. Across about **300 commercial and informational prompts**, reported visibility reached about **60%**.
+- On **2 July 2026**, **29% of 226** tracked high-volume Russian- and German-language queries ranked in the top 10 in TopVisor. This is a snapshot of that query sample, not all searches relevant to the store.
+- From **January through November 2026**, the case reports **1,962 sessions from ChatGPT** and **61 orders attributed to ChatGPT**. In October, **341 sessions** led to **10 orders**; in November, **551 sessions** led to **20 orders**. Only orders attributed to ChatGPT are counted. A customer who discovers Frostix in ChatGPT and returns through Google may have the order attributed to Google instead.
 
-Content optimization and external mentions are named in the published case as areas of work. The source does not establish exact content deliverables, placements, authorship, or individual ownership. This draft therefore describes them as team workstreams rather than claiming that a particular page or mention was personally created or published.
+## Source
 
-## Multilingual SEO architecture and monitoring
-
-The source groups query clustering, indexation/catalog architecture, metadata and content with monitoring. For this draft, ordinary search monitoring and AI-answer monitoring are kept as separate measurement tracks. The case material does not identify a confirmed staging or production rollout for particular changes.
-
-<Image
-  src={processImage}
-  alt="Conceptual four-step workflow: Russian and German query clustering, catalog and indexation architecture, metadata and content, then separate search and AI-answer monitoring"
-  width={1400}
-  height={600}
-  widths={[600, 1000, 1400]}
-  sizes="(min-width: 64rem) 75vw, 100vw"
-  loading="lazy"
-/>
-
-## Search visibility snapshot
-
-The [published Pickles case](https://pickles.team/cases/frostix-geo) reports that **29% of 226 monitored high-frequency SEO queries ranked in the top 10 on 2 July 2026**. The case names Topvisor as the tracking tool. This describes that query sample at that snapshot date; it is not a claim that 29% of every query relevant to the website ranked in the top 10. The underlying rank-tracking export and detailed tracking settings are not included in the accessible materials, so the figure is attributed to the published agency case and is not independently verified here.
-
-## GEO: a separate prompt-sample estimate
-
-The same published case separately reports **about 60% visibility in an approximately 300-prompt sample for AI answers**. This is not organic traffic, a Google ranking, a conversion rate, market share, or universal brand visibility across AI systems. The available material does not specify the AI platforms, prompt set, scoring method or exact denominator. It is therefore presented only as an agency-reported estimate for that sample—not as an independently verified measured SEO result. It is not combined with the search-query snapshot into a growth chart or a single score.
-
-<Image
-  src={evidenceImage}
-  alt="Conceptual source-context graphic for the reported top-10 share in a 226-query SEO sample; AI-answer visibility is measured separately"
-  width={1400}
-  height={600}
-  widths={[600, 1000, 1400]}
-  sizes="(min-width: 64rem) 75vw, 100vw"
-  loading="lazy"
-/>
-
-## Attribution and publication limits
-
-The portfolio owner reports broad participation across the SEO workstream. That does not establish sole ownership of every change or personal authorship of the GEO methodology. Exact personal tasks, client permission, primary measurement data, and the methods behind both reported samples still require confirmation. This draft does not claim a personal KPI or an independently verified outcome.
+[Published Frostix SEO and GEO case by Pickles team](https://pickles.team/en/cases/frostix-geo).
