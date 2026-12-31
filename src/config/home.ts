@@ -3,11 +3,46 @@ export const homeCopy = {
   en: {
     name: "Nikita Kiryasov",
     role: "SEO Specialist",
-    intro: "Technical SEO, search analytics, and website optimization.",
-    focusTitle: "Areas of focus",
-    focusText: "Technical SEO · Search analytics · Website optimization",
-    pendingWork:
-      "Case studies and articles will be added when their content is ready for publication.",
+    intro:
+      "I audit websites, analyze search performance, and turn findings into actionable SEO improvements.",
+    sectionLinksLabel: "Homepage sections",
+    aboutLink: "About me",
+    expertiseLink: "Areas of expertise",
+    aboutHref: "/studio/",
+    expertiseHref: "/services/",
+    focusTitle: "What I do",
+    areas: [
+      {
+        id: "technical-seo",
+        title: "Technical SEO",
+        description:
+          "I check search accessibility, indexing, site structure, redirects, and crawl errors, then outline prioritized technical improvements.",
+      },
+      {
+        id: "search-analytics",
+        title: "Search analytics",
+        description:
+          "I analyze organic traffic, search queries, and page visibility to identify opportunities and track change over time.",
+      },
+      {
+        id: "website-optimization",
+        title: "Website optimization",
+        description:
+          "I work on landing-page structure, search terms, content, metadata, and internal links.",
+      },
+    ],
+    approachTitle: "My approach",
+    steps: [
+      { title: "Gather data", text: "Crawl the site and review search analytics." },
+      { title: "Validate", text: "Confirm issues and rule out false positives." },
+      { title: "Prioritize", text: "Identify important tasks and required changes." },
+      { title: "Implement", text: "Define tasks and check the fixes." },
+      { title: "Evaluate", text: "Review changes against the available data." },
+    ],
+    contextTitle: "Professional context",
+    context:
+      "I work with the Pickles team and take part in website search optimization projects. My main areas are technical audits, search analytics, and optimizing site structure and content.",
+
     title: "Nikita Kiryasov — SEO Portfolio",
     description:
       "The personal SEO portfolio of Nikita Kiryasov, SEO Specialist, focused on technical SEO, search analytics, and website optimization.",
@@ -15,10 +50,46 @@ export const homeCopy = {
   ru: {
     name: "Никита Кирясов",
     role: "SEO-специалист",
-    intro: "Техническое SEO, поисковая аналитика и оптимизация сайтов.",
-    focusTitle: "Профессиональные направления",
-    focusText: "Техническое SEO · Поисковая аналитика · Оптимизация сайтов",
-    pendingWork: "Кейсы и статьи появятся после подготовки материалов к публикации.",
+    intro:
+      "Проверяю техническое состояние сайтов, анализирую поисковые данные и превращаю выводы в конкретные задачи по SEO-оптимизации.",
+    sectionLinksLabel: "Разделы главной страницы",
+    aboutLink: "Обо мне",
+    expertiseLink: "Экспертиза",
+    aboutHref: "/ru/studio/",
+    expertiseHref: "/ru/services/",
+    focusTitle: "Что я делаю",
+    areas: [
+      {
+        id: "technical-seo",
+        title: "Техническое SEO",
+        description:
+          "Проверяю доступность сайта для поисковых систем, индексацию, структуру, редиректы и ошибки сканирования. Формирую приоритетный список технических доработок.",
+      },
+      {
+        id: "search-analytics",
+        title: "Поисковая аналитика",
+        description:
+          "Анализирую органический трафик, поисковые запросы и видимость страниц. Определяю точки роста и отслеживаю динамику.",
+      },
+      {
+        id: "website-optimization",
+        title: "Оптимизация сайтов",
+        description:
+          "Работаю со структурой посадочных страниц, семантикой, контентом, метатегами и внутренними ссылками.",
+      },
+    ],
+    approachTitle: "Мой подход",
+    steps: [
+      { title: "Сбор данных", text: "Сканирование сайта и поисковая аналитика." },
+      { title: "Проверка", text: "Подтверждение проблем и исключение ложных срабатываний." },
+      { title: "Приоритизация", text: "Определение важных задач и необходимых изменений." },
+      { title: "Внедрение", text: "Постановка задач и проверка исправлений." },
+      { title: "Оценка", text: "Анализ изменений по доступным данным." },
+    ],
+    contextTitle: "Профессиональный контекст",
+    context:
+      "Я работаю в команде Pickles и участвую в проектах по поисковой оптимизации сайтов. Мои основные направления — технический аудит, поисковая аналитика и оптимизация структуры и контента.",
+
     title: "Никита Кирясов — SEO-портфолио",
     description:
       "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика и оптимизация сайтов.",

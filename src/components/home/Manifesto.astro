@@ -1,5 +1,6 @@
 ---
 import { homeCopy } from "@/config/home";
+import { routePathFor, siteRoutes } from "@/config/routes";
 import type { Locale } from "@/lib/i18n";
 
 interface Props {
@@ -8,30 +9,49 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = homeCopy[locale];
-const words = copy.focusText.split(" ");
+const expertiseHref = routePathFor(siteRoutes, "expertise", locale)!;
+const aboutHref = routePathFor(siteRoutes, "about", locale)!;
 ---
 
 <section class="section" aria-labelledby="focus-title">
   <div class="shell">
-    <h2 id="focus-title" class="meta reveal">{copy.focusTitle}</h2>
-    <p class="display manifesto mt-8 max-w-[30ch]" data-words style={`--n:${words.length}`}>
-      {words.map((word, index) => <span style={`--w:${index}`}>{`${word} `}</span>)}
-    </p>
-    <p class="mt-8 max-w-[48ch] text-mute">{copy.pendingWork}</p>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="focus-title" class="display display-lg">{copy.focusTitle}</h2>
+      <a class="text-sm underline underline-offset-4" href={expertiseHref}>{copy.expertiseLink}</a>
+    </div>
+    <ol class="mt-8 border-t border-line">
+      {copy.areas.map((area, index) => (
+        <li id={area.id} class="grid gap-3 border-b border-line py-6 md:grid-cols-[3rem_minmax(12rem,0.8fr)_1fr] md:gap-8 md:py-8">
+          <span class="meta pt-1">{String(index + 1).padStart(2, "0")}</span>
+          <h3 class="display display-sm">{area.title}</h3>
+          <p class="max-w-[54ch] text-mute">{area.description}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
-<style>
-  .manifesto {
-    --p: 1;
-    font-size: clamp(1.6rem, 0.8rem + 2.9vw, 3.75rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
+<section class="on-ink section" aria-labelledby="approach-title">
+  <div class="shell">
+    <h2 id="approach-title" class="display display-lg">{copy.approachTitle}</h2>
+    <ol class="mt-8 grid border-t border-line sm:grid-cols-2 lg:grid-cols-5">
+      {copy.steps.map((step, index) => (
+        <li class="border-b border-line py-5 sm:px-4 sm:first:pl-0 lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-r-0">
+          <span class="meta text-signal">{String(index + 1).padStart(2, "0")}</span>
+          <h3 class="mt-3 font-semibold">{step.title}</h3>
+          <p class="mt-2 text-sm text-mute">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
 
-  .manifesto span {
-    opacity: clamp(0.13, calc(var(--p) * var(--n) * 1.15 - var(--w)), 1);
-    transition: opacity 0.2s linear;
-  }
-</style>
+<section class="section" aria-labelledby="context-title">
+  <div class="shell grid gap-5 md:grid-cols-[1fr_2fr]">
+    <h2 id="context-title" class="meta">{copy.contextTitle}</h2>
+    <div class="max-w-[60ch]">
+      <p class="lead">{copy.context}</p>
+      <a class="mt-5 inline-block text-sm underline underline-offset-4" href={aboutHref}>{copy.aboutLink}</a>
+    </div>
+  </div>
+</section>
