@@ -6,8 +6,8 @@ const readPage = (path) => readFile(new URL(`../dist${path}`, import.meta.url), 
 
 test("built EN and RU Work indexes render localized empty states without filters", async () => {
   const [english, russian] = await Promise.all([
+    readPage("/en/work/index.html"),
     readPage("/work/index.html"),
-    readPage("/ru/work/index.html"),
   ]);
 
   assert.match(english, /There are no published SEO case studies yet\./);
@@ -19,8 +19,8 @@ test("built EN and RU Work indexes render localized empty states without filters
   assert.doesNotMatch(russian, /Halden|Juniper|Kiln|Kitebird|Lumio|Ostra|Tidewater|Veldt/);
 
   const [englishRoutes, russianRoutes] = await Promise.all([
+    readdir(new URL("../dist/en/work", import.meta.url)),
     readdir(new URL("../dist/work", import.meta.url)),
-    readdir(new URL("../dist/ru/work", import.meta.url)),
   ]);
   assert.deepEqual(englishRoutes, ["index.html"]);
   assert.deepEqual(russianRoutes, ["index.html"]);
@@ -28,8 +28,8 @@ test("built EN and RU Work indexes render localized empty states without filters
 
 test("built Work indexes keep localized metadata and only their real language pair", async () => {
   const [english, russian] = await Promise.all([
+    readPage("/en/work/index.html"),
     readPage("/work/index.html"),
-    readPage("/ru/work/index.html"),
   ]);
 
   assert.match(english, /<title>SEO Work \| Nikita Kiryasov<\/title>/);

@@ -30,7 +30,7 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/write-legacy-redirects.mjs",
     "check": "astro check",
     "check:production-origin": "node --experimental-strip-types scripts/check-production-origin.mjs",
     "release:check": "pnpm run check && pnpm run build && pnpm run format:check && pnpm run check:production-origin",

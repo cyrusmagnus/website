@@ -6,18 +6,18 @@ import { siteRoutes } from "../src/config/routes.ts";
 import { journalIndexAlternatePaths } from "../src/lib/journal-routes.ts";
 
 test("maps the Insights index to its existing Russian counterpart", () => {
-  assert.deepEqual(siteRoutes.journal, { en: "/journal/", ru: "/ru/journal/" });
+  assert.deepEqual(siteRoutes.journal, { en: "/en/journal/", ru: "/journal/" });
   assert.deepEqual(journalIndexAlternatePaths(1), siteRoutes.journal);
   assert.equal(journalIndexAlternatePaths(2), undefined);
-  assert.equal(existsSync("src/pages/ru/journal/index.astro"), true);
-  assert.equal(existsSync("src/pages/en/journal/index.astro"), false);
+  assert.equal(existsSync("src/pages/journal/index.astro"), true);
+  assert.equal(existsSync("src/pages/en/journal/[...page].astro"), true);
 });
 
 test(
   "keeps the Russian Insights archive empty and server-rendered until translated entries exist",
-  { skip: !existsSync("dist/ru/journal/index.html") },
+  { skip: !existsSync("dist/journal/index.html") },
   () => {
-    const html = readFileSync("dist/ru/journal/index.html", "utf8");
+    const html = readFileSync("dist/journal/index.html", "utf8");
     assert.match(html, /<html lang="ru"/);
     assert.match(html, /<title>Материалы \| Никита Кирясов<\/title>/);
     assert.match(html, /<h1\b[^>]*>[\s\S]*?Материалы[\s\S]*?<\/h1>/);
@@ -27,15 +27,15 @@ test(
     assert.match(html, /og:description/);
     assert.doesNotMatch(html, /a-good-launch-week|design-for-motion-first|inside-a-workshop-day/);
     assert.doesNotMatch(html, /href="\/ru\/journal\/category\//);
-    assert.equal(existsSync("dist/ru/journal/2/index.html"), false);
+    assert.equal(existsSync("dist/journal/2/index.html"), false);
   },
 );
 
 test(
   "keeps the English Insights empty state in static HTML",
-  { skip: !existsSync("dist/journal/index.html") },
+  { skip: !existsSync("dist/en/journal/index.html") },
   () => {
-    const html = readFileSync("dist/journal/index.html", "utf8");
+    const html = readFileSync("dist/en/journal/index.html", "utf8");
     assert.match(html, /<html lang="en"/);
     assert.match(html, /<h1\b[^>]*>[\s\S]*?Insights[\s\S]*?<\/h1>/);
     assert.match(html, /No insights published yet\./);
@@ -88,12 +88,12 @@ test(
 
 test(
   "does not emit empty Insights categories or duplicate first pages",
-  { skip: !existsSync("dist/journal/index.html") },
+  { skip: !existsSync("dist/en/journal/index.html") },
   () => {
-    assert.equal(existsSync("dist/journal/2/index.html"), false);
+    assert.equal(existsSync("dist/en/journal/2/index.html"), false);
     assert.equal(existsSync("dist/journal/category/process/2/index.html"), false);
     assert.equal(existsSync("dist/journal/category/craft/2/index.html"), false);
     assert.equal(existsSync("dist/journal/category/studio/2/index.html"), false);
-    assert.equal(existsSync("dist/en/journal/index.html"), false);
+    assert.equal(existsSync("dist/journal/2/index.html"), false);
   },
 );

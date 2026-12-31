@@ -33,6 +33,6 @@ const alternates = journalIndexAlternatePaths(page.currentPage);
   <div class="shell pb-[clamp(5rem,10vw,10rem)]">
     <EntryGrid entries={page.data} lead={first} />
     {page.data.length === 0 && <p class="lead">{getUiText(locale, "journal.nothingPublished")}</p>}
-    <Pagination current={page.currentPage} last={page.lastPage} base="/journal/" locale={locale} />
+    <Pagination current={page.currentPage} last={page.lastPage} base="/en/journal/" locale={locale} />
   </div>
 </BaseLayout>

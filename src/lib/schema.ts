@@ -9,14 +9,15 @@ const absolute = (path: string, origin: string) => new URL(path, origin).toStrin
 
 const breadcrumbs = (items: { name: string; path: string }[], locale: Locale, origin: string) => ({
   "@type": "BreadcrumbList",
-  itemListElement: [{ name: getUiText(locale, "nav.home"), path: "/" }, ...items].map(
-    (item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absolute(item.path, origin),
-    }),
-  ),
+  itemListElement: [
+    { name: getUiText(locale, "nav.home"), path: localizePath(locale, "/") },
+    ...items,
+  ].map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: absolute(item.path, origin),
+  })),
 });
 
 export const websiteSchema = (locale: Locale, origin?: string) => {
@@ -24,9 +25,9 @@ export const websiteSchema = (locale: Locale, origin?: string) => {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": absolute("/#website", origin),
+    "@id": absolute(`${localizePath(locale, "/")}#website`, origin),
     name: siteSeoDefaults[locale]?.title,
-    url: origin,
+    url: absolute(localizePath(locale, "/"), origin),
     description: siteSeoDefaults[locale]?.description,
     inLanguage: locale,
   };
@@ -54,7 +55,7 @@ export const workSchema = (
       },
       breadcrumbs(
         [
-          { name: getUiText(locale, "nav.work"), path: "/work/" },
+          { name: getUiText(locale, "nav.work"), path: localizePath(locale, "/work/") },
           { name: work.data.title, path },
         ],
         locale,

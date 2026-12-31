@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
 import { selectedWork } from "@/config/home";
 import { pad } from "@/lib/format";
+import { localizePath } from "@/lib/i18n";
 import { disciplineLabel, transitionName, workHref, type Work } from "@/lib/work";
 
 interface Props {
@@ -19,7 +20,7 @@ const { work, total } = Astro.props;
     <SectionHead
       id="work-title"
       title={selectedWork.title}
-      link={total > work.length ? { label: "All projects", href: "/work/" } : undefined}
+      link={total > work.length ? { label: "All projects", href: localizePath(work[0]?.data.locale ?? "ru", "/work/") } : undefined}
     />
   </div>
 

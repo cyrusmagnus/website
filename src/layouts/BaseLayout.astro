@@ -91,6 +91,7 @@ const schema = structuredData ?? (includeSiteSchema ? websiteSchema(locale, orig
       const path = alternates?.[alternateLocale];
       return !noindex && path && origin ? <link rel="alternate" hreflang={alternateLocale} href={new URL(path, origin).toString()} /> : null;
     })}
+    {!noindex && alternates?.[DEFAULT_LOCALE] && origin && <link rel="alternate" hreflang="x-default" href={new URL(alternates[DEFAULT_LOCALE]!, origin).toString()} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:locale" content={localeMetadata[locale].openGraphLocale} />
     <meta property="og:type" content={type} />

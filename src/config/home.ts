@@ -8,8 +8,8 @@ export const homeCopy = {
     sectionLinksLabel: "Homepage sections",
     aboutLink: "About me",
     expertiseLink: "Areas of expertise",
-    aboutHref: "/studio/",
-    expertiseHref: "/services/",
+    aboutHref: "/en/studio/",
+    expertiseHref: "/en/services/",
     focusTitle: "What I do",
     areas: [
       {
@@ -55,8 +55,8 @@ export const homeCopy = {
     sectionLinksLabel: "Разделы главной страницы",
     aboutLink: "Обо мне",
     expertiseLink: "Экспертиза",
-    aboutHref: "/ru/studio/",
-    expertiseHref: "/ru/services/",
+    aboutHref: "/studio/",
+    expertiseHref: "/services/",
     focusTitle: "Что я делаю",
     areas: [
       {
@@ -107,12 +107,12 @@ export const manifesto = {
   /** Read out by screen readers; the section has no visible heading. */
   label: "About the studio",
   text: "Most brands are polite. They blend in, play it safe and get forgotten by Friday. We think clarity is braver than noise: one idea, said with total conviction, in colour you can feel from across the street.",
-  link: { label: "Meet the studio", href: "/studio/" },
+  link: { label: "Meet the studio", href: "/en/studio/" },
 };
 
 export const servicesBlock = {
   title: "Five ways in",
-  link: { label: "All services", href: "/services/" },
+  link: { label: "All services", href: "/en/services/" },
 };
 
 export const figures = [
@@ -131,5 +131,5 @@ export const testimonial = {
 
 export const journalBlock = {
   title: "Notes from the studio",
-  link: { label: "Read the journal", href: "/journal/" },
+  link: { label: "Read the journal", href: "/en/journal/" },
 };

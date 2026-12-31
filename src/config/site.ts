@@ -25,15 +25,17 @@ export const siteConfig = {
   /** Legal entity details have not been provided. */
   legalName: "",
   tagline: publicIdentity.en.role,
-  /** A sentence under the logo in the footer. */
-  summary: "Personal SEO portfolio of Nikita Kiryasov, SEO Specialist.",
+  /** Localized sentence under the logo in the footer. */
+  summary: {
+    en: "Personal SEO portfolio of Nikita Kiryasov, SEO Specialist.",
+    ru: "Личное SEO-портфолио Никиты Кирясова, SEO-специалиста.",
+  } satisfies Record<Locale, string>,
   title: "Nikita Kiryasov — SEO Portfolio",
   description: "SEO portfolio of Nikita Kiryasov, SEO Specialist.",
   /** Approved production origin from SITE_URL; unset until the domain is selected. */
   siteUrl: productionSiteUrl,
-  /** Existing unprefixed routes contain English copy until their locale migration. */
-  language: "en" as const,
-  dateLocale: "en-GB",
+  language: "ru" as const,
+  dateLocale: "ru-RU",
   /** No approved social-card image; omit image metadata until a neutral asset is prepared. */
   socialImage: "",
   email: "",

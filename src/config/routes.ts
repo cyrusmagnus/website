@@ -7,16 +7,16 @@ export type RouteTable<Key extends string> = Readonly<Partial<Record<Key, Locale
 export type SiteRouteKey =
   "home" | "work" | "expertise" | "about" | "journal" | "contact" | "privacy" | "terms";
 
-/** Paths backed by route files; English is the unprefixed default locale. */
+/** Paths backed by route files; Russian is the unprefixed default locale. */
 export const siteRoutes = {
-  home: { en: "/", ru: "/ru/" },
-  work: { en: "/work/", ru: "/ru/work/" },
-  expertise: { en: "/services/", ru: "/ru/services/" },
-  about: { en: "/studio/", ru: "/ru/studio/" },
-  journal: { en: "/journal/", ru: "/ru/journal/" },
-  contact: { en: "/contact/", ru: "/ru/contact/" },
-  privacy: { en: "/legal/privacy/", ru: "/ru/legal/privacy/" },
-  terms: { en: "/legal/terms/", ru: "/ru/legal/terms/" },
+  home: { en: "/en/", ru: "/" },
+  work: { en: "/en/work/", ru: "/work/" },
+  expertise: { en: "/en/services/", ru: "/services/" },
+  about: { en: "/en/studio/", ru: "/studio/" },
+  journal: { en: "/en/journal/", ru: "/journal/" },
+  contact: { en: "/en/contact/", ru: "/contact/" },
+  privacy: { en: "/en/legal/privacy/" },
+  terms: { en: "/en/legal/terms/" },
 } satisfies RouteTable<SiteRouteKey>;
 
 function routeIdentity(path: string): string {

@@ -20,10 +20,10 @@ const categoryLabelKeys = {
   studio: "journal.categories.studio",
 } as const;
 const tabs = [
-  { label: getUiText(locale, "common.all"), href: locale === "ru" ? "/ru/journal/" : "/journal/", active: !current },
+  { label: getUiText(locale, "common.all"), href: locale === "ru" ? "/journal/" : "/en/journal/", active: !current },
   ...availableCategories.map((key) => ({
     label: getUiText(locale, categoryLabelKeys[key]),
-    href: locale === "ru" ? `/ru/journal/category/${key}/` : journalCategoryHref(key),
+    href: journalCategoryHref(key, locale),
     active: key === current,
   })),
 ];

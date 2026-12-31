@@ -7,9 +7,9 @@ import { getPeople, peopleById } from "@/lib/people";
 export const GET: APIRoute = async (context) => {
   const people = peopleById(await getPeople());
   return createJournalFeed(
-    "ru",
+    "en",
     feedOrigin(context, siteConfig.siteUrl),
-    await getPublishedJournal("ru"),
+    await getPublishedJournal("en"),
     people,
   );
 };

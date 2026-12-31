@@ -36,11 +36,11 @@ test("falls back to the target locale index only when that route exists", () => 
   );
 });
 
-test("maps the English-default home and Work routes to their Russian pairs", () => {
-  assert.equal(getLocaleSwitchHref(siteRoutes, "/", "en", "ru", "home"), "/ru/");
-  assert.equal(getLocaleSwitchHref(siteRoutes, "/ru/", "ru", "en", "home"), "/");
-  assert.equal(getLocaleSwitchHref(siteRoutes, "/work/", "en", "ru", "home"), "/ru/work/");
-  assert.equal(getLocaleSwitchHref(siteRoutes, "/ru/work/", "ru", "en", "home"), "/work/");
+test("maps the Russian-default home and Work routes to their English pairs", () => {
+  assert.equal(getLocaleSwitchHref(siteRoutes, "/", "ru", "en", "home"), "/en/");
+  assert.equal(getLocaleSwitchHref(siteRoutes, "/en/", "en", "ru", "home"), "/");
+  assert.equal(getLocaleSwitchHref(siteRoutes, "/work/", "ru", "en", "home"), "/en/work/");
+  assert.equal(getLocaleSwitchHref(siteRoutes, "/en/work/", "en", "ru", "home"), "/work/");
 });
 
 test("returns no link for the current locale", () => {

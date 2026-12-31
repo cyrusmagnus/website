@@ -20,14 +20,14 @@ const entry = (
   data: { locale, translationKey, slug, draft, category },
 });
 
-test("generates localized Journal detail routes without /en/", () => {
+test("generates localized Journal detail routes with English under /en/", () => {
   const english = entry("en", "launch-week", "launch-week");
   const russian = entry("ru", "launch-week", "nedelya-zapuska");
-  assert.equal(journalPathFor(english), "/journal/launch-week/");
-  assert.equal(journalPathFor(russian), "/ru/journal/nedelya-zapuska/");
+  assert.equal(journalPathFor(english), "/en/journal/launch-week/");
+  assert.equal(journalPathFor(russian), "/journal/nedelya-zapuska/");
   assert.deepEqual(
     buildJournalRouteManifest([english, russian]).map(({ path }) => path),
-    ["/journal/launch-week/", "/ru/journal/nedelya-zapuska/"],
+    ["/en/journal/launch-week/", "/journal/nedelya-zapuska/"],
   );
 });
 
@@ -37,8 +37,8 @@ test("pairs translations by translationKey, not matching slugs", () => {
   assert.equal(translatedJournal(english, [english, russian], "ru"), russian);
   assert.equal(translatedJournal(english, [english], "ru"), undefined);
   assert.deepEqual(journalAlternatePaths(russian, [english, russian]), {
-    en: "/journal/launch-week/",
-    ru: "/ru/journal/nedelya-zapuska/",
+    en: "/en/journal/launch-week/",
+    ru: "/journal/nedelya-zapuska/",
   });
 });
 
@@ -58,7 +58,7 @@ test("excludes drafts and missing translations", () => {
   const draftRussian = entry("ru", "launch-week", "nedelya-zapuska", "ru-draft", true);
   assert.deepEqual(
     buildJournalRouteManifest([english, draftRussian]).map(({ path }) => path),
-    ["/journal/launch-week/"],
+    ["/en/journal/launch-week/"],
   );
   assert.equal(translatedJournal(english, [english, draftRussian], "ru"), undefined);
   assert.equal(journalAlternatePaths(english, [english, draftRussian]), undefined);

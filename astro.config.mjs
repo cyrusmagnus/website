@@ -10,7 +10,7 @@ export default defineConfig({
   trailingSlash: "always",
   i18n: {
     locales: ["en", "ru"],
-    defaultLocale: "en",
+    defaultLocale: "ru",
     routing: { prefixDefaultLocale: false },
   },
   /* Class scoping lets a component's styles reach child components it passes `class` to. */

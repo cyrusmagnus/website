@@ -47,13 +47,13 @@ const label = getUiText(locale, categoryLabelKeys[category]);
       ) : (
         <p class="lead">
           {getUiText(locale, "journal.emptyCategory")} {" "}
-          <a href="/journal/" class="link-under text-ink">
+          <a href="/en/journal/" class="link-under text-ink">
             {getUiText(locale, "journal.allEntries")}
           </a>
           .
         </p>
       )
     }
-    <Pagination current={page.currentPage} last={page.lastPage} base={journalCategoryHref(category)} locale={locale} />
+    <Pagination current={page.currentPage} last={page.lastPage} base={journalCategoryHref(category, locale)} locale={locale} />
   </div>
 </BaseLayout>

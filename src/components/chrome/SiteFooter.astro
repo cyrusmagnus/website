@@ -52,7 +52,7 @@ const year = new Date().getFullYear();
     <div class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
       {showSiteDetails && <div class="lg:col-span-4">
         {siteConfig.email && <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under">{siteConfig.email}</a>}
-        <p class="mt-5 max-w-sm text-mute">{siteConfig.summary}</p>
+        <p class="mt-5 max-w-sm text-mute">{siteConfig.summary[locale]}</p>
         {siteConfig.socials.length > 0 && <ul class="mt-8 flex flex-wrap gap-2">
           {
             siteConfig.socials.map((social) => (

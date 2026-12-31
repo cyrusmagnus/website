@@ -66,7 +66,7 @@ export async function createJournalFeed(
   return rss({
     title: feedCopy[locale].title,
     description: feedCopy[locale].description,
-    site: new URL(locale === "ru" ? "/ru/journal/" : "/journal/", origin).toString(),
+    site: new URL(locale === "ru" ? "/journal/" : "/en/journal/", origin).toString(),
     items: feedItems(entries, locale, origin, people),
     customData: `<language>${feedCopy[locale].language}</language>`,
   });

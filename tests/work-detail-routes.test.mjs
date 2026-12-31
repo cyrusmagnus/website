@@ -16,8 +16,8 @@ const work = (locale, translationKey, slug, id = `${locale}-${translationKey}`, 
 
 test("normalizes work slugs and keeps locale prefixes deterministic", () => {
   assert.equal(normalizeWorkSlug("  Case Study  "), "case-study");
-  assert.equal(workPathFor(work("en", "alpha", "alpha")), "/work/alpha/");
-  assert.equal(workPathFor(work("ru", "alpha", "keis-alpha")), "/ru/work/keis-alpha/");
+  assert.equal(workPathFor(work("en", "alpha", "alpha")), "/en/work/alpha/");
+  assert.equal(workPathFor(work("ru", "alpha", "keis-alpha")), "/work/keis-alpha/");
 });
 
 test("generates both locale routes for a published translation pair", () => {
@@ -26,7 +26,7 @@ test("generates both locale routes for a published translation pair", () => {
   const paired = buildWorkRouteManifest([english, russian]);
   assert.deepEqual(
     paired.map(({ path }) => path),
-    ["/work/alpha/", "/ru/work/keis-alpha/"],
+    ["/en/work/alpha/", "/work/keis-alpha/"],
   );
   assert.equal(
     translatedWork(
@@ -53,8 +53,8 @@ test("links translations by stable key rather than slug", () => {
   const russian = work("ru", "same-project", "russian-slug");
   assert.equal(translatedWork(english, [english, russian], "ru"), russian);
   assert.deepEqual(workAlternatePaths(russian, [english, russian]), {
-    en: "/work/english-slug/",
-    ru: "/ru/work/russian-slug/",
+    en: "/en/work/english-slug/",
+    ru: "/work/russian-slug/",
   });
 });
 
