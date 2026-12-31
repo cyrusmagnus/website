@@ -79,6 +79,42 @@ test("built locale pages expose localized metadata, links and reciprocal alterna
   }
 });
 
+test("About pages show localized SEO experience, tools, and safe links", () => {
+  const profiles = [
+    {
+      route: "/studio/",
+      name: "Я Никита Кирясов",
+      experience: "Профессиональный опыт",
+      tasks: "Практические задачи",
+      tools: ["Google Search Console", "GA4", "Яндекс Метрика", "SEO-краулеры"],
+      expertise: "/services/",
+      work: "/work/",
+    },
+    {
+      route: "/en/studio/",
+      name: "Nikita Kiryasov",
+      experience: "Professional experience",
+      tasks: "Practical work",
+      tools: ["Google Search Console", "GA4", "Yandex Metrica", "SEO crawlers"],
+      expertise: "/en/services/",
+      work: "/en/work/",
+    },
+  ];
+
+  for (const profile of profiles) {
+    const html = readFileSync(outputFile(profile.route), "utf8");
+    assert.ok(html.includes(profile.name), `${profile.route} has a first-person introduction`);
+    assert.ok(html.includes("Pickles"), `${profile.route} mentions current team context`);
+    assert.ok(html.includes(profile.experience), `${profile.route} has an experience section`);
+    assert.ok(html.includes(profile.tasks), `${profile.route} has practical tasks`);
+    for (const tool of profile.tools)
+      assert.ok(html.includes(tool), `${profile.route} includes ${tool}`);
+    assert.ok(html.includes(`href="${profile.expertise}"`), `${profile.route} links to expertise`);
+    assert.ok(html.includes(`href="${profile.work}"`), `${profile.route} links to case studies`);
+    assert.doesNotMatch(html, /Drivo|Okko|Frank Media|SBG|Slabshop/);
+  }
+});
+
 test("legacy Russian URLs are direct permanent redirects and drafts stay out", () => {
   const redirects = readFileSync("dist/_redirects", "utf8");
   for (const line of [

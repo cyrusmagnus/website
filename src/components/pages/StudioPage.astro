@@ -2,7 +2,6 @@
 import { profile } from "@/config/studio";
 import { routePathFor, siteRoutes } from "@/config/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getWork } from "@/lib/work";
 import type { Locale } from "@/lib/i18n";
 
 interface Props {
@@ -11,7 +10,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = profile[locale];
-const work = await getWork(locale);
 const alternates = {
   en: routePathFor(siteRoutes, "about", "en"),
   ru: routePathFor(siteRoutes, "about", "ru"),
@@ -34,25 +32,37 @@ const alternates = {
       </h1>
       <p class="display display-md mt-8 text-mute" style="--i:3">{copy.name}</p>
       <p class="lead mt-4">{copy.role}</p>
+      <p class="mt-5 max-w-[58ch] text-mute">{copy.intro}</p>
     </header>
 
-    <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="areas-title">
-      <h2 id="areas-title" class="meta">{copy.areasTitle}</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
-        {copy.areas.map((area) => <li class="display display-sm">{area}</li>)}
+    <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="meta">{copy.experienceTitle}</h2>
+      <p class="display display-sm mt-6">{copy.position}</p>
+      <p class="lead mt-4 max-w-[58ch]">{copy.experience}</p>
+    </section>
+
+    <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="practice-title">
+      <h2 id="practice-title" class="meta">{copy.practiceTitle}</h2>
+      <ul class="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {copy.practice.map((item) => (
+          <li class="border-t border-line pt-4">
+            <h3 class="display display-sm">{item.title}</h3>
+            <p class="mt-3 max-w-[48ch] text-mute">{item.text}</p>
+          </li>
+        ))}
       </ul>
     </section>
 
-    <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="approach-title">
-      <h2 id="approach-title" class="meta">{copy.approachTitle}</h2>
-      <p class="lead mt-5 max-w-[48ch]">{copy.approach}</p>
+    <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="meta">{copy.toolsTitle}</h2>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {copy.tools.map((tool) => <li class="border border-line px-3 py-2 text-sm">{tool}</li>)}
+      </ul>
     </section>
 
     <nav class="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap gap-x-8 gap-y-4" aria-label={copy.heading}>
       <a class="link-under text-ink" href={routePathFor(siteRoutes, "expertise", locale)}>{copy.expertiseLink}</a>
-      {work.length > 0 && (
-        <a class="link-under text-ink" href={routePathFor(siteRoutes, "work", locale)}>{copy.workLink}</a>
-      )}
+      <a class="link-under text-ink" href={routePathFor(siteRoutes, "work", locale)}>{copy.workLink}</a>
     </nav>
   </section>
 </BaseLayout>
