@@ -25,41 +25,41 @@ export const profile = {
     role: "SEO Specialist",
     title: "About",
     description:
-      "Nikita Kiryasov is an SEO Specialist working with the Pickles team on technical audits, search analytics, recommendations, and implementation checks.",
+      "Professional SEO experience across Pickles, SEO Team, WebBooster, and Web2, covering technical SEO, analytics, and automation.",
     heading: "About",
     label: "Professional profile",
     intro:
-      "I’m Nikita Kiryasov, an SEO Specialist. I work with the Pickles team on SEO projects, using technical reviews and search data to help identify practical opportunities for websites.",
+      "I combine technical and on-page SEO, search analysis, and automation to help teams identify priorities and check implementations.",
     experienceTitle: "Professional experience",
-    position: "SEO Specialist · Pickles",
-    experience:
-      "As part of the team, I contribute to SEO projects by taking part in technical audits, identifying potential growth opportunities, analyzing search data, and checking changes after implementation. My scope varies by project, and I work with colleagues on specific tasks.",
-    practiceTitle: "Practical work",
-    practice: [
+    experience: [
       {
-        title: "Technical audits",
-        text: "Review technical issues and document confirmed findings in clear audit reports.",
+        company: "Pickles team",
+        period: "Current",
+        text: "International projects across the United States, Germany, and the CIS in car rental, e-commerce, and service aggregators. Technical and on-page SEO, SERP analysis, AEO/GEO, analytics, and Python automation.",
       },
       {
-        title: "Search analytics",
-        text: "Analyze search and website data to spot potential growth opportunities and questions that need further checking.",
+        company: "SEO Team",
+        period: "Previous experience",
+        text: "iGaming projects targeting highly competitive queries and multilingual markets. Keyword research, URL structure, technical audits, structured data, and implementation monitoring.",
       },
       {
-        title: "Recommendations and briefs",
-        text: "Turn findings into actionable recommendations and technical tasks for the team responsible for implementation.",
+        company: "WebBooster",
+        period: "June–August 2026",
+        text: "Technical and product audits, traffic-drop diagnostics, keyword research, task briefs, and implementation checks.",
       },
       {
-        title: "Implementation checks",
-        text: "Review implemented changes against the original findings and requirements, and record what still needs attention.",
+        company: "Web2",
+        period: "September 2020–September 2021",
+        text: "Local SEO, promotion in Yandex and Google, keyword research, and on-page optimization.",
       },
     ],
-    toolsTitle: "Tools",
-    tools: [
-      "Google Search Console",
-      "GA4",
-      "Yandex Metrica",
-      "SEO crawlers",
-      "Rank tracking tools",
+    toolsTitle: "Tools by work area",
+    toolGroups: [
+      { title: "Analytics", items: ["Google Search Console", "GA4", "Yandex Metrica"] },
+      { title: "Technical audits", items: ["SEO crawlers"] },
+      { title: "Semantics and competitor analysis", items: ["Keyword research", "SERP analysis"] },
+      { title: "Rank monitoring", items: ["Rank tracking tools"] },
+      { title: "Automation", items: ["Python"] },
     ],
     expertiseLink: "Explore expertise",
     workLink: "View case studies",
@@ -69,36 +69,42 @@ export const profile = {
     role: "SEO-специалист",
     title: "Обо мне",
     description:
-      "Никита Кирясов — SEO-специалист в команде Pickles. Участвует в технических аудитах, поисковой аналитике, подготовке рекомендаций и проверке изменений.",
+      "Профессиональный опыт в Pickles, SEO Team, WebBooster и Web2: техническое SEO, аналитика, исследование семантики и автоматизация.",
     heading: "Обо мне",
     label: "Профессиональный профиль",
     intro:
-      "Я Никита Кирясов, SEO-специалист. Работаю в команде Pickles над SEO-проектами: изучаю техническое состояние сайтов и поисковые данные, чтобы находить практические возможности для развития.",
+      "Соединяю техническое и on-page SEO, анализ поисковой выдачи и автоматизацию, чтобы помогать командам определять приоритеты и проверять внедрения.",
     experienceTitle: "Профессиональный опыт",
-    position: "SEO-специалист · Pickles",
-    experience:
-      "В составе команды участвую в SEO-проектах: технических аудитах, поиске потенциальных точек роста, анализе поисковых данных и проверке изменений после внедрения. Объём моего участия зависит от проекта; работаю вместе с коллегами над конкретными задачами.",
-    practiceTitle: "Практические задачи",
-    practice: [
+    experience: [
       {
-        title: "Технические аудиты",
-        text: "Проверяю технические проблемы и фиксирую подтверждённые наблюдения в понятных отчётах.",
+        company: "Команда Pickles",
+        period: "Текущий опыт",
+        text: "Международные проекты для США, Германии и стран СНГ: аренда автомобилей, e-commerce и агрегаторы услуг. Техническое и on-page SEO, анализ SERP, AEO/GEO, аналитика и автоматизация на Python.",
       },
       {
-        title: "Поисковая аналитика",
-        text: "Анализирую данные поиска и сайта, чтобы находить возможные точки роста и вопросы для дополнительной проверки.",
+        company: "SEO Team",
+        period: "Предыдущий опыт",
+        text: "iGaming-проекты с высококонкурентными запросами и многоязычными рынками. Сбор семантики, структура URL, технический аудит, микроразметка и контроль внедрения.",
       },
       {
-        title: "Рекомендации и ТЗ",
-        text: "Перевожу выводы в конкретные рекомендации и технические задачи для команды, которая отвечает за внедрение.",
+        company: "WebBooster",
+        period: "Июнь — август 2026",
+        text: "Технические и продуктовые аудиты, диагностика падений трафика, сбор семантики, подготовка ТЗ и проверка внедрения.",
       },
       {
-        title: "Проверка внедрений",
-        text: "Сверяю внесённые изменения с исходными наблюдениями и требованиями, отмечаю то, что ещё требует внимания.",
+        company: "Web2",
+        period: "Сентябрь 2020 — сентябрь 2021",
+        text: "Локальное SEO, продвижение в Яндексе и Google, сбор семантики и on-page-оптимизация.",
       },
     ],
-    toolsTitle: "Инструменты",
-    tools: ["Google Search Console", "GA4", "Яндекс Метрика", "SEO-краулеры", "Мониторинг позиций"],
+    toolsTitle: "Инструменты по направлениям",
+    toolGroups: [
+      { title: "Аналитика", items: ["Google Search Console", "GA4", "Яндекс Метрика"] },
+      { title: "Технический аудит", items: ["SEO-краулеры"] },
+      { title: "Семантика и анализ конкурентов", items: ["Сбор семантики", "Анализ SERP"] },
+      { title: "Мониторинг позиций", items: ["Сервисы отслеживания позиций"] },
+      { title: "Автоматизация", items: ["Python"] },
+    ],
     expertiseLink: "Экспертиза",
     workLink: "Кейсы",
   },
@@ -113,12 +119,9 @@ export const profile = {
     label: string;
     intro: string;
     experienceTitle: string;
-    position: string;
-    experience: string;
-    practiceTitle: string;
-    practice: { title: string; text: string }[];
+    experience: { company: string; period: string; text: string }[];
     toolsTitle: string;
-    tools: string[];
+    toolGroups: { title: string; items: string[] }[];
     expertiseLink: string;
     workLink: string;
   }

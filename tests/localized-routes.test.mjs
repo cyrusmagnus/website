@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { siteRoutes } from "../src/config/routes.ts";
+import { profile as aboutProfile } from "../src/config/studio.ts";
 
 const routeEntries = [
   { key: "home", locale: "ru", route: "/" },
@@ -79,38 +80,78 @@ test("built locale pages expose localized metadata, links and reciprocal alterna
   }
 });
 
-test("About pages show localized SEO experience, tools, and safe links", () => {
+test("About pages show localized résumé details, grouped tools, and safe links", () => {
   const profiles = [
     {
+      locale: "ru",
       route: "/studio/",
-      name: "Я Никита Кирясов",
+      name: "Никита Кирясов",
+      role: "SEO-специалист",
       experience: "Профессиональный опыт",
-      tasks: "Практические задачи",
-      tools: ["Google Search Console", "GA4", "Яндекс Метрика", "SEO-краулеры"],
+      employers: ["Команда Pickles", "SEO Team", "WebBooster", "Web2"],
+      periods: [
+        "Текущий опыт",
+        "Предыдущий опыт",
+        "Июнь — август 2026",
+        "Сентябрь 2020 — сентябрь 2021",
+      ],
+      groups: [
+        "Аналитика",
+        "Технический аудит",
+        "Семантика и анализ конкурентов",
+        "Мониторинг позиций",
+        "Автоматизация",
+      ],
+      tools: ["Google Search Console", "GA4", "Яндекс Метрика", "Python"],
       expertise: "/services/",
       work: "/work/",
     },
     {
+      locale: "en",
       route: "/en/studio/",
       name: "Nikita Kiryasov",
+      role: "SEO Specialist",
       experience: "Professional experience",
-      tasks: "Practical work",
-      tools: ["Google Search Console", "GA4", "Yandex Metrica", "SEO crawlers"],
+      employers: ["Pickles team", "SEO Team", "WebBooster", "Web2"],
+      periods: [
+        "Current",
+        "Previous experience",
+        "June–August 2026",
+        "September 2020–September 2021",
+      ],
+      groups: [
+        "Analytics",
+        "Technical audits",
+        "Semantics and competitor analysis",
+        "Rank monitoring",
+        "Automation",
+      ],
+      tools: ["Google Search Console", "GA4", "Yandex Metrica", "Python"],
       expertise: "/en/services/",
       work: "/en/work/",
     },
   ];
 
-  for (const profile of profiles) {
-    const html = readFileSync(outputFile(profile.route), "utf8");
-    assert.ok(html.includes(profile.name), `${profile.route} has a first-person introduction`);
-    assert.ok(html.includes("Pickles"), `${profile.route} mentions current team context`);
-    assert.ok(html.includes(profile.experience), `${profile.route} has an experience section`);
-    assert.ok(html.includes(profile.tasks), `${profile.route} has practical tasks`);
-    for (const tool of profile.tools)
-      assert.ok(html.includes(tool), `${profile.route} includes ${tool}`);
-    assert.ok(html.includes(`href="${profile.expertise}"`), `${profile.route} links to expertise`);
-    assert.ok(html.includes(`href="${profile.work}"`), `${profile.route} links to case studies`);
+  for (const expected of profiles) {
+    const html = readFileSync(outputFile(expected.route), "utf8");
+    const copy = aboutProfile[expected.locale];
+    assert.ok(html.includes(expected.name), `${expected.route} shows the profile name`);
+    assert.ok(html.includes(expected.role), `${expected.route} shows the role once in the header`);
+    assert.ok(html.includes(expected.experience), `${expected.route} has an experience section`);
+    assert.doesNotMatch(copy.intro, new RegExp(`${expected.name}|${expected.role}`));
+    for (const company of expected.employers)
+      assert.ok(html.includes(company), `${expected.route} includes ${company}`);
+    for (const period of expected.periods)
+      assert.ok(html.includes(period), `${expected.route} includes ${period}`);
+    for (const group of expected.groups)
+      assert.ok(html.includes(group), `${expected.route} groups tools by ${group}`);
+    for (const tool of expected.tools)
+      assert.ok(html.includes(tool), `${expected.route} includes ${tool}`);
+    assert.ok(
+      html.includes(`href="${expected.expertise}"`),
+      `${expected.route} links to expertise`,
+    );
+    assert.ok(html.includes(`href="${expected.work}"`), `${expected.route} links to case studies`);
     assert.doesNotMatch(html, /Drivo|Okko|Frank Media|SBG|Slabshop/);
   }
 });
