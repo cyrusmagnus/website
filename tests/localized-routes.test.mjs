@@ -94,7 +94,7 @@ test("About pages show the career chronology, specialisations, grouped tools, an
       employers: ["Команда Pickles", "SEO Team", "WebBooster", "Web2"],
       periods: [
         "Октябрь 2025 — настоящее время",
-        "С августа 2026 — настоящее время",
+        "Август 2026 года",
         "Июнь — август 2026",
         "Сентябрь 2020 — сентябрь 2021",
       ],
@@ -144,7 +144,7 @@ test("About pages show the career chronology, specialisations, grouped tools, an
       employers: ["Pickles team", "SEO Team", "WebBooster", "Web2"],
       periods: [
         "October 2025 — present",
-        "August 2026 — present",
+        "August 2026",
         "June — August 2026",
         "September 2020 — September 2021",
       ],

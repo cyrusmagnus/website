@@ -66,7 +66,7 @@ const isCurrent = (href: string) => {
       <div class="hidden lg:block"><LocaleSwitcher locale={locale} pathname={pathname} alternates={alternates} fallbackKey={switcherFallbackKey} /></div>
       {showSiteDetails && hasPublicContact && contactHref && (
         <a href={contactHref} class="header-cta hidden sm:inline-flex">
-          <Roll text={getUiText(locale, "common.startProject")} />
+          <Roll text={getUiText(locale, "common.letsTalk")} />
         </a>
       )}
       <button type="button" class="header-menu" aria-label={getUiText(locale, "a11y.menu")} aria-haspopup="dialog" aria-controls="menu" data-menu-open>

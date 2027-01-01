@@ -14,6 +14,24 @@ const { block, locale, historical = false } = Astro.props;
 const ratio = `${block.image.width} / ${block.image.height}`;
 const full = await getImage({ src: block.image, width: Math.min(block.image.width, 1600), quality: 90 });
 const openLabel = getUiText(locale, "work.case.openImage");
+const sourceLabels: Record<string, string> = {
+  "sbg-topvisor-rankings-2026": "Topvisor ranking export · Google Uzbekistan (ru)",
+  "sbg-gsc-web-search-2027-01-01": "Google Search Console · Web performance snapshot",
+  "sbg-gsc-ai-features-2027-01-01": "Google Search Console · generative AI features report",
+  "sbg-public-case": "SBG working audit summary",
+  "drivo-gsc-web-search-2027-01-01": "Google Search Console · Web performance snapshot",
+  "drivo-gsc-ai-features-2027-01-01": "Google Search Console · generative AI features report",
+  "drivo-public-case": "Published Drivo case study",
+  "slabshop-topvisor-rankings-2026": "Topvisor ranking export · Google Uzbekistan (ru)",
+  "slabshop-gsc-web-search-2027-01-01": "Google Search Console · Web performance snapshot",
+  "slabshop-gsc-ai-features-2027-01-01": "Google Search Console · generative AI features report",
+  "slabshop-public-case": "Slabshop working audit and plan",
+};
+const sourceId = block.table?.sourceId;
+const sourceLabel = sourceId ? sourceLabels[sourceId] ?? "Project source" : "Project source";
+const sourceHref = sourceId === "drivo-public-case"
+  ? locale === "ru" ? "https://pickles.team/cases/drivo-geo" : "https://pickles.team/en/cases/drivo-geo"
+  : undefined;
 ---
 
 <figure class="case-evidence reveal min-w-0">
@@ -94,8 +112,10 @@ const openLabel = getUiText(locale, "work.case.openImage");
               <dd class="inline">{block.table.metric}</dd>
             </div>
             <div>
-              <dt class="inline font-semibold">{getUiText(locale, "work.case.sourceId")}: </dt>
-              <dd class="inline">{block.table.sourceId}</dd>
+              <dt class="inline font-semibold">{getUiText(locale, "work.case.figureSource")}: </dt>
+              <dd class="inline">
+                {sourceHref ? <a class="link-under" href={sourceHref} target="_blank" rel="noopener noreferrer">{sourceLabel} ↗</a> : sourceLabel}
+              </dd>
             </div>
           </dl>
         )}

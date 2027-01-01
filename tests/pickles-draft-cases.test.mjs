@@ -162,8 +162,9 @@ test("Drivo, SBG and Slabshop publish the new measured results and evidence", ()
     },
     sbg: {
       en: [
-        "Top-10: 16 → 40",
-        "Top-3: 6 → 16",
+        "Top-10: 16 → 37",
+        "Top-3: 6 → 15",
+        "99 of 197 queries were checked",
         "1.88k clicks",
         "270 clicks",
         "sbg.webp",
@@ -172,8 +173,9 @@ test("Drivo, SBG and Slabshop publish the new measured results and evidence", ()
         "27 snapshots",
       ],
       ru: [
-        "Топ-10: 16 → 40",
-        "Топ-3: 6 → 16",
+        "Топ-10: 16 → 37",
+        "Топ-3: 6 → 15",
+        "99 из 197 запросов",
         "1,88 тыс. кликов",
         "270 кликов",
         "sbg.webp",
@@ -220,7 +222,7 @@ test("Drivo, SBG and Slabshop publish the new measured results and evidence", ()
         `${file} uses measured results instead of absence wording`,
       );
       if (key === "sbg") {
-        const rows = content.match(/^\s+- label: "\d{2}\.\d{2}\.2026"$/gm) ?? [];
+        const rows = content.match(/^\s+- label: "\d{2}\.\d{2}\.2026(?: \([^\"]+\))?"$/gm) ?? [];
         assert.equal(rows.length, 27, `${file} includes all 27 Topvisor snapshots`);
       }
       if (key === "slabshop") {

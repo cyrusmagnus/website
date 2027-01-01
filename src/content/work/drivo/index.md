@@ -5,7 +5,7 @@ slug: drivo
 title: Drivo
 headline: GEO for local car-rental searches
 summary: "Case study: GEO and local SEO for a New York car-rental service — AI recommendations, ≈700 visits per month from AI assistants, and Search Console totals."
-cardResult: "Top-5 in AI recommendations · ≈700 AI visits/month"
+cardResult: "Top-5 in tracked New York rental scenarios · ≈700 AI visits/month"
 disciplines: [digital]
 topics: [GEO, Local search, AI visibility, Car rental]
 sector: Car rental
@@ -22,8 +22,8 @@ evidenceMedia:
   - kind: screenshot
     image: ./drivo.webp
     alt: "Google Search Console web search performance chart for Drivo: 58.1k clicks, 4.98M impressions, CTR 1.2%, average position 15, with the 16-month filter selected"
-    caption: "Google Search Console web search totals: 58.1k clicks and 4.98M impressions"
-    description: "Google Search Console, snapshot provided on 1 January 2027, with the 16-month filter selected. Actual available chart periods differ; these are totals for the selected view, not a claim of ordinary search growth."
+    caption: "Google Search Console Google Search (Web, total): 58.1k clicks and 4.98M impressions"
+    description: "Google Search Console, snapshot provided on 1 January 2027, with the 16-month filter selected. Actual available chart periods differ; these are totals for the selected view, not a claim of Google Search (Web, total) growth."
     table:
       caption: "Google Search Console web search performance"
       period: "16-month filter · snapshot provided on 1 January 2027"
@@ -45,7 +45,7 @@ evidenceMedia:
     image: ./ai-drivo.webp
     alt: "Google Search Console generative AI features report for Drivo: 2.52k clicks, 106k impressions, CTR 2.4%"
     caption: "Google generative AI features: 2.52k clicks and 106k impressions"
-    description: "Google Search Console generative AI features report (beta), snapshot provided on 1 January 2027. The available chart period starts around 18 May 2026. These clicks are not visits from ChatGPT or other AI assistants and are not added to standard Search Console totals."
+    description: "Google Search Console generative AI features report (beta), snapshot provided on 1 January 2027. The available chart period starts around 18 May 2026. This report shows part of Google Search (Web, total) traffic, not a separate additional channel; these clicks are not visits from ChatGPT or other AI assistants."
     table:
       caption: "Google Search Console generative AI features (beta)"
       period: "Available report period from around 18 May 2026 · snapshot 1 January 2027"
@@ -85,12 +85,12 @@ evidenceMedia:
           values: ["About 700 visits per month, tracked separately"]
 claims:
   - status: measured-seo-result
-    statement: "Google Search Console web search totals for the selected 16-month view: 58.1k clicks, 4.98M impressions, CTR 1.2%, and average position 15. The snapshot shows totals for the selected view and does not establish ordinary search growth."
+    statement: "Google Search Console Google Search (Web, total) for the selected 16-month view: 58.1k clicks, 4.98M impressions, CTR 1.2%, and average position 15. The snapshot shows totals for the selected view and does not establish Google Search (Web, total) growth."
     metric: "58.1k clicks · 4.98M impressions · CTR 1.2% · avg. position 15"
     period: "16-month filter · snapshot provided on 1 January 2027"
     sourceId: drivo-gsc-web-search-2027-01-01
   - status: measured-seo-result
-    statement: "Google Search Console generative AI features report (beta): 2.52k clicks, 106k impressions, and CTR 2.4% over the available period from around 18 May 2026. These clicks are not ChatGPT or AI-assistant visits and are not added to standard Search Console totals."
+    statement: "Google Search Console generative AI features report (beta): 2.52k clicks, 106k impressions, and CTR 2.4% over the available period from around 18 May 2026. This report shows part of Google Search (Web, total) traffic, not a separate additional channel; these clicks are not visits from ChatGPT or AI assistants."
     metric: "2.52k clicks · 106k impressions · CTR 2.4%"
     period: "Available report period from around 18 May 2026 · snapshot 1 January 2027"
     sourceId: drivo-gsc-ai-features-2027-01-01
@@ -100,7 +100,7 @@ claims:
     period: "2026 follow-up checks"
     sourceId: drivo-public-case
   - status: measured-seo-result
-    statement: "Visits from AI assistants reached about 700 per month and were tracked separately from ordinary organic search and from Google's generative AI features report, including repeat visits before booking."
+    statement: "Visits from AI assistants reached about 700 per month and were tracked separately from Google Search (Web, total) and from Google's generative AI features report, including repeat visits before booking."
     metric: "≈700 AI-assistant visits/month"
     period: "2026 reported results"
     sourceId: drivo-public-case
@@ -125,11 +125,11 @@ Drivo operates five rental locations in the New York area: two in Brooklyn and t
 
 ## Result
 
-The Google Search Console snapshot provided on 1 January 2027, with the 16-month filter selected, shows **58.1k clicks**, **4.98M impressions**, CTR **1.2%**, and average position **15** for standard web search. The actual available chart periods differ, so the figures are reported as totals for the selected view, not as a claim of ordinary search growth.
+The Google Search Console snapshot provided on 1 January 2027, with the 16-month filter selected, shows **58.1k clicks**, **4.98M impressions**, CTR **1.2%**, and average position **15** for Google Search (Web, total). The actual available chart periods differ, so the figures are reported as totals for the selected view, not as a claim of Google Search (Web, total) growth.
 
 Google's generative AI features report (beta) shows **2.52k clicks**, **106k impressions**, and CTR **2.4%** over its available period from around 18 May 2026. These are clicks in Google's beta report, not visits from ChatGPT or other AI assistants, and they are not added to the standard Search Console totals.
 
-Recommendations grew in stages. In November 2025, Drivo appeared in AI answers rarely and almost disappeared when the company name was removed from the question. In May–June 2026, it held positions 5–7 in selections for Brooklyn and airport rentals. Follow-up checks then placed Drivo in the top five recommendations for tracked New York car-rental scenarios, most often for Brooklyn and airport pickup. Separately, AI assistants generated about **700 visits per month**, tracked as a separate project-level metric.
+Recommendations grew in stages. In November 2025, Drivo appeared in AI answers rarely and almost disappeared when the company name was removed from the question. In May–June 2026, it held positions 5–7 in selections for Brooklyn and airport rentals. Follow-up checks then placed Drivo in the top five recommendations for tracked car-rental scenarios in the New York area, most often for Brooklyn and airport pickup. Separately, AI assistants generated about **700 visits per month**, tracked as a separate project-level metric.
 
 ## Confirmation
 

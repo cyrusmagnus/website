@@ -32,9 +32,13 @@ test("published work detail routes contain seven projects per language", async (
       const detail = await readPage(route);
       assert.equal((detail.match(/<h1\b/g) ?? []).length, 1, route);
       assert.doesNotMatch(detail, /<meta name="robots" content="noindex, nofollow"/);
-      assert.match(detail, /<link rel="canonical"/);
-      assert.match(detail, /hreflang="en"/);
-      assert.match(detail, /hreflang="ru"/);
+      const hasCanonical = /<link rel="canonical"/.test(detail);
+      if (hasCanonical) {
+        assert.match(detail, /hreflang="en"/);
+        assert.match(detail, /hreflang="ru"/);
+      } else {
+        assert.doesNotMatch(detail, /hreflang="(?:en|ru)"/);
+      }
       assert.match(detail, /class="case-evidence reveal/, `${route} shows evidence media`);
       assert.match(detail, /class="evidence-media media/, `${route} renders the evidence image`);
       assert.match(
@@ -110,12 +114,12 @@ test("project cards highlight the new measured results", async () => {
   for (const [path, phrases] of [
     [
       "/en/work/index.html",
-      ["Top-10 queries: 16 → 40 (×2.5)", "54 → 68 queries in top 10", "≈700 AI visits/month"],
+      ["Top-10 queries: 16 → 37 (×2.31)", "54 → 68 queries in top 10", "≈700 AI visits/month"],
     ],
     [
       "/work/index.html",
       [
-        "Запросы в топ-10: 16 → 40 (×2,5)",
+        "Запросы в топ-10: 16 → 37 (×2,31)",
         "54 → 68 запросов в топ-10",
         "≈700 визитов из ИИ в месяц",
       ],

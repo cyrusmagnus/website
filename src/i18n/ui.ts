@@ -12,7 +12,7 @@ const en = {
 
   "common.all": "All",
   "common.startProject": "Start a project",
-  "common.letsTalk": "Let's talk",
+  "common.letsTalk": "Get in touch",
   "common.seeWork": "View case studies",
   "common.seeAllWork": "See all work",
   "common.aboutMe": "About me",

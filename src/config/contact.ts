@@ -3,17 +3,17 @@ import type { Locale } from "@/lib/i18n";
 export const contactCopy = {
   en: {
     title: "Contact",
-    description: "Contact Nikita Kiryasov to discuss an SEO project.",
+    description: "Get in touch with Nikita Kiryasov.",
     heading: "Contact",
-    notice: "Get in touch to discuss an SEO project.",
+    notice: "Get in touch.",
     telegramLabel: "Message on Telegram",
     emailLabel: "Send an email",
   },
   ru: {
     title: "Контакты",
-    description: "Свяжитесь с Никитой Кирясовым, чтобы обсудить SEO-проект.",
+    description: "Свяжитесь с Никитой Кирясовым.",
     heading: "Контакты",
-    notice: "Свяжитесь со мной, чтобы обсудить SEO-проект",
+    notice: "Связаться со мной",
     telegramLabel: "Написать в Telegram",
     emailLabel: "Написать на почту",
   },

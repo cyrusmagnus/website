@@ -33,7 +33,7 @@ export const profile = {
       "I combine technical and on-page SEO, search analysis, and automation to help teams identify priorities and check implementations.",
     experienceTitle: "Career timeline",
     experienceNote:
-      "Pickles team is my main role. WebBooster and SEO Team ran in parallel with it, so the overlapping periods are not summed into total experience.",
+      "Pickles team is my main role. WebBooster and SEO Team also overlapped with it, so the overlapping periods are not summed into total experience.",
     growthNote:
       "Junior SEO Specialist at Web2 in 2020–2021, then Middle SEO Specialist on Pickles team projects since October 2025.",
     experience: [
@@ -62,7 +62,7 @@ export const profile = {
       {
         company: "SEO Team",
         role: "Middle SEO Specialist (iGaming)",
-        period: "August 2026 — present",
+        period: "August 2026",
         employment: "Parallel role",
         current: true,
         text: "iGaming projects targeting highly competitive queries and multilingual markets: keyword research, URL structure, technical audits, structured data, and implementation monitoring.",
@@ -118,7 +118,7 @@ export const profile = {
       "Соединяю техническое и on-page SEO, анализ поисковой выдачи и автоматизацию, чтобы помогать командам определять приоритеты и проверять внедрения.",
     experienceTitle: "Карьерная хронология",
     experienceNote:
-      "Pickles team — моё основное место работы. WebBooster и SEO Team шли параллельно с ним, поэтому пересекающиеся периоды не суммируются в общий стаж.",
+      "Pickles team — моё основное место работы. WebBooster и SEO Team также пересекались с ним, поэтому пересекающиеся периоды не суммируются в общий стаж.",
     growthNote:
       "Junior SEO Specialist в Web2 в 2020–2021 годах, затем Middle SEO Specialist на проектах команды Pickles с октября 2025 года.",
     experience: [
@@ -147,7 +147,7 @@ export const profile = {
       {
         company: "SEO Team",
         role: "Middle SEO Specialist (iGaming)",
-        period: "С августа 2026 — настоящее время",
+        period: "Август 2026 года",
         employment: "Параллельная занятость",
         current: true,
         text: "iGaming-проекты с высококонкурентными запросами и многоязычными рынками: сбор семантики, структура URL, технический аудит, микроразметка и контроль внедрения.",
