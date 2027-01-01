@@ -3,6 +3,8 @@ export const homeCopy = {
   en: {
     name: "Nikita Kiryasov",
     role: "SEO Specialist",
+    selectedWorkTitle: "Selected projects",
+    allWorkLink: "All work",
     intro:
       "I investigate why websites lose search visibility and turn data into actionable SEO improvements.",
     portraitAlt: "Portrait of Nikita Kiryasov",
@@ -51,6 +53,8 @@ export const homeCopy = {
   ru: {
     name: "Никита Кирясов",
     role: "SEO-специалист",
+    selectedWorkTitle: "Избранные проекты",
+    allWorkLink: "Все кейсы",
     intro:
       "Разбираюсь, почему сайты теряют видимость в поиске, и превращаю данные в конкретные задачи по SEO-оптимизации.",
     portraitAlt: "Портрет Никиты Кирясова",
@@ -97,12 +101,6 @@ export const homeCopy = {
       "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика и оптимизация сайтов.",
   },
 } as const;
-
-export const selectedWork = {
-  title: "Recent projects",
-  /** How many featured projects the homepage shows. */
-  limit: 5,
-};
 
 /** The paragraph that lights up word by word as it scrolls past. */
 export const manifesto = {

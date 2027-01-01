@@ -2,25 +2,27 @@
 import { Image } from "astro:assets";
 import Icon from "@/components/ui/Icon.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
-import { selectedWork } from "@/config/home";
+import { homeCopy } from "@/config/home";
+import { routePathFor, siteRoutes } from "@/config/routes";
 import { pad } from "@/lib/format";
-import { localizePath } from "@/lib/i18n";
-import { disciplineLabel, transitionName, workHref, type Work } from "@/lib/work";
+import type { Locale } from "@/lib/i18n";
+import { transitionName, workHref, type Work } from "@/lib/work";
 
 interface Props {
   work: Work[];
-  total: number;
+  locale: Locale;
 }
 
-const { work, total } = Astro.props;
+const { work, locale } = Astro.props;
+const copy = homeCopy[locale];
 ---
 
 <section class="section pb-0" aria-labelledby="work-title">
   <div class="shell">
     <SectionHead
       id="work-title"
-      title={selectedWork.title}
-      link={total > work.length ? { label: "All projects", href: localizePath(work[0]?.data.locale ?? "ru", "/work/") } : undefined}
+      title={copy.selectedWorkTitle}
+      link={{ label: copy.allWorkLink, href: routePathFor(siteRoutes, "work", locale)! }}
     />
   </div>
 
@@ -44,8 +46,8 @@ const { work, total } = Astro.props;
                   {pad(index + 1)} / {pad(work.length)}
                 </span>
                 <ul class="flex flex-wrap justify-end gap-1.5">
-                  {item.data.disciplines.map((key) => (
-                    <li class="chip chip-solid">{disciplineLabel(key)}</li>
+                  {item.data.topics.slice(0, 3).map((topic) => (
+                    <li class="chip chip-solid">{topic}</li>
                   ))}
                 </ul>
               </div>
@@ -54,8 +56,8 @@ const { work, total } = Astro.props;
                   <p class="subhead text-[clamp(1.1rem,0.9rem+0.9vw,1.75rem)] text-white/90">{item.data.headline}</p>
                   <h3 class="display display-xl mt-2">{item.data.title}</h3>
                 </div>
-                <div class="hidden flex-col items-end gap-4 sm:flex">
-                  <span class="meta text-white/85">
+                <div class="flex shrink-0 flex-col items-end gap-4">
+                  <span class="meta hidden text-white/85 sm:inline">
                     {item.data.sector} · {item.data.year}
                   </span>
                   <span class="arrow-circle stack-arrow">
@@ -73,7 +75,7 @@ const { work, total } = Astro.props;
 
 <style>
   .stack-card {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 
   @media (min-width: 48rem) {

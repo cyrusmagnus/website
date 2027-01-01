@@ -1,10 +1,12 @@
 ---
 import Hero from "@/components/home/Hero.astro";
+import WorkStack from "@/components/home/WorkStack.astro";
 import Manifesto from "@/components/home/Manifesto.astro";
 import { homeCopy } from "@/config/home";
 import { routePathFor, siteRoutes } from "@/config/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Locale } from "@/lib/i18n";
+import { featuredWork, getWork } from "@/lib/work";
 
 interface Props {
   locale: Locale;
@@ -12,6 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = homeCopy[locale];
+const work = featuredWork(await getWork(locale)).slice(0, 3);
 const alternates = {
   en: routePathFor(siteRoutes, "home", "en"),
   ru: routePathFor(siteRoutes, "home", "ru"),
@@ -26,5 +29,6 @@ const alternates = {
   showSiteDetails={false}
 >
   <Hero locale={locale} />
+  {work.length > 0 && <WorkStack work={work} locale={locale} />}
   <Manifesto locale={locale} />
 </BaseLayout>

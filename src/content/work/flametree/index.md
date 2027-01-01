@@ -14,7 +14,7 @@ year: 2026
 color: "#263447"
 ink: light
 cover: ./cover.webp
-coverAlt: Conceptual editorial artwork for an AI software platform; not a Flametree product screenshot
+coverAlt: Conceptual illustration of banking infrastructure and AI agents, not a product screenshot
 stills: []
 evidenceMedia: []
 claims:

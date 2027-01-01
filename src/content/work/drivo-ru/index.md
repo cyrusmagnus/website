@@ -38,7 +38,7 @@ claims:
     metric: Около 700 визитов из AI-ассистентов в месяц
     period: На момент публикации результата
     sourceId: pickles-drivo-geo
-featured: false
+featured: true
 order: 100
 draft: true
 ---
