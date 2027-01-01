@@ -156,7 +156,7 @@ test("About pages show localized résumé details, grouped tools, and safe links
   }
 });
 
-test("legacy Russian URLs are direct permanent redirects and drafts stay out", () => {
+test("legacy Russian URLs redirect directly to the published unprefixed cases", () => {
   const redirects = readFileSync("dist/_redirects", "utf8");
   for (const line of [
     "/ru/ / 301",
@@ -165,7 +165,9 @@ test("legacy Russian URLs are direct permanent redirects and drafts stay out", (
     "/ru/studio/ /studio/ 301",
     "/ru/journal/ /journal/ 301",
     "/ru/rss.xml /rss.xml 301",
+    ...["drivo", "flametree", "frank-media", "frostix", "okko", "sbg", "slabshop"].map(
+      (slug) => `/ru/work/${slug}/ /work/${slug}/ 301`,
+    ),
   ])
     assert.ok(redirects.includes(line), `Missing redirect ${line}`);
-  assert.doesNotMatch(redirects, /drivo|okko|frank-media|sbg|slabshop/);
 });

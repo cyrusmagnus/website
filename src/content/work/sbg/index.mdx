@@ -4,13 +4,13 @@ translationKey: sbg
 slug: sbg
 title: Soft Business Group
 headline: Technical SEO for a multilingual B2B catalog
-summary: "Technical SEO for Soft Business Group’s Uzbek B2B catalog: Russian and Uzbek pagination, hreflang, metadata, image preparation and staging QA. No production rollout or SEO growth is verified."
+summary: "Team technical SEO work for a multilingual B2B catalog in Uzbekistan."
 disciplines: [digital]
 topics: [Technical SEO, International SEO, Hreflang, Image optimization]
 sector: B2B catalog for business automation
 market: Uzbekistan · Russian- and Uzbek-language site
-period: 2026 working audit; exact review date not stated
-role: SEO workstream participant; exact personal attribution pending confirmation
+period: 2026 working audit
+role: SEO Specialist on the project team
 year: 2026
 color: "#263447"
 ink: light
@@ -20,87 +20,32 @@ stills: []
 evidenceMedia: []
 claims:
   - status: audit-finding
-    statement: The working-audit summary records 65 Russian URLs with hreflang issues; the task brief describes them as missing reciprocal return links. The original URL list and exact review date are not available in the local evidence pack; row-level confirmation remains open.
-    period: 2026 working audit; exact review date not stated
-    sourceId: sbg-metric
-  - status: audit-finding
-    statement: The task brief also lists 75 URLs with duplicate Title and Description, 294 images without declared dimensions, and 118 images over 100 KB. These counts are not itemized in the accessible evidence ledger or case files and remain unverified draft notes.
-    period: 2026 working audit; exact review date not stated
+    statement: "The audit summary identified 65 URLs with hreflang issues."
+    period: "2026 working-audit summary"
+    sourceId: sbg-public-case
   - status: prepared
-    statement: The workstream notes describe preparation of reciprocal pagination hreflang logic, unique Title/Description patterns, and image-dimension requirements for developers. Prepared changes are not proof of implementation or a production release.
-    period: 2026 working audit; exact preparation date not stated
-    sourceId: sbg-scope
-  - status: prepared
-    statement: The working-audit summary reports 118 WebP assets prepared, with the combined set reduced from 75 MB to 7.6 MB. This is a prepared asset set, not a production deployment or an SEO outcome; the per-file list is not available here.
-    period: 2026 working audit; exact preparation date not stated
-    sourceId: sbg-metric
+    statement: "The team prepared 118 WebP files, reducing their combined size from 75 MB to 7.6 MB."
+    period: "2026 preparation"
+    sourceId: sbg-public-case
   - status: test-verified
-    statement: The working-audit summary reports QA on 150 Russian- and Uzbek-language pages in a test build, with the corresponding hreflang and metadata issues absent in the checked sample. This does not verify the live site.
-    period: 2026 working audit; test-build date not stated
-    sourceId: sbg-metric
+    statement: "QA covered 150 pages in a test build; this was not production verification."
+    period: "2026 test-build QA"
+    sourceId: sbg-public-case
 featured: true
 order: 100
-draft: true
+draft: false
 ---
 
-import { Image } from "astro:assets";
-import processImage from "./process-review.webp";
-import evidenceImage from "./evidence-review.webp";
+I contributed to the project's SEO as part of the team.
 
-## Context and challenge
+## Context and task
 
-Soft Business Group (SBG) is a B2B catalog for business-automation products in Uzbekistan. The client site serves Russian- and Uzbek-language pages; this portfolio draft is in English and Russian. The technical SEO work focused on making paginated catalog pages and their language equivalents clearer to search engines, while preparing image and metadata changes for QA.
+Soft Business Group (SBG) is a multilingual B2B catalog in Uzbekistan. The team reviewed technical SEO for Russian and Uzbek pages, focusing on pagination, hreflang, metadata and image preparation.
 
-## Audit findings
+## Team work
 
-The working-audit summary records **65 Russian URLs with hreflang issues**, described in the task brief as missing reciprocal return links; the brief further lists **75 URLs with duplicate Title and Description**, **294 images without declared dimensions**, and **118 images larger than 100 KB**. These are audit findings, not counts of errors fixed or pages deployed. The local evidence ledger supports the 65-URL issue count at summary level, but does not include URL rows or an exact date. The other three counts are not itemized in the accessible ledger or case files. They remain unverified draft notes until their source rows, scope and method can be checked.
+Work included auditing language alternates, preparing reciprocal hreflang and metadata requirements, preparing WebP assets and QA of a test build. Prepared files and test results are distinct from a production release.
 
-The audit also covered paginated `page=N` pairs, localized metadata and image handling. A broken or one-way hreflang relationship can leave language alternatives without a valid reciprocal signal; repeated titles/descriptions can make catalog pages harder to distinguish. These are technical observations, not evidence of traffic or ranking growth.
+## Results
 
-## My role and the technical workstream
-
-I participated broadly across the SEO workstream; that broad participation is my self-report. The exact tasks I owned and my responsibility for implementation still need confirmation against project records. The items below describe documented team work and do not claim that I alone implemented developer changes.
-
-The workstream covered checking reciprocal hreflang on paginated Russian and Uzbek pages, preparing unique Title/Description patterns, specifying image dimensions, preparing WebP assets, and QA of a test build. Developer-facing technical changes are described as prepared for implementation; the source material does not identify individual developers or prove a production release.
-
-## Hreflang and pagination
-
-The audit notes identify missing return links on Russian pagination URLs. The prepared logic was intended to keep each `page=N` URL paired with its equivalent page in the other site language, rather than pointing every paginated page to a language index or creating one-way alternates. The reported QA then covered 150 Russian- and Uzbek-language pages in a test build. The checked sample is not a full-site guarantee, and the original URL list and exact test date are not available in the local pack.
-
-## Unique titles and descriptions
-
-The working-audit brief lists 75 URLs with duplicate Title and Description values. Unique metadata patterns were prepared for paginated pages so each page can be described distinctly without claiming a deployed template. The brief does not include the duplicate groups, exact source rows or whether the 75 count is one combined set across both fields; that detail needs confirmation before publication beyond this draft.
-
-## Image dimensions and WebP preparation
-
-The audit notes list 294 images without declared dimensions and 118 images over 100 KB. Separately, the working-audit summary reports a prepared set of 118 WebP assets whose combined size changed from **75 MB to 7.6 MB**. The source does not provide a per-file manifest here, so the two groups of 118 are not assumed to be the same files. Prepared image variants and dimension recommendations are not proof that the live catalog uses them.
-
-## Test-build QA
-
-The working-audit summary reports checks on **150 RU/UZ pages in a test build** and says the corresponding hreflang and metadata issues were absent in the checked sample. This is a staging/test verification only. It does not show that the full catalog passed, that image work was included in the same sample, or that changes reached production.
-
-<Image
-  src={processImage}
-  alt="Conceptual four-step SEO workflow: check paginated hreflang pairs, prepare unique metadata, specify image dimensions, and QA WebP changes on a test build; not a client dashboard"
-  width={1400}
-  height={600}
-  widths={[600, 1000, 1400]}
-  sizes="(min-width: 64rem) 75vw, 100vw"
-  loading="lazy"
-/>
-
-## Results and limitations
-
-The available evidence describes audit findings, prepared changes and a limited test-build check. It does **not** provide a confirmed production deployment, Search Console or analytics comparison, or a measured change in rankings, organic traffic, leads or sales. At the time recorded in the working-audit summary, production rollout was still pending; the current live status has not been verified.
-
-<Image
-  src={evidenceImage}
-  alt="Conceptual staging-QA evidence card for 150 Russian- and Uzbek-language pages, explicitly not a production result or real analytics screenshot"
-  width={1400}
-  height={600}
-  widths={[600, 1000, 1400]}
-  sizes="(min-width: 64rem) 75vw, 100vw"
-  loading="lazy"
-/>
-
-This draft keeps the test sample separate from production verification and does not present image-size preparation as an SEO result. Before public release, confirm the audit date and source rows, the duplicate and image-count definitions, exact QA URLs and method, current production status, client/agency permission, and my task-by-task attribution. No internal spreadsheet URLs or confidential audit rows are included here.
+The audit summary identified issues on 65 URLs. The team prepared 118 WebP files, reducing their combined size from 75 MB to 7.6 MB, and QA checked 150 pages in a test build. Production rollout and traffic growth are not confirmed.

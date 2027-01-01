@@ -27,7 +27,7 @@ const workClaimLabels: Record<Locale, Record<WorkClaimStatus, string>> = {
     prepared: "Prepared for implementation",
     "test-verified": "Verified on test",
     "production-verified": "Verified in production",
-    "measured-seo-result": "Measured SEO result",
+    "measured-seo-result": "Measured result",
   },
   ru: {
     "audit-finding": "Выявлено в ходе аудита",
@@ -35,7 +35,7 @@ const workClaimLabels: Record<Locale, Record<WorkClaimStatus, string>> = {
     prepared: "Подготовлено к внедрению",
     "test-verified": "Проверено на тестовой версии",
     "production-verified": "Проверено на основном сайте",
-    "measured-seo-result": "Измеренный SEO-результат",
+    "measured-seo-result": "Измеренный результат",
   },
 };
 

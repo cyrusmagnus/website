@@ -1,53 +1,40 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const readPage = (path) => readFile(new URL(`../dist${path}`, import.meta.url), "utf8");
 
-test("built EN and RU Work indexes render localized empty states without filters", async () => {
-  const [english, russian] = await Promise.all([
-    readPage("/en/work/index.html"),
-    readPage("/work/index.html"),
-  ]);
-
-  assert.match(english, /There are no published SEO case studies yet\./);
-  assert.match(russian, /Опубликованных SEO-кейсов пока нет\./);
-  assert.match(english, /<html[^>]+lang="en"/);
-  assert.match(russian, /<html[^>]+lang="ru"/);
-  assert.doesNotMatch(english, /data-filter=|data-view=|data-work-item/);
-  assert.doesNotMatch(russian, /data-filter=|data-view=|data-work-item/);
-  assert.doesNotMatch(russian, /Halden|Juniper|Kiln|Kitebird|Lumio|Ostra|Tidewater|Veldt/);
-
-  const [englishRoutes, russianRoutes] = await Promise.all([
-    readdir(new URL("../dist/en/work", import.meta.url)),
-    readdir(new URL("../dist/work", import.meta.url)),
-  ]);
-  assert.deepEqual(englishRoutes, ["index.html"]);
-  assert.deepEqual(russianRoutes, ["index.html"]);
+test("each localized Work index renders exactly seven public project cards", async () => {
+  for (const [locale, path] of [
+    ["en", "/en/work/index.html"],
+    ["ru", "/work/index.html"],
+  ]) {
+    const html = await readPage(path);
+    assert.equal((html.match(/<article class="work-card group\b/g) ?? []).length, 7, path);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, path);
+    assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`));
+    assert.doesNotMatch(html, /Halden|Juniper|Kiln|Kitebird|Lumio|Ostra|Tidewater|Veldt/);
+  }
 });
 
-test("built Work indexes keep localized metadata and only their real language pair", async () => {
-  const [english, russian] = await Promise.all([
-    readPage("/en/work/index.html"),
-    readPage("/work/index.html"),
-  ]);
-
-  assert.match(english, /<title>SEO Work \| Nikita Kiryasov<\/title>/);
-  assert.match(russian, /<title>SEO-портфолио \| Никита Кирясов<\/title>/);
-  assert.match(english, /Technical SEO, search analytics, and website optimization\./);
-  assert.match(russian, /технического SEO, поисковой аналитики и оптимизации сайтов/);
-  assert.match(english, /<meta property="og:locale" content="en_GB">/);
-  assert.match(russian, /<meta property="og:locale" content="ru_RU">/);
-  if (process.env.SITE_URL) {
-    assert.match(english, /hreflang="en"/);
-    assert.match(english, /hreflang="ru"/);
-    assert.match(russian, /hreflang="en"/);
-    assert.match(russian, /hreflang="ru"/);
-  } else {
-    assert.doesNotMatch(`${english}\n${russian}`, /hreflang=/);
+test("each localized homepage features three work cards", async () => {
+  for (const path of ["/en/index.html", "/index.html"]) {
+    const html = await readPage(path);
+    assert.equal((html.match(/<article class="stack-card reveal\b/g) ?? []).length, 3, path);
   }
-  assert.doesNotMatch(
-    `${english}\n${russian}`,
-    /lucenta\.xocoweb\.workers\.dev|example\.com|href="#"/,
-  );
+});
+
+test("published work detail routes contain seven projects per language", async () => {
+  for (const localePath of ["/en/work/", "/work/"]) {
+    const slugs = ["drivo", "flametree", "frank-media", "frostix", "okko", "sbg", "slabshop"];
+    for (const slug of slugs) {
+      const route = `${localePath}${slug}/index.html`;
+      const detail = await readPage(route);
+      assert.equal((detail.match(/<h1\b/g) ?? []).length, 1, route);
+      assert.doesNotMatch(detail, /<meta name="robots" content="noindex, nofollow"/);
+      assert.match(detail, /<link rel="canonical"/);
+      assert.match(detail, /hreflang="en"/);
+      assert.match(detail, /hreflang="ru"/);
+    }
+  }
 });

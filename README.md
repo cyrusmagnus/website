@@ -14,7 +14,7 @@ Personal SEO portfolio for Nikita Kiryasov (Никита Кирясов), an SEO
 - `/en/rss.xml` — English RSS feed
 - Former published Russian `/ru/` routes redirect permanently to the corresponding unprefixed route.
 
-The site is statically generated. Canonical URLs, absolute Open Graph URLs, and the sitemap are enabled when a valid production `SITE_URL` is configured. The contact form is intentionally disabled until a real submission endpoint is provided.
+The site is statically generated at [https://portfolio.kiryasov.workers.dev](https://portfolio.kiryasov.workers.dev). Canonical URLs, absolute Open Graph URLs, and the sitemap use the production `SITE_URL`. The contact form is intentionally disabled until a real submission endpoint is provided.
 
 ## Stack
 
@@ -54,7 +54,7 @@ Run the release checks:
 pnpm run release:check
 ```
 
-The release check requires `SITE_URL` to be set to the confirmed production HTTPS origin. Do not use a preview URL or localhost as the production origin. Without `SITE_URL`, a local build can still run, but it does not generate a sitemap or production canonical URLs and must not be published as a release.
+Use the confirmed production origin for release checks and builds. In PowerShell, run `$env:SITE_URL = "https://portfolio.kiryasov.workers.dev"; pnpm run release:check` (in cmd.exe: `set SITE_URL=https://portfolio.kiryasov.workers.dev&& pnpm run release:check`). A build without `SITE_URL` does not generate production canonical URLs or the sitemap and must not be published as a release.
 
 ## Content and configuration
 
@@ -64,4 +64,4 @@ The release check requires `SITE_URL` to be set to the confirmed production HTTP
 - Content schemas: [`src/content.config.ts`](src/content.config.ts)
 - Routes and localization: [`src/config/routes.ts`](src/config/routes.ts), [`src/lib/i18n.ts`](src/lib/i18n.ts), and [`src/pages/en/`](src/pages/en/)
 
-Before publishing, verify that case-study details, article authorship, and any claims in the content are approved and accurate. No production domain or public contact channel is configured yet.
+Before publishing, verify that case-study details, article authorship, and any claims in the content are approved and accurate. The production URL is `https://portfolio.kiryasov.workers.dev`; no public contact channel is configured yet.
