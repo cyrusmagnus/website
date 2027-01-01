@@ -23,6 +23,8 @@ const work = defineCollection({
       /** Localized case headline and search description. */
       headline: z.string().min(1).max(60),
       summary: z.string().min(40).max(240),
+      /** Optional short measured result highlighted on project cards. */
+      cardResult: z.string().trim().min(1).max(120).optional(),
       /** Existing site taxonomy; SEO topics can be supplied without changing its filters. */
       disciplines: z.array(z.enum(disciplineKeys)).min(1),
       topics: z.array(z.string().trim().min(1)).default([]),

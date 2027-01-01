@@ -105,3 +105,36 @@ test("Frank Media and Okko label historical results as project results from befo
     assert.equal((listing.match(new RegExp(note, "g")) ?? []).length, 2, `${path} card notes`);
   }
 });
+
+test("project cards highlight the new measured results", async () => {
+  for (const [path, phrases] of [
+    [
+      "/en/work/index.html",
+      ["Top-10 queries: 16 → 40 (×2.5)", "54 → 68 queries in top 10", "≈700 AI visits/month"],
+    ],
+    [
+      "/work/index.html",
+      [
+        "Запросы в топ-10: 16 → 40 (×2,5)",
+        "54 → 68 запросов в топ-10",
+        "≈700 визитов из ИИ в месяц",
+      ],
+    ],
+  ]) {
+    const html = await readPage(path);
+    for (const phrase of phrases) assert.ok(html.includes(phrase), `${path} shows ${phrase}`);
+  }
+});
+
+test("measured results appear above the cover on Drivo, SBG and Slabshop pages", async () => {
+  for (const localePath of ["/en/work/", "/work/"]) {
+    for (const slug of ["drivo", "sbg", "slabshop"]) {
+      const route = `${localePath}${slug}/index.html`;
+      const html = await readPage(route);
+      const results = html.indexOf('id="results-title"');
+      const cover = html.indexOf('class="case-cover');
+      assert.ok(results > 0, `${route} renders the results section`);
+      assert.ok(cover > results, `${route} places results above the cover`);
+    }
+  }
+});

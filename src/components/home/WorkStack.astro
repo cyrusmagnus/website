@@ -57,6 +57,13 @@ const copy = homeCopy[locale];
                   <p class="subhead text-[clamp(1.1rem,0.9rem+0.9vw,1.75rem)] text-white/90">{item.data.headline}</p>
                   <h3 class="display display-xl mt-2">{item.data.title}</h3>
                   {
+                    item.data.cardResult && (
+                      <p class="mt-2 text-sm font-semibold text-white sm:text-base">
+                        {item.data.cardResult}
+                      </p>
+                    )
+                  }
+                  {
                     item.data.resultAttribution === "project-before-participation" && (
                       <p class="meta mt-2 text-white/85">
                         {getUiText(locale, "work.card.historicalNote")}

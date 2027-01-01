@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { work, eager = false, class: className } = Astro.props;
-const { title, headline, cover, coverAlt, topics, year, color, locale, resultAttribution } = work.data;
+const { title, headline, cover, coverAlt, topics, year, color, locale, resultAttribution, cardResult } = work.data;
 const historical = resultAttribution === "project-before-participation";
 ---
 
@@ -33,6 +33,14 @@ const historical = resultAttribution === "project-before-participation";
           {title}
         </h2>
         <p class="subhead mt-1.5 text-lg text-ink-2">{headline}</p>
+        {
+          cardResult && (
+            <p class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="meta">{getUiText(locale, "work.card.result")}</span>
+              <span class="font-semibold text-ink">{cardResult}</span>
+            </p>
+          )
+        }
         {
           historical && (
             <p class="meta mt-2 text-ink-2">{getUiText(locale, "work.card.historicalNote")}</p>

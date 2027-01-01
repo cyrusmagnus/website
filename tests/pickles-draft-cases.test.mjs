@@ -137,3 +137,96 @@ test("demo projects remain drafts and have no built case routes", () => {
     assert.equal(existsSync(routeFile(`/en/work/${key}/`)), false, `${key} remains unpublished`);
   }
 });
+
+test("Drivo, SBG and Slabshop publish the new measured results and evidence", () => {
+  const expected = {
+    drivo: {
+      en: [
+        "58.1k clicks",
+        "4.98M impressions",
+        "2.52k clicks",
+        "106k impressions",
+        "≈700",
+        "drivo.webp",
+        "ai-drivo.webp",
+      ],
+      ru: [
+        "58,1 тыс. кликов",
+        "4,98 млн показов",
+        "2,52 тыс. кликов",
+        "106 тыс. показов",
+        "≈700",
+        "drivo.webp",
+        "ai-drivo.webp",
+      ],
+    },
+    sbg: {
+      en: [
+        "Top-10: 16 → 40",
+        "Top-3: 6 → 16",
+        "1.88k clicks",
+        "270 clicks",
+        "sbg.webp",
+        "ai-sbg.webp",
+        "sbg-google-rankings.webp",
+        "27 snapshots",
+      ],
+      ru: [
+        "Топ-10: 16 → 40",
+        "Топ-3: 6 → 16",
+        "1,88 тыс. кликов",
+        "270 кликов",
+        "sbg.webp",
+        "ai-sbg.webp",
+        "sbg-google-rankings.webp",
+        "27 замеров",
+      ],
+    },
+    slabshop: {
+      en: [
+        "54 → 58 → 68",
+        "29 → 24 → 40",
+        "5.88k clicks",
+        "983 clicks",
+        "slab.webp",
+        "ai-slab.webp",
+        "slabshop-google-rankings.webp",
+        "Winter-season demand",
+      ],
+      ru: [
+        "54 → 58 → 68",
+        "29 → 24 → 40",
+        "5,88 тыс. кликов",
+        "983 клика",
+        "slab.webp",
+        "ai-slab.webp",
+        "slabshop-google-rankings.webp",
+        "Зимний сезон",
+      ],
+    },
+  };
+  for (const [key, locales] of Object.entries(expected)) {
+    for (const locale of ["en", "ru"]) {
+      const folder = `${key}${locale === "ru" ? "-ru" : ""}`;
+      const file = `src/content/work/${folder}/index.${["drivo"].includes(key) ? "md" : "mdx"}`;
+      const content = readFileSync(file, "utf8");
+      for (const phrase of locales[locale]) {
+        assert.ok(content.includes(phrase), `${file} includes ${phrase}`);
+      }
+      assert.match(content, /^cardResult: .+$/m, `${file} has a card result`);
+      assert.doesNotMatch(
+        content,
+        /does not claim traffic growth|не заявляет рост|does not claim SEO growth|не заявляет SEO-рост/i,
+        `${file} uses measured results instead of absence wording`,
+      );
+      if (key === "sbg") {
+        const rows = content.match(/^\s+- label: "\d{2}\.\d{2}\.2026"$/gm) ?? [];
+        assert.equal(rows.length, 27, `${file} includes all 27 Topvisor snapshots`);
+      }
+      if (key === "slabshop") {
+        const rows = content.match(/^\s+- label: "\d{2}\.\d{2}\.2026"$/gm) ?? [];
+        assert.equal(rows.length, 3, `${file} includes all 3 Topvisor snapshots`);
+      }
+    }
+  }
+});

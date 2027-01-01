@@ -12,7 +12,7 @@ interface Props {
 
 const { block, locale, historical = false } = Astro.props;
 const ratio = `${block.image.width} / ${block.image.height}`;
-const full = await getImage({ src: block.image, width: Math.min(block.image.width, 1600) });
+const full = await getImage({ src: block.image, width: Math.min(block.image.width, 1600), quality: 90 });
 const openLabel = getUiText(locale, "work.case.openImage");
 ---
 
@@ -30,6 +30,7 @@ const openLabel = getUiText(locale, "work.case.openImage");
       alt={block.alt}
       widths={[480, 800, 1200, 1600]}
       sizes="(min-width: 64rem) 72vw, 100vw"
+      quality={90}
       loading="lazy"
     />
   </a>

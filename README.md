@@ -59,7 +59,7 @@ Use the confirmed production origin for release checks and builds. In PowerShell
 
 - Site identity, navigation, and contact settings: [`src/config/site.ts`](src/config/site.ts)
 - Page copy and section data: [`src/config/`](src/config/)
-- Work entries: [`src/content/work/`](src/content/work/) (seven RU/EN project pairs, each with evidence media and claims)
+- Work entries: [`src/content/work/`](src/content/work/) (seven RU/EN project pairs, each with evidence media and claims; optional `cardResult` highlights a short measured result on project cards)
 - Draft journal entries (not published): [`src/content/journal/`](src/content/journal/)
 - Content schemas: [`src/content.config.ts`](src/content.config.ts)
 - Routes and localization: [`src/config/routes.ts`](src/config/routes.ts), [`src/lib/i18n.ts`](src/lib/i18n.ts), and [`src/pages/en/`](src/pages/en/)
