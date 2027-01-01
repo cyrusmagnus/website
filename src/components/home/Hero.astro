@@ -13,7 +13,7 @@ const copy = homeCopy[locale];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="shell grid items-center gap-8 pb-[clamp(4rem,8vw,8rem)] pt-[calc(var(--header-h)+clamp(2rem,5vw,5rem))] lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.8fr)] lg:gap-[clamp(3rem,8vw,9rem)]">
+  <div class="shell grid items-center gap-8 pb-[clamp(1rem,2.5vw,2rem)] pt-[calc(var(--header-h)+clamp(2rem,5vw,5rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,1fr)] lg:gap-[clamp(2rem,4vw,4rem)]">
     <div class="min-w-0">
       <h1 id="hero-title" class="display display-xl">
         <span class="mask-line" style="--i:1"><span>{copy.name}</span></span>
@@ -30,7 +30,7 @@ const copy = homeCopy[locale];
     </div>
 
     <Picture
-      class="aspect-[4/5] w-full object-cover object-center"
+      class="aspect-[4/5] w-full max-w-[22rem] justify-self-center object-cover object-center md:max-w-[26.875rem] lg:justify-self-end"
       src={portrait}
       widths={[360, 480, 640, 800]}
       sizes="(min-width: 64rem) 40vw, calc(100vw - 2 * var(--gutter))"
