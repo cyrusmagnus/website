@@ -18,7 +18,12 @@ cover: ./cover.webp
 coverAlt: Conceptual illustration of banking infrastructure and AI agents, not a product screenshot
 stills: []
 evidenceMedia: []
-claims: []
+claims:
+  - status: measured-seo-result
+    statement: "Visits from AI assistants grew from 15 to 80 per month during the first three months of the project team's work."
+    metric: "15 → 80 monthly visits"
+    period: "First three months of work"
+    sourceId: flametree-workspace-case
 featured: false
 order: 100
 draft: false
@@ -32,10 +37,10 @@ Flametree develops AI agents for banks and entered Mexico as its first Latin Ame
 
 ## Team work
 
-The team reviewed the site and documentation, organized search semantics, prepared bilingual landing-page and competitor-comparison briefs, planned content, and researched visibility in AI answers. The work also covered documentation discoverability and coordination across SEO and GEO tasks.
+The team reviewed the site and documentation, organized search semantics, prepared bilingual landing-page and competitor-comparison briefs, planned content, and researched visibility in AI answers. The work covered 83 problem URLs and a separate reconciliation of 183 legacy documentation pages with current addresses. Citations, brand mentions, and recommendations in AI answers were evaluated separately.
 
 ## Results
 
-The public source describes the SEO/GEO work and team process. No unverified inquiry, sale or traffic figures are presented.
+During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. This is the project team's result. Sales and inquiry figures are not stated.
 
-[Source of results](https://pickles.team/en/cases/flametree).
+[Source of results](https://workspace.ru/cases/kak-my-pomogli-flametree-prevratit-ii-poisk-v-kanal-prodazh-rost-trafika-v-pyat-raz/).

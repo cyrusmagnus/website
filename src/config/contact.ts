@@ -3,17 +3,19 @@ import type { Locale } from "@/lib/i18n";
 export const contactCopy = {
   en: {
     title: "Contact",
-    description: "Public contact details for Nikita Kiryasov have not been provided.",
+    description: "Contact Nikita Kiryasov to discuss an SEO project.",
     heading: "Contact",
-    notice: "A public contact channel has not been provided yet.",
-    emailLabel: "Email",
+    notice: "Get in touch to discuss an SEO project.",
+    telegramLabel: "Message on Telegram",
+    emailLabel: "Send an email",
   },
   ru: {
     title: "Контакты",
-    description: "Публичные контактные данные Никиты Кирясова пока не указаны.",
+    description: "Свяжитесь с Никитой Кирясовым, чтобы обсудить SEO-проект.",
     heading: "Контакты",
-    notice: "Публичный способ связи пока не указан.",
-    emailLabel: "Электронная почта",
+    notice: "Свяжитесь со мной, чтобы обсудить SEO-проект",
+    telegramLabel: "Написать в Telegram",
+    emailLabel: "Написать на почту",
   },
 } satisfies Record<
   Locale,
@@ -22,6 +24,7 @@ export const contactCopy = {
     description: string;
     heading: string;
     notice: string;
+    telegramLabel: string;
     emailLabel: string;
   }
 >;

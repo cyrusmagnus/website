@@ -33,6 +33,12 @@ export const homeCopy = {
         description:
           "I work on landing-page structure, search terms, content, metadata, and internal links.",
       },
+      {
+        id: "geo",
+        title: "GEO & AI Search",
+        description:
+          "I research how AI assistants find and recommend companies, analyzing prompts, sources, and brand visibility. I also measure visits to the site from AI separately.",
+      },
     ],
     approachTitle: "My approach",
     steps: [
@@ -48,7 +54,7 @@ export const homeCopy = {
 
     title: "Nikita Kiryasov — SEO Portfolio",
     description:
-      "The personal SEO portfolio of Nikita Kiryasov, SEO Specialist, focused on technical SEO, search analytics, and website optimization.",
+      "The personal SEO portfolio of Nikita Kiryasov, SEO Specialist, focused on technical SEO, search analytics, website optimization, and GEO & AI Search.",
   },
   ru: {
     name: "Никита Кирясов",
@@ -83,6 +89,12 @@ export const homeCopy = {
         description:
           "Работаю со структурой посадочных страниц, семантикой, контентом, метатегами и внутренними ссылками.",
       },
+      {
+        id: "geo",
+        title: "GEO и AI-поиск",
+        description:
+          "Исследую, как ИИ-ассистенты находят и рекомендуют компании, анализирую запросы, источники и видимость бренда. Отдельно оцениваю переходы на сайт из ИИ.",
+      },
     ],
     approachTitle: "Мой подход",
     steps: [
@@ -98,7 +110,7 @@ export const homeCopy = {
 
     title: "Никита Кирясов — SEO-портфолио",
     description:
-      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика и оптимизация сайтов.",
+      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика, оптимизация сайтов и GEO и AI-поиск.",
   },
 } as const;
 

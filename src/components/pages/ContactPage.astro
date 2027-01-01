@@ -15,6 +15,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = contactCopy[locale];
 const identity = publicIdentity[locale];
+const telegram = siteConfig.socials.find((social) => social.label === "Telegram");
 const alternates = {
   en: routePathFor(siteRoutes, "contact", "en"),
   ru: routePathFor(siteRoutes, "contact", "ru"),
@@ -26,7 +27,6 @@ const alternates = {
   title={copy.title}
   description={copy.description}
   alternates={alternates}
-  showSiteDetails={false}
   includeSiteSchema={false}
 >
   <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
@@ -41,25 +41,26 @@ const alternates = {
       <p class="lead mt-4 max-w-[46ch]">{copy.notice}</p>
     </div>
 
-    {(siteConfig.email || siteConfig.socials.length > 0) && (
+    {(siteConfig.email || telegram) && (
       <aside class="lg:col-span-5" aria-label={copy.heading}>
-        {siteConfig.email && (
-          <p>
-            <span class="meta block">{copy.emailLabel}</span>
-            <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under mt-2 inline-block break-all">{siteConfig.email}</a>
-          </p>
-        )}
-        {siteConfig.socials.length > 0 && (
-          <ul class="mt-8 flex flex-wrap gap-2">
-            {siteConfig.socials.map((social) => (
-              <li>
-                <a href={social.href} class="social-icon" aria-label={social.label} {...outbound(social.href, "me noopener")}>
-                  <Icon name={socialIcon(social.label)} class="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul class="mt-6 grid gap-3">
+          {telegram && (
+            <li>
+              <a href={telegram.href} class="btn w-full justify-between" {...outbound(telegram.href, "me noopener")}>
+                <span>{copy.telegramLabel}</span>
+                <span class="btn-dot"><Icon name={socialIcon(telegram.label)} class="size-5" /></span>
+              </a>
+            </li>
+          )}
+          {siteConfig.email && (
+            <li>
+              <a href={`mailto:${siteConfig.email}`} class="btn btn-ghost w-full justify-between">
+                <span>{copy.emailLabel}</span>
+                <span class="btn-dot"><Icon name="social-envelope" class="size-5" /></span>
+              </a>
+            </li>
+          )}
+        </ul>
       </aside>
     )}
   </section>

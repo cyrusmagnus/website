@@ -26,9 +26,10 @@ export const expertiseCopy = {
   en: {
     title: "SEO Expertise",
     description:
-      "SEO expertise of Nikita Kiryasov: technical SEO, search analytics, and website optimization.",
+      "SEO expertise of Nikita Kiryasov: technical SEO, search analytics, website optimization, and GEO & AI Search.",
     heading: "SEO Expertise",
     intro: "Professional areas of focus in search engine optimization.",
+    relatedLabel: "Related projects",
     areas: [
       {
         id: "technical-seo",
@@ -71,14 +72,28 @@ export const expertiseCopy = {
           "Internal linking",
         ],
       },
+      {
+        id: "geo",
+        title: "GEO & AI Search",
+        description:
+          "I research how AI assistants find and recommend companies, analyzing prompts, sources, and brand visibility. I also measure visits to the site from AI separately.",
+        topicsLabel: "Focus areas",
+        topics: [
+          "Prompt analysis",
+          "Citations and recommendations",
+          "Multilingual search",
+          "AI referral analytics",
+        ],
+      },
     ],
   },
   ru: {
     title: "SEO-компетенции",
     description:
-      "Профессиональные направления Никиты Кирясова в SEO: техническое SEO, поисковая аналитика и оптимизация сайтов.",
+      "Профессиональные направления Никиты Кирясова в SEO: техническое SEO, поисковая аналитика, оптимизация сайтов и GEO и AI-поиск.",
     heading: "SEO-компетенции",
     intro: "Профессиональные направления в поисковой оптимизации.",
+    relatedLabel: "Примеры работ",
     areas: [
       {
         id: "technical-seo",
@@ -121,6 +136,19 @@ export const expertiseCopy = {
           "Внутренняя перелинковка",
         ],
       },
+      {
+        id: "geo",
+        title: "GEO и AI-поиск",
+        description:
+          "Исследую, как ИИ-ассистенты находят и рекомендуют компании, анализирую запросы, источники и видимость бренда. Отдельно оцениваю переходы на сайт из ИИ.",
+        topicsLabel: "Основные темы",
+        topics: [
+          "Анализ промптов",
+          "Цитирование и рекомендации",
+          "Многоязычный поиск",
+          "Аналитика AI-переходов",
+        ],
+      },
     ],
   },
 } satisfies Record<
@@ -130,6 +158,7 @@ export const expertiseCopy = {
     description: string;
     heading: string;
     intro: string;
+    relatedLabel: string;
     areas: readonly ExpertiseArea[];
   }
 >;

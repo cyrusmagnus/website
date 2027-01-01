@@ -38,8 +38,7 @@ export const siteConfig = {
   dateLocale: "ru-RU",
   /** No approved social-card image; omit image metadata until a neutral asset is prepared. */
   socialImage: "",
-  email: "",
-  /** No public contact channel has been approved yet. */
+  email: "kiryasovnikita0@gmail.com",
   action: { label: "Contact", href: "/contact/" },
   /** The short line beside the status dot in the header and hero. Leave empty to hide both. */
   availability: "",
@@ -55,7 +54,10 @@ export const siteConfig = {
     phone: string;
     timeZone: string;
   }[],
-  socials: [] as { label: string; href: string }[],
+  socials: [{ label: "Telegram", href: "https://t.me/nikita_kiryasov" }] as {
+    label: string;
+    href: string;
+  }[],
 };
 
 export const siteSeoDefaults: Partial<Record<Locale, { title: string; description: string }>> = {

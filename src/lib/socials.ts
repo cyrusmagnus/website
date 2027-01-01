@@ -4,6 +4,7 @@ const byLabel: Record<string, string> = {
   Instagram: "social-instagram",
   LinkedIn: "social-linkedin",
   RSS: "social-rss",
+  Telegram: "social-telegram",
   X: "social-twitter-x",
 };
 

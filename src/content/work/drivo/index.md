@@ -20,8 +20,8 @@ stills: []
 evidenceMedia: []
 claims:
   - status: measured-seo-result
-    statement: "Drivo appeared among the top five AI recommendations for car rental in New York."
-    metric: "Top 5 AI recommendations"
+    statement: "Drivo appeared among the top five AI recommendations for tracked car-rental queries in the New York area."
+    metric: "Top 5 for tracked New York car-rental queries"
     period: "2026 reported results"
     sourceId: drivo-public-case
   - status: measured-seo-result
@@ -44,11 +44,11 @@ Drivo operates five rental locations in the New York area. The team worked to im
 
 - Researched about **500 prompts** in English and Russian, separating branded searches from rental-provider comparisons.
 - Grouped local intent across Drivo’s **five rental locations** and mapped it to location and comparison pages.
-- Updated **more than 50 landing pages** with pickup details, rental terms, FAQs and structured data; prepared `llms.txt`.
+- Updated **more than 50 site pages** with pickup details, rental terms, FAQs and structured data; prepared `llms.txt`.
 - Tracked AI-assistant visits separately from ordinary organic search.
 
 ## Reported results
 
-The public case reports top-five AI recommendations in New York and about 700 monthly visits from AI assistants. These are project-level figures, not individual contributions.
+The public case reports top-five AI recommendations for tracked car-rental queries in the New York area, not an overall rank across all AI answers, and about 700 monthly visits from AI assistants. These are project-level figures, not individual contributions.
 
 [Source of results](https://pickles.team/en/cases/drivo-geo).

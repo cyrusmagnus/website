@@ -23,7 +23,7 @@ const aboutHref = routePathFor(siteRoutes, "about", locale)!;
       {copy.areas.map((area, index) => (
         <li id={area.id} class="grid gap-3 border-b border-line py-6 md:grid-cols-[3rem_minmax(12rem,0.8fr)_1fr] md:gap-8 md:py-8">
           <span class="meta pt-1">{String(index + 1).padStart(2, "0")}</span>
-          <h3 class="display display-sm">{area.title}</h3>
+          <h3 class="display display-sm"><a class="link-under" href={`${expertiseHref}#${area.id}`}>{area.title}</a></h3>
           <p class="max-w-[54ch] text-mute">{area.description}</p>
         </li>
       ))}

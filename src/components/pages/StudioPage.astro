@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import portrait from "@/assets/home/nikita-kiryasov-portrait.png";
 import { profile } from "@/config/studio";
 import { routePathFor, siteRoutes } from "@/config/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -21,19 +23,30 @@ const alternates = {
   title={copy.title}
   description={copy.description}
   alternates={alternates}
-  showSiteDetails={false}
   includeSiteSchema={false}
 >
   <section class="shell pt-[calc(var(--header-h)+clamp(4rem,10vw,9rem))] pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="about-title">
-    <header class="max-w-[52rem]">
-      <p class="meta rise" style="--i:1">{copy.label}</p>
-      <h1 id="about-title" class="display display-xl mt-5" style="--i:2">
-        <span class="mask-line"><span>{copy.heading}</span></span>
-      </h1>
-      <p class="display display-md mt-8 text-mute" style="--i:3">{copy.name}</p>
-      <p class="lead mt-4">{copy.role}</p>
-      <p class="mt-5 max-w-[58ch] text-mute">{copy.intro}</p>
-    </header>
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,1fr)] lg:items-start lg:gap-[clamp(2rem,4vw,4rem)]">
+      <header class="max-w-[52rem]">
+        <p class="meta rise" style="--i:1">{copy.label}</p>
+        <h1 id="about-title" class="display display-xl mt-5" style="--i:2">
+          <span class="mask-line"><span>{copy.heading}</span></span>
+        </h1>
+        <p class="display display-md mt-8 text-mute" style="--i:3">{copy.name}</p>
+        <p class="lead mt-4">{copy.role}</p>
+        <p class="mt-5 max-w-[58ch] text-mute">{copy.intro}</p>
+      </header>
+      <Picture
+        class="aspect-[4/5] w-full max-w-[22rem] justify-self-center object-cover object-center md:max-w-[26.875rem] lg:justify-self-end"
+        src={portrait}
+        widths={[360, 480, 640, 800]}
+        sizes="(min-width: 64rem) 36vw, calc(100vw - 2 * var(--gutter))"
+        formats={["avif", "webp"]}
+        alt={copy.portraitAlt}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
 
     <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="experience-title">
       <h2 id="experience-title" class="meta">{copy.experienceTitle}</h2>

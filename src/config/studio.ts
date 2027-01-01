@@ -28,6 +28,7 @@ export const profile = {
       "Professional SEO experience across Pickles, SEO Team, WebBooster, and Web2, covering technical SEO, analytics, and automation.",
     heading: "About",
     label: "Professional profile",
+    portraitAlt: "Portrait of Nikita Kiryasov",
     intro:
       "I combine technical and on-page SEO, search analysis, and automation to help teams identify priorities and check implementations.",
     experienceTitle: "Professional experience",
@@ -72,6 +73,7 @@ export const profile = {
       "Профессиональный опыт в Pickles, SEO Team, WebBooster и Web2: техническое SEO, аналитика, исследование семантики и автоматизация.",
     heading: "Обо мне",
     label: "Профессиональный профиль",
+    portraitAlt: "Портрет Никиты Кирясова",
     intro:
       "Соединяю техническое и on-page SEO, анализ поисковой выдачи и автоматизацию, чтобы помогать командам определять приоритеты и проверять внедрения.",
     experienceTitle: "Профессиональный опыт",
@@ -117,6 +119,7 @@ export const profile = {
     description: string;
     heading: string;
     label: string;
+    portraitAlt: string;
     intro: string;
     experienceTitle: string;
     experience: { company: string; period: string; text: string }[];

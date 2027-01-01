@@ -1,12 +1,20 @@
 ---
+import EntryGrid from "@/components/journal/EntryGrid.astro";
 import JournalHeader from "@/components/journal/JournalHeader.astro";
+import { journalCategoryKeys, journalPageCopy } from "@/config/journal";
 import { getUiText } from "@/i18n/utils";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { journalPageCopy } from "@/config/journal";
+import { getJournal } from "@/lib/journal";
 
 const locale = "ru" as const;
 const { title, description } = journalPageCopy.ru;
 const alternates = { en: "/en/journal/", ru: "/journal/" } as const;
+const entries = await getJournal("ru");
+const lead = entries.find((entry) => entry.data.featured) ?? entries[0];
+const ordered = lead ? [lead, ...entries.filter((entry) => entry !== lead)] : entries;
+const availableCategories = journalCategoryKeys.filter((category) =>
+  entries.some((entry) => entry.data.category === category),
+);
 ---
 
 <BaseLayout
@@ -16,8 +24,9 @@ const alternates = { en: "/en/journal/", ru: "/journal/" } as const;
   title={title}
   description={description}
 >
-  <JournalHeader title={title} lead={description} locale={locale} availableCategories={[]} />
+  <JournalHeader title={title} lead={description} locale={locale} availableCategories={availableCategories} />
   <div class="shell pb-[clamp(5rem,10vw,10rem)]">
-    <p class="lead">{getUiText(locale, "journal.nothingPublished")}</p>
+    <EntryGrid entries={ordered} lead />
+    {ordered.length === 0 && <p class="lead">{getUiText(locale, "journal.nothingPublished")}</p>}
   </div>
 </BaseLayout>
