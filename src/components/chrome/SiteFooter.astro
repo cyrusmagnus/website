@@ -19,6 +19,9 @@ interface Props {
 
 const { locale, pathname, alternates, switcherFallbackKey = "home", showSiteDetails = true } = Astro.props;
 const contactHref = routePathFor(siteRoutes, "contact", locale);
+const hasPublicContact = Boolean(
+  siteConfig.email || siteConfig.socials.length || (siteConfig.contact.enabled && siteConfig.contact.action),
+);
 const footerColumns = footerNavigation
   .map((column) => ({
     title: getUiText(locale, column.titleKey),
@@ -42,7 +45,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer on-ink">
   <div class="shell pt-[clamp(5rem,3rem+6vw,9rem)]">
-    {showSiteDetails && contactHref && (
+    {showSiteDetails && hasPublicContact && contactHref && (
       <a href={contactHref} class="footer-cta group flex items-center gap-[0.15em]">
         <span class="display display-xl">{getUiText(locale, "common.letsTalk")}</span>
         <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" class="size-[0.5em]" stroke={1.5} /></span>

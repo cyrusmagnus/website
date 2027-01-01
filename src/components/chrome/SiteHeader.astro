@@ -3,7 +3,7 @@ import LocaleSwitcher from "@/components/chrome/LocaleSwitcher.astro";
 import Logo from "@/components/ui/Logo.astro";
 import Roll from "@/components/ui/Roll.astro";
 import { routePathFor, siteRoutes, type SiteRouteKey } from "@/config/routes";
-import { navigation, siteNames } from "@/config/site";
+import { navigation, siteConfig, siteNames } from "@/config/site";
 import { getUiText } from "@/i18n/utils";
 import type { Locale } from "@/lib/i18n";
 
@@ -21,6 +21,9 @@ interface Props {
 const { locale, pathname, alternates, switcherFallbackKey = "home", tone = "light", surface, showSiteDetails = true } = Astro.props;
 const homeHref = routePathFor(siteRoutes, "home", locale);
 const contactHref = routePathFor(siteRoutes, "contact", locale);
+const hasPublicContact = Boolean(
+  siteConfig.email || siteConfig.socials.length || (siteConfig.contact.enabled && siteConfig.contact.action),
+);
 const links = navigation.flatMap((link) => {
   const path = routePathFor(siteRoutes, link.route, locale);
   if (!path) return [];
@@ -61,7 +64,7 @@ const isCurrent = (href: string) => {
     </nav>
     <div class="flex items-center gap-2">
       <div class="hidden lg:block"><LocaleSwitcher locale={locale} pathname={pathname} alternates={alternates} fallbackKey={switcherFallbackKey} /></div>
-      {showSiteDetails && contactHref && (
+      {showSiteDetails && hasPublicContact && contactHref && (
         <a href={contactHref} class="header-cta hidden sm:inline-flex">
           <Roll text={getUiText(locale, "common.startProject")} />
         </a>

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { disciplineLabel, transitionName, workHref, type Work } from "@/lib/work";
+import { transitionName, workHref, type Work } from "@/lib/work";
 
 interface Props {
   work: Work;
@@ -9,11 +9,10 @@ interface Props {
 }
 
 const { work, eager = false, class: className } = Astro.props;
-const { title, headline, cover, coverAlt, disciplines, topics, year, color } = work.data;
-const focus = topics.length ? topics.join(", ") : disciplines.map(disciplineLabel).join(", ");
+const { title, headline, cover, coverAlt, topics, year, color } = work.data;
 ---
 
-<article class:list={["work-card group", className]} data-work-item data-disciplines={disciplines.join(" ")} style={`--tint:${color}`}>
+<article class:list={["work-card group", className]} style={`--tint:${color}`}>
   <a href={workHref(work)} class="block">
     <div class="media card-media" data-vt={transitionName(work)}>
       <Image
@@ -33,7 +32,12 @@ const focus = topics.length ? topics.join(", ") : disciplines.map(disciplineLabe
         </h2>
         <p class="subhead mt-1.5 text-lg text-ink-2">{headline}</p>
       </div>
-      <p class="meta pt-1">{focus} · {year}</p>
+      <div class="meta pt-1">
+        <p>{year}</p>
+        {topics.length > 0 && <ul class="mt-1 flex flex-wrap gap-x-2">
+          {topics.slice(0, 3).map((topic) => <li>{topic}</li>)}
+        </ul>}
+      </div>
     </div>
   </a>
 </article>

@@ -44,9 +44,20 @@ export const workClaimLabel = (locale: Locale, status: WorkClaimStatus) =>
 
 /** Localized projects; drafts are included only in development. */
 export async function getWork(locale: Locale = "en") {
+  const demoKeys = new Set([
+    "halden",
+    "juniper",
+    "kiln",
+    "kitebird",
+    "lumio",
+    "ostra",
+    "tidewater",
+    "veldt",
+  ]);
   const entries = await getCollection("work", ({ data }) => import.meta.env.DEV || !data.draft);
-  workRouteManifest(entries);
-  return entries
+  const available = entries.filter((item) => !demoKeys.has(item.data.translationKey));
+  workRouteManifest(available);
+  return available
     .filter((item) => item.data.locale === locale)
     .sort(
       (a, b) =>

@@ -14,7 +14,6 @@ import { outbound } from "@/lib/links";
 import { workSchema } from "@/lib/schema";
 import { workAlternatePaths } from "@/lib/work-routes";
 import {
-  disciplineLabel,
   getWork,
   nextWork,
   transitionName,
@@ -83,7 +82,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
         <Roll text={getUiText(locale, "work.allWork")} />
       </a>
       <ul class="meta rise mt-[clamp(2rem,4vw,3rem)] flex flex-wrap gap-2" style="--i:1">
-        {data.disciplines.map((key) => <li class="chip chip-sm text-ink">{disciplineLabel(key)}</li>)}
+        {data.topics.slice(0, 3).map((topic) => <li class="chip chip-sm text-ink">{topic}</li>)}
       </ul>
 
       <h1 class="display case-title mt-[clamp(1.75rem,3vw,2.75rem)]">
