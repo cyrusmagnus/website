@@ -51,22 +51,32 @@ const { title, headline, cover, coverAlt, topics, year, color } = work.data;
   .card-title {
     display: flex;
     align-items: center;
-    gap: 0;
-    transition: gap 0.6s var(--ease-out-expo);
+    gap: 0.3em;
   }
 
+  /* The dot keeps its box, so the title never reflows on hover. */
   .card-dot {
-    width: 0;
+    flex: none;
+    width: 0.5em;
     height: 0.5em;
     border-radius: 999px;
     background: var(--tint);
+    opacity: 0;
+    transform: translateX(-0.35em) scale(0.4);
     transition:
-      width 0.6s var(--ease-out-expo),
-      margin 0.6s var(--ease-out-expo);
+      opacity var(--dur-ui) var(--ease-ui),
+      transform var(--dur-ui) var(--ease-ui);
   }
 
-  .group:hover .card-dot {
-    width: 0.5em;
-    margin-right: 0.3em;
+  .group:focus-visible .card-dot {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .card-dot {
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>

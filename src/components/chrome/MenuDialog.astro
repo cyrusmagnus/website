@@ -141,7 +141,12 @@ const isCurrent = (href: string) => {
     gap: 1rem;
     padding-block: 0.9rem 0.6rem;
     font-size: clamp(2.5rem, 11vw, 5rem);
-    transition: color 0.3s;
+    transition: color var(--dur-ui) var(--ease-ui);
+  }
+
+  .menu-link:hover,
+  .menu-link:focus-visible {
+    color: var(--signal);
   }
 
   .menu-link .meta {

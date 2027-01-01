@@ -2,11 +2,13 @@
 export const homeCopy = {
   en: {
     name: "Nikita Kiryasov",
-    role: "SEO Specialist",
+    role: "Middle SEO Specialist",
     selectedWorkTitle: "Selected projects",
     allWorkLink: "All work",
+    workLink: "View case studies",
+    contactLink: "Get in touch",
     intro:
-      "I investigate why websites lose search visibility and turn data into actionable SEO improvements.",
+      "I work on technical SEO, search analytics, and GEO. I help websites grow in organic search and become more visible in AI answers.",
     portraitAlt: "Portrait of Nikita Kiryasov",
     sectionLinksLabel: "Homepage sections",
     aboutLink: "About me",
@@ -54,15 +56,17 @@ export const homeCopy = {
 
     title: "Nikita Kiryasov — SEO Portfolio",
     description:
-      "The personal SEO portfolio of Nikita Kiryasov, SEO Specialist, focused on technical SEO, search analytics, website optimization, and GEO & AI Search.",
+      "The personal SEO portfolio of Nikita Kiryasov, Middle SEO Specialist, focused on technical SEO, search analytics, international SEO, and GEO & AI Search.",
   },
   ru: {
     name: "Никита Кирясов",
-    role: "SEO-специалист",
+    role: "SEO-специалист (Middle)",
     selectedWorkTitle: "Избранные проекты",
     allWorkLink: "Все кейсы",
+    workLink: "Смотреть кейсы",
+    contactLink: "Связаться",
     intro:
-      "Разбираюсь, почему сайты теряют видимость в поиске, и превращаю данные в конкретные задачи по SEO-оптимизации.",
+      "Занимаюсь техническим SEO, поисковой аналитикой и GEO. Помогаю сайтам расти в органическом поиске и становиться заметнее в ответах ИИ.",
     portraitAlt: "Портрет Никиты Кирясова",
     sectionLinksLabel: "Разделы главной страницы",
     aboutLink: "Обо мне",
@@ -110,7 +114,7 @@ export const homeCopy = {
 
     title: "Никита Кирясов — SEO-портфолио",
     description:
-      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста. Техническое SEO, поисковая аналитика, оптимизация сайтов и GEO и AI-поиск.",
+      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle). Техническое SEO, поисковая аналитика, международное SEO и GEO и AI-поиск.",
   },
 } as const;
 
@@ -139,9 +143,4 @@ export const testimonial = {
     "They found the one idea in our business we had stopped noticing, then made the whole brand about it. Wholesale doubled before the new bags were even on shelves.",
   name: "Inês Moreira",
   role: "Founder, Halden Roasters",
-};
-
-export const journalBlock = {
-  title: "Notes from the studio",
-  link: { label: "Read the journal", href: "/en/journal/" },
 };

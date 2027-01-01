@@ -4,20 +4,30 @@ translationKey: flametree
 slug: flametree
 title: Flametree
 headline: SEO and GEO for a banking AI platform
-summary: "Team SEO and GEO work for a banking AI platform entering Mexico."
+summary: "Case study: SEO and GEO for a banking AI platform entering Mexico — query structure, audit findings, bilingual briefs, and AI visibility."
 disciplines: [digital]
 topics: [SEO, GEO, Technical SEO, AI visibility]
 sector: AI platform for banks
 market: Mexico · Latin America
 period: "2026"
 year: 2026
-role: SEO Specialist on the project team
+role: Middle SEO Specialist on the project team
 color: "#263447"
 ink: light
 cover: ./cover.webp
 coverAlt: Conceptual illustration of banking infrastructure and AI agents, not a product screenshot
 stills: []
-evidenceMedia: []
+evidenceMedia:
+  - kind: screenshot
+    image: ./evidence-audit.webp
+    alt: "Published slide with technical audit results for the Flametree website and documentation"
+    caption: "Technical audit findings published in the case"
+    description: "Original image from the published Flametree case, not a recreated chart. Source: workspace.ru case page."
+  - kind: screenshot
+    image: ./evidence-spanish-landing.webp
+    alt: "Published design mockup of the Spanish-language AI Debt Collection landing page for Flametree"
+    caption: "Spanish-language landing page mockup for the Mexico launch"
+    description: "Original image from the published Flametree case showing one of the bilingual landing-page concepts. Source: workspace.ru case page."
 claims:
   - status: measured-seo-result
     statement: "Visits from AI assistants grew from 15 to 80 per month during the first three months of the project team's work."
@@ -29,18 +39,25 @@ order: 100
 draft: false
 ---
 
-I contributed to the project's SEO as part of the team.
+I contributed to the project's SEO as part of the team, as a Middle SEO Specialist.
 
-## Context and task
+## Project task
 
-Flametree develops AI agents for banks and entered Mexico as its first Latin American market. The team worked to connect English- and Spanish-language search demand with useful product, comparison and documentation pages.
+Flametree develops AI agents for banks and entered Mexico as its first Latin American market. The task was to connect English- and Spanish-language search demand with useful product, comparison, and documentation pages, and to make the platform visible in AI answers about banking automation.
 
-## Team work
+## Approach and work performed
 
-The team reviewed the site and documentation, organized search semantics, prepared bilingual landing-page and competitor-comparison briefs, planned content, and researched visibility in AI answers. The work covered 83 problem URLs and a separate reconciliation of 183 legacy documentation pages with current addresses. Citations, brand mentions, and recommendations in AI answers were evaluated separately.
+- Collected **1,257 unique queries** and grouped them into **34 clusters**, mapping each cluster to a product page, comparison, or documentation article instead of a single generic landing page.
+- Checked the site and documentation: recorded **83 problem URLs** and separately reconciled **183 legacy documentation pages** with their current addresses.
+- Prepared briefs for **4 bilingual landing pages**, **10 comparisons**, and **29 content topics**; these were task briefs prepared for the client's team, not published pages.
+- Evaluated visibility in AI answers in three separate layers: citations of the source, brand mentions, and direct recommendations.
 
-## Results
+## Result
 
-During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. This is the project team's result. Sales and inquiry figures are not stated.
+During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. Sales and inquiry figures are not stated in the case.
+
+## Confirmation
+
+The case is published by the contractor with the query structure, audit findings, briefs, and AI traffic dynamics. The traffic figure is the project team's result; the audit and briefs describe preparation, not implemented changes.
 
 [Source of results](https://workspace.ru/cases/kak-my-pomogli-flametree-prevratit-ii-poisk-v-kanal-prodazh-rost-trafika-v-pyat-raz/).

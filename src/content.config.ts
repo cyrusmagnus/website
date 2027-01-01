@@ -29,7 +29,10 @@ const work = defineCollection({
       /** Optional facts remain absent until confirmed; values are localized with this entry. */
       sector: z.string().optional(),
       market: z.string().optional(),
+      /** Project and reported-results period; localized with this entry. */
       period: z.string().optional(),
+      /** Only set when the person's own participation dates are confirmed. */
+      participationPeriod: z.string().optional(),
       role: z.string().optional(),
       year: z.number().int(),
       location: z.string().optional(),

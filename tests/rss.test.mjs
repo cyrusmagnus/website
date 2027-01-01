@@ -39,39 +39,14 @@ test("forms absolute article URLs with localized slugs", () => {
 });
 
 test(
-  "built feeds contain only their locale and exclude drafts",
-  { skip: !existsSync("dist/rss.xml") || !existsSync("dist/en/rss.xml") },
+  "the public journal is closed: no feeds or RSS discovery are published",
+  { skip: !existsSync("dist/index.html") },
   () => {
-    const en = readFileSync("dist/en/rss.xml", "utf8");
-    const ru = readFileSync("dist/rss.xml", "utf8");
-    assert.match(en, /<title>Nikita Kiryasov — Insights<\/title>/);
-    assert.match(ru, /<title>Никита Кирясов — Материалы<\/title>/);
-    assert.match(en, /<language>en-GB<\/language>/);
-    assert.match(ru, /<language>ru-RU<\/language>/);
-    assert.doesNotMatch(ru, /<item>/);
-    assert.doesNotMatch(en, /draft/i);
-    assert.doesNotMatch(
-      en,
-      /what-a-good-launch-week|designing-for-motion-first|inside-a-workshop-day/,
-    );
-    assert.doesNotMatch(en, /<author>Nikita Kiryasov<\/author>/i);
-  },
-);
-
-test(
-  "built page discovery uses the matching localized feed",
-  { skip: !existsSync("dist/en/journal/index.html") || !existsSync("dist/journal/index.html") },
-  () => {
-    const en = readFileSync("dist/en/journal/index.html", "utf8");
-    const ru = readFileSync("dist/journal/index.html", "utf8");
-    const enFeed = en.match(
-      /<link rel="alternate" type="application\/rss\+xml"[^>]+href="([^"]+)"/,
-    )?.[1];
-    const ruFeed = ru.match(
-      /<link rel="alternate" type="application\/rss\+xml"[^>]+href="([^"]+)"/,
-    )?.[1];
-    const origin = process.env.SITE_URL?.replace(/\/$/, "");
-    assert.equal(enFeed, origin ? `${origin}/en/rss.xml` : "/en/rss.xml");
-    assert.equal(ruFeed, origin ? `${origin}/rss.xml` : "/rss.xml");
+    assert.equal(existsSync("dist/rss.xml"), false);
+    assert.equal(existsSync("dist/en/rss.xml"), false);
+    const home = readFileSync("dist/index.html", "utf8");
+    assert.doesNotMatch(home, /application\/rss\+xml/);
+    const en = readFileSync("dist/en/index.html", "utf8");
+    assert.doesNotMatch(en, /application\/rss\+xml/);
   },
 );

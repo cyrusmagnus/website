@@ -17,7 +17,7 @@ const aboutHref = routePathFor(siteRoutes, "about", locale)!;
   <div class="shell">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <h2 id="focus-title" class="display display-lg">{copy.focusTitle}</h2>
-      <a class="text-sm underline underline-offset-4" href={expertiseHref}>{copy.expertiseLink}</a>
+      <a class="link-under text-sm" href={expertiseHref}>{copy.expertiseLink}</a>
     </div>
     <ol class="mt-8 border-t border-line">
       {copy.areas.map((area, index) => (
@@ -51,7 +51,7 @@ const aboutHref = routePathFor(siteRoutes, "about", locale)!;
     <h2 id="context-title" class="meta">{copy.contextTitle}</h2>
     <div class="max-w-[60ch]">
       <p class="lead">{copy.context}</p>
-      <a class="mt-5 inline-block text-sm underline underline-offset-4" href={aboutHref}>{copy.aboutLink}</a>
+      <a class="link-under mt-5 inline-block text-sm" href={aboutHref}>{copy.aboutLink}</a>
     </div>
   </div>
 </section>

@@ -12,8 +12,6 @@ const routeEntries = [
   { key: "work", locale: "en", route: "/en/work/" },
   { key: "expertise", locale: "ru", route: "/services/" },
   { key: "expertise", locale: "en", route: "/en/services/" },
-  { key: "journal", locale: "ru", route: "/journal/" },
-  { key: "journal", locale: "en", route: "/en/journal/" },
   { key: "about", locale: "ru", route: "/studio/" },
   { key: "about", locale: "en", route: "/en/studio/" },
   { key: "contact", locale: "ru", route: "/contact/" },
@@ -39,6 +37,11 @@ test("maps the Russian default and English-prefixed public routes", () => {
   for (const { route } of routeEntries)
     assert.ok(existsSync(outputFile(route)), `Missing ${route}`);
   assert.equal(existsSync("src/pages/ru"), false);
+  // The journal is closed: no public journal routes are generated.
+  assert.equal(existsSync("dist/journal"), false);
+  assert.equal(existsSync("dist/en/journal"), false);
+  assert.equal(existsSync("dist/rss.xml"), false);
+  assert.equal(existsSync("dist/en/rss.xml"), false);
 });
 
 test("built locale pages expose localized metadata, links and reciprocal alternates", () => {
@@ -80,29 +83,55 @@ test("built locale pages expose localized metadata, links and reciprocal alterna
   }
 });
 
-test("About pages show localized résumé details, grouped tools, and safe links", () => {
+test("About pages show the career chronology, specialisations, grouped tools, and safe links", () => {
   const profiles = [
     {
       locale: "ru",
       route: "/studio/",
       name: "Никита Кирясов",
-      role: "SEO-специалист",
-      experience: "Профессиональный опыт",
+      role: "SEO-специалист (Middle)",
+      experience: "Карьерная хронология",
       employers: ["Команда Pickles", "SEO Team", "WebBooster", "Web2"],
       periods: [
-        "Текущий опыт",
-        "Предыдущий опыт",
+        "Октябрь 2025 — настоящее время",
+        "С августа 2026 — настоящее время",
         "Июнь — август 2026",
         "Сентябрь 2020 — сентябрь 2021",
       ],
+      employment: ["Основное место работы", "Параллельная занятость", "Начало карьеры"],
+      roles: [
+        "Junior SEO Specialist",
+        "Middle SEO Specialist",
+        "Middle SEO Specialist / SEO Analyst",
+        "Middle SEO Specialist (iGaming)",
+      ],
+      growth: "Junior SEO Specialist в Web2",
+      specializations: [
+        ["Техническое SEO", "/services/#technical-seo"],
+        ["Поисковая аналитика", "/services/#search-analytics"],
+        ["Международное SEO", "/services/#international-seo"],
+        ["GEO / AEO", "/services/#geo"],
+      ],
       groups: [
-        "Аналитика",
+        "Аналитика и вебмастера",
         "Технический аудит",
-        "Семантика и анализ конкурентов",
-        "Мониторинг позиций",
+        "Семантика и конкуренты",
+        "Позиции и видимость",
         "Автоматизация",
       ],
-      tools: ["Google Search Console", "GA4", "Яндекс Метрика", "Python"],
+      tools: [
+        "Google Search Console",
+        "GA4",
+        "Яндекс Метрика",
+        "Яндекс Вебмастер",
+        "Screaming Frog",
+        "Ahrefs",
+        "Semrush",
+        "Serpstat",
+        "Topvisor",
+        "Arsenkin Tools",
+        "Python",
+      ],
       expertise: "/services/",
       work: "/work/",
     },
@@ -110,23 +139,49 @@ test("About pages show localized résumé details, grouped tools, and safe links
       locale: "en",
       route: "/en/studio/",
       name: "Nikita Kiryasov",
-      role: "SEO Specialist",
-      experience: "Professional experience",
+      role: "Middle SEO Specialist",
+      experience: "Career timeline",
       employers: ["Pickles team", "SEO Team", "WebBooster", "Web2"],
       periods: [
-        "Current",
-        "Previous experience",
-        "June–August 2026",
-        "September 2020–September 2021",
+        "October 2025 — present",
+        "August 2026 — present",
+        "June — August 2026",
+        "September 2020 — September 2021",
+      ],
+      employment: ["Main role", "Parallel role", "Early career"],
+      roles: [
+        "Junior SEO Specialist",
+        "Middle SEO Specialist",
+        "Middle SEO Specialist / SEO Analyst",
+        "Middle SEO Specialist (iGaming)",
+      ],
+      growth: "Junior SEO Specialist at Web2",
+      specializations: [
+        ["Technical SEO", "/en/services/#technical-seo"],
+        ["Search analytics", "/en/services/#search-analytics"],
+        ["International SEO", "/en/services/#international-seo"],
+        ["GEO / AEO", "/en/services/#geo"],
       ],
       groups: [
-        "Analytics",
+        "Analytics and webmaster tools",
         "Technical audits",
-        "Semantics and competitor analysis",
-        "Rank monitoring",
+        "Semantics and competitors",
+        "Rankings and visibility",
         "Automation",
       ],
-      tools: ["Google Search Console", "GA4", "Yandex Metrica", "Python"],
+      tools: [
+        "Google Search Console",
+        "GA4",
+        "Yandex Metrica",
+        "Yandex Webmaster",
+        "Screaming Frog",
+        "Ahrefs",
+        "Semrush",
+        "Serpstat",
+        "Topvisor",
+        "Arsenkin Tools",
+        "Python",
+      ],
       expertise: "/en/services/",
       work: "/en/work/",
     },
@@ -138,11 +193,30 @@ test("About pages show localized résumé details, grouped tools, and safe links
     assert.ok(html.includes(expected.name), `${expected.route} shows the profile name`);
     assert.ok(html.includes(expected.role), `${expected.route} shows the role once in the header`);
     assert.ok(html.includes(expected.experience), `${expected.route} has an experience section`);
-    assert.doesNotMatch(copy.intro, new RegExp(`${expected.name}|${expected.role}`));
+    assert.ok(
+      html.includes(expected.growth),
+      `${expected.route} shows growth from Junior to Middle`,
+    );
+    assert.ok(
+      html.includes(
+        expected.locale === "ru"
+          ? "не суммируются в общий стаж"
+          : "not summed into total experience",
+      ),
+      `${expected.route} explains that parallel periods are not summed`,
+    );
     for (const company of expected.employers)
       assert.ok(html.includes(company), `${expected.route} includes ${company}`);
     for (const period of expected.periods)
       assert.ok(html.includes(period), `${expected.route} includes ${period}`);
+    for (const employment of expected.employment)
+      assert.ok(html.includes(employment), `${expected.route} marks ${employment}`);
+    for (const role of expected.roles)
+      assert.ok(html.includes(role), `${expected.route} includes role ${role}`);
+    for (const [title, href] of expected.specializations) {
+      assert.ok(html.includes(title), `${expected.route} lists ${title}`);
+      assert.ok(html.includes(`href="${href}"`), `${expected.route} links ${title} to ${href}`);
+    }
     for (const group of expected.groups)
       assert.ok(html.includes(group), `${expected.route} groups tools by ${group}`);
     for (const tool of expected.tools)
@@ -153,6 +227,7 @@ test("About pages show localized résumé details, grouped tools, and safe links
     );
     assert.ok(html.includes(`href="${expected.work}"`), `${expected.route} links to case studies`);
     assert.doesNotMatch(html, /Drivo|Okko|Frank Media|SBG|Slabshop/);
+    assert.ok(copy.intro.length > 0);
   }
 });
 
@@ -163,8 +238,14 @@ test("legacy Russian URLs redirect directly to the published unprefixed cases", 
     "/ru/work/ /work/ 301",
     "/ru/services/ /services/ 301",
     "/ru/studio/ /studio/ 301",
-    "/ru/journal/ /journal/ 301",
-    "/ru/rss.xml /rss.xml 301",
+    "/ru/journal/ /work/ 301",
+    "/ru/rss.xml /work/ 301",
+    "/journal/ /work/ 301",
+    "/journal/* /work/ 301",
+    "/en/journal/ /en/work/ 301",
+    "/en/journal/* /en/work/ 301",
+    "/rss.xml /work/ 301",
+    "/en/rss.xml /en/work/ 301",
     ...["drivo", "flametree", "frank-media", "frostix", "okko", "sbg", "slabshop"].map(
       (slug) => `/ru/work/${slug}/ /work/${slug}/ 301`,
     ),

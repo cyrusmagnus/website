@@ -5,40 +5,47 @@ import test from "node:test";
 import { siteRoutes } from "../src/config/routes.ts";
 import { journalIndexAlternatePaths } from "../src/lib/journal-routes.ts";
 
-test("maps the Insights index to its existing Russian counterpart", () => {
+test("keeps the journal route table for preserved components while the public journal is closed", () => {
   assert.deepEqual(siteRoutes.journal, { en: "/en/journal/", ru: "/journal/" });
   assert.deepEqual(journalIndexAlternatePaths(1), siteRoutes.journal);
   assert.equal(journalIndexAlternatePaths(2), undefined);
-  assert.equal(existsSync("src/pages/journal/index.astro"), true);
-  assert.equal(existsSync("src/pages/en/journal/[...page].astro"), true);
+  assert.equal(existsSync("src/pages/journal"), false);
+  assert.equal(existsSync("src/pages/en/journal"), false);
+  assert.equal(existsSync("src/pages/rss.xml.ts"), false);
+  assert.equal(existsSync("src/pages/en/rss.xml.ts"), false);
+});
+
+test("redirects every public journal index and nested route to the work catalog", () => {
+  const redirects = readFileSync("dist/_redirects", "utf8");
+  for (const line of [
+    "/journal/ /work/ 301",
+    "/journal/* /work/ 301",
+    "/en/journal/ /en/work/ 301",
+    "/en/journal/* /en/work/ 301",
+    "/ru/journal/ /work/ 301",
+    "/rss.xml /work/ 301",
+    "/en/rss.xml /en/work/ 301",
+  ]) {
+    assert.ok(redirects.includes(line), `Missing redirect ${line}`);
+  }
+});
+
+test("no public journal pages are built", () => {
+  assert.equal(existsSync("dist/journal"), false);
+  assert.equal(existsSync("dist/en/journal"), false);
+  assert.equal(existsSync("dist/rss.xml"), false);
+  assert.equal(existsSync("dist/en/rss.xml"), false);
 });
 
 test(
-  "keeps the Russian Insights archive empty and server-rendered until translated entries exist",
-  { skip: !existsSync("dist/journal/index.html") },
+  "the sitemap excludes the journal and RSS routes",
+  { skip: !existsSync("dist/sitemap-0.xml") },
   () => {
-    const html = readFileSync("dist/journal/index.html", "utf8");
-    assert.match(html, /<html lang="ru"/);
-    assert.match(html, /<title>Материалы \| Никита Кирясов<\/title>/);
-    assert.match(html, /<h1\b[^>]*>[\s\S]*?Материалы[\s\S]*?<\/h1>/);
-    assert.match(html, /Пока нет материалов/);
-    assert.match(html, /SEO/);
-    assert.match(html, /og:title/);
-    assert.match(html, /og:description/);
-    assert.doesNotMatch(html, /a-good-launch-week|design-for-motion-first|inside-a-workshop-day/);
-    assert.doesNotMatch(html, /href="\/ru\/journal\/category\//);
-    assert.equal(existsSync("dist/journal/2/index.html"), false);
-  },
-);
-
-test(
-  "keeps the English Insights empty state in static HTML",
-  { skip: !existsSync("dist/en/journal/index.html") },
-  () => {
-    const html = readFileSync("dist/en/journal/index.html", "utf8");
-    assert.match(html, /<html lang="en"/);
-    assert.match(html, /<h1\b[^>]*>[\s\S]*?Insights[\s\S]*?<\/h1>/);
-    assert.match(html, /No insights published yet\./);
+    const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
+    assert.doesNotMatch(sitemap, /\/(?:en\/)?journal\//);
+    assert.doesNotMatch(sitemap, /rss\.xml/);
+    assert.match(sitemap, /\/work\//);
+    assert.match(sitemap, /\/en\/work\//);
   },
 );
 
@@ -60,7 +67,7 @@ test("all six Journal demo entries remain in the collection as drafts", () => {
 
 test(
   "all six demo articles have no public routes or references",
-  { skip: !existsSync("dist/journal/index.html") },
+  { skip: !existsSync("dist/index.html") },
   () => {
     const slugs = [
       "what-a-good-launch-week",
@@ -70,9 +77,6 @@ test(
       "why-we-start-with-one-colour",
       "the-brief-we-wish-we-got",
     ];
-    for (const slug of slugs) {
-      assert.equal(existsSync(`dist/journal/${slug}/index.html`), false, slug);
-    }
     const publicFiles = readdirSync("dist", { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile() && /\.(?:html|xml)$/.test(entry.name))
       .map((entry) => readFileSync(join(entry.parentPath, entry.name), "utf8"));
@@ -87,13 +91,16 @@ test(
 );
 
 test(
-  "does not emit empty Insights categories or duplicate first pages",
-  { skip: !existsSync("dist/en/journal/index.html") },
+  "no built page links to the journal or exposes an RSS discovery link",
+  { skip: !existsSync("dist/index.html") },
   () => {
-    assert.equal(existsSync("dist/en/journal/2/index.html"), false);
-    assert.equal(existsSync("dist/journal/category/process/2/index.html"), false);
-    assert.equal(existsSync("dist/journal/category/craft/2/index.html"), false);
-    assert.equal(existsSync("dist/journal/category/studio/2/index.html"), false);
-    assert.equal(existsSync("dist/journal/2/index.html"), false);
+    const pages = readdirSync("dist", { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+      .map((entry) => join(entry.parentPath, entry.name));
+    for (const page of pages) {
+      const html = readFileSync(page, "utf8");
+      assert.doesNotMatch(html, /href="[^"]*\/journal\//, `${page} links to the journal`);
+      assert.doesNotMatch(html, /application\/rss\+xml/, `${page} has RSS discovery`);
+    }
   },
 );

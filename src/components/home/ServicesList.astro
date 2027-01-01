@@ -53,8 +53,8 @@ const rows = services.map((service) => ({ ...service, cover: byId.get(service.pr
 
   .service-title {
     transition:
-      transform 0.7s var(--ease-out-expo),
-      color 0.4s;
+      transform var(--dur-ui) var(--ease-ui),
+      color var(--dur-ui) var(--ease-ui);
   }
 
   .service-summary {
@@ -83,15 +83,29 @@ const rows = services.map((service) => ({ ...service, cover: byId.get(service.pr
     }
   }
 
-  .service-row:hover .service-title {
+  .service-row:focus-visible .service-title {
     transform: translateX(clamp(0.5rem, 2vw, 2rem));
     color: var(--signal);
   }
 
-  .service-row:hover .service-arrow {
+  .service-row:focus-visible .service-arrow {
     background: var(--signal);
     color: #0d0d0c;
     box-shadow: none;
     transform: rotate(45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service-row:hover .service-title {
+      transform: translateX(clamp(0.5rem, 2vw, 2rem));
+      color: var(--signal);
+    }
+
+    .service-row:hover .service-arrow {
+      background: var(--signal);
+      color: #0d0d0c;
+      box-shadow: none;
+      transform: rotate(45deg);
+    }
   }
 </style>

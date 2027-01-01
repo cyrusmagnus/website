@@ -1,6 +1,6 @@
 {
   "name": "lucenta-astro-theme",
-  "description": "An Astro theme for design studios, creative agencies and portfolios: bold case studies in each project's own colour, a full-width work showcase, scroll-lit type, a filterable work index, services, a studio page, a journal and a project enquiry form.",
+  "description": "An Astro theme for design studios, creative agencies and portfolios: bold case studies in each project's own colour, a full-width work showcase, scroll-lit type, a filterable work index, services and a studio page.",
   "type": "module",
   "version": "1.0.0",
   "author": "Andrei Alba",
@@ -16,7 +16,6 @@
     "case-studies",
     "branding",
     "web-design",
-    "journal",
     "tailwindcss"
   ],
   "homepage": "https://lucenta.xocoweb.workers.dev/",

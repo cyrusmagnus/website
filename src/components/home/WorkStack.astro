@@ -52,12 +52,12 @@ const copy = homeCopy[locale];
                 </ul>
               </div>
               <div class="flex items-end justify-between gap-6">
-                <div>
+                <div class="min-w-0">
                   <p class="subhead text-[clamp(1.1rem,0.9rem+0.9vw,1.75rem)] text-white/90">{item.data.headline}</p>
                   <h3 class="display display-xl mt-2">{item.data.title}</h3>
                 </div>
-                <div class="flex shrink-0 flex-col items-end gap-4">
-                  <span class="meta hidden text-white/85 sm:inline">
+                <div class="flex min-w-0 shrink-0 flex-col items-end gap-4">
+                  <span class="meta hidden max-w-[30ch] text-right text-white/85 md:inline">
                     {item.data.sector} · {item.data.year}
                   </span>
                   <span class="arrow-circle stack-arrow">
@@ -111,9 +111,16 @@ const copy = homeCopy[locale];
     box-shadow: none;
   }
 
-  .group:hover .stack-arrow {
+  .stack-inner:focus-visible .stack-arrow {
     background: var(--signal);
     transform: rotate(45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .stack-arrow {
+      background: var(--signal);
+      transform: rotate(45deg);
+    }
   }
 
   @media (max-width: 47.999rem) {

@@ -1,7 +1,10 @@
 ---
 import { Picture } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import Roll from "@/components/ui/Roll.astro";
 import portrait from "@/assets/home/nikita-kiryasov-portrait.png";
 import { homeCopy } from "@/config/home";
+import { routePathFor, siteRoutes } from "@/config/routes";
 import type { Locale } from "@/lib/i18n";
 
 interface Props {
@@ -10,6 +13,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = homeCopy[locale];
+const workHref = routePathFor(siteRoutes, "work", locale);
+const contactHref = routePathFor(siteRoutes, "contact", locale);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -22,9 +27,18 @@ const copy = homeCopy[locale];
       <div class="rise mt-5 max-w-[48ch] lg:mt-8" style="--i:2">
         <p class="subhead border-l-2 border-signal pl-3">{copy.role}</p>
         <p class="lead mt-4">{copy.intro}</p>
-        <nav class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm" aria-label={copy.sectionLinksLabel}>
-          <a class="underline underline-offset-4" href={copy.aboutHref}>{copy.aboutLink}</a>
-          <a class="underline underline-offset-4" href={copy.expertiseHref}>{copy.expertiseLink}</a>
+        <nav class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" aria-label={copy.sectionLinksLabel}>
+          {workHref && <a class="link-under" href={workHref}>{copy.workLink}</a>}
+          <a class="link-under" href={copy.aboutHref}>{copy.aboutLink}</a>
+          <a class="link-under" href={copy.expertiseHref}>{copy.expertiseLink}</a>
+          {contactHref && (
+            <a class="btn hero-cta" href={contactHref}>
+              <Roll text={copy.contactLink} />
+              <span class="btn-dot btn-arrow">
+                <Icon name="arrow-right" class="size-4" />
+              </span>
+            </a>
+          )}
         </nav>
       </div>
     </div>
@@ -41,3 +55,16 @@ const copy = homeCopy[locale];
     />
   </div>
 </section>
+
+<style>
+  .hero-cta {
+    height: 2.75rem;
+    padding-inline: 1.1rem 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-cta .btn-dot {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+</style>

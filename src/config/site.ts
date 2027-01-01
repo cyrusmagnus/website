@@ -16,8 +16,8 @@ export const siteNames = {
 } satisfies Record<Locale, string>;
 
 export const publicIdentity = {
-  en: { name: siteNames.en, role: "SEO Specialist" },
-  ru: { name: siteNames.ru, role: "SEO-специалист" },
+  en: { name: siteNames.en, role: "Middle SEO Specialist" },
+  ru: { name: siteNames.ru, role: "SEO-специалист (Middle)" },
 } satisfies Record<Locale, { name: string; role: string }>;
 
 export const siteConfig = {
@@ -27,11 +27,12 @@ export const siteConfig = {
   tagline: publicIdentity.en.role,
   /** Localized sentence under the logo in the footer. */
   summary: {
-    en: "Personal SEO portfolio of Nikita Kiryasov, SEO Specialist.",
-    ru: "Личное SEO-портфолио Никиты Кирясова, SEO-специалиста.",
+    en: "Personal SEO portfolio of Nikita Kiryasov, Middle SEO Specialist.",
+    ru: "Личное SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle).",
   } satisfies Record<Locale, string>,
   title: "Nikita Kiryasov — SEO Portfolio",
-  description: "SEO portfolio of Nikita Kiryasov, SEO Specialist.",
+  description:
+    "SEO portfolio of Nikita Kiryasov, Middle SEO Specialist: technical SEO, search analytics, international SEO, and GEO.",
   /** Approved production origin from SITE_URL; unset until the domain is selected. */
   siteUrl: productionSiteUrl,
   language: "ru" as const,
@@ -64,7 +65,8 @@ export const siteSeoDefaults: Partial<Record<Locale, { title: string; descriptio
   en: { title: siteConfig.title, description: siteConfig.description },
   ru: {
     title: "Никита Кирясов — SEO-портфолио",
-    description: "SEO-портфолио Никиты Кирясова, SEO-специалиста.",
+    description:
+      "SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle): техническое SEO, поисковая аналитика, международное SEO и GEO.",
   },
 };
 
@@ -78,7 +80,6 @@ export const navigation: NavLink[] = [
   { route: "work", labelKey: "nav.work" },
   { route: "expertise", labelKey: "nav.expertise" },
   { route: "about", labelKey: "nav.about" },
-  { route: "journal", labelKey: "nav.journal" },
   { route: "contact", labelKey: "nav.contact" },
 ];
 
@@ -93,7 +94,6 @@ export const footerNavigation: NavColumn[] = [
     links: [
       { route: "work", labelKey: "nav.work" },
       { route: "about", labelKey: "nav.about" },
-      { route: "journal", labelKey: "nav.journal" },
       { route: "contact", labelKey: "nav.contact" },
     ],
   },

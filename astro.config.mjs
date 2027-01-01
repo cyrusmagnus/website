@@ -17,7 +17,14 @@ export default defineConfig({
   scopedStyleStrategy: "class",
   integrations: [
     mdx(),
-    ...(siteConfig.siteUrl ? [sitemap({ filter: (page) => !page.endsWith("rss.xml") })] : []),
+    ...(siteConfig.siteUrl
+      ? [
+          sitemap({
+            /* The journal is closed: exclude /journal/, /en/journal/ and nested routes. */
+            filter: (page) => !/^\/(en\/)?(journal(\/|$)|rss\.xml)/.test(new URL(page).pathname),
+          }),
+        ]
+      : []),
   ],
   markdown: {
     shikiConfig: { theme: "github-dark-default" },

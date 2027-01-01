@@ -87,8 +87,8 @@ const isCurrent = (href: string) => {
     background: var(--surface, var(--bg));
     transition:
       transform 0.6s var(--ease-out-expo),
-      color 0.35s,
-      background-color 0.35s;
+      color var(--dur-ui) var(--ease-ui),
+      background-color var(--dur-ui) var(--ease-ui);
   }
 
 
@@ -106,6 +106,12 @@ const isCurrent = (href: string) => {
     position: relative;
     display: inline-flex;
     padding-block: 0.4rem;
+    transition: color var(--dur-ui) var(--ease-ui);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--signal);
   }
 
   .nav-link[aria-current="page"]::after {
@@ -130,9 +136,21 @@ const isCurrent = (href: string) => {
     color: var(--bg);
     font-weight: 600;
     transition:
-      background-color 0.35s,
-      color 0.35s;
+      background-color var(--dur-ui) var(--ease-ui),
+      color var(--dur-ui) var(--ease-ui);
     font-size: 0.925rem;
+  }
+
+  .header-cta:focus-visible {
+    background: var(--signal);
+    color: #0d0d0c;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .header-cta:hover {
+      background: var(--signal);
+      color: #0d0d0c;
+    }
   }
 
   .header-menu {

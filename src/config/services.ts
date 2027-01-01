@@ -59,6 +59,19 @@ export const expertiseCopy = {
         ],
       },
       {
+        id: "international-seo",
+        title: "International SEO",
+        description:
+          "International SEO connects language and market versions of a site so search engines and AI assistants read each version correctly.",
+        topicsLabel: "Focus areas",
+        topics: [
+          "Hreflang and language versions",
+          "Multilingual semantics",
+          "Local pages and markets",
+          "Cross-language structure",
+        ],
+      },
+      {
         id: "website-optimization",
         title: "Website Optimization",
         description:
@@ -120,6 +133,19 @@ export const expertiseCopy = {
           "GA4 и Яндекс Метрика",
           "Анализ поискового трафика",
           "Мониторинг видимости и позиций",
+        ],
+      },
+      {
+        id: "international-seo",
+        title: "Международное SEO",
+        description:
+          "Международное SEO связывает языковые и рыночные версии сайта, чтобы поисковые системы и ИИ-ассистенты корректно считывали каждую версию.",
+        topicsLabel: "Основные темы",
+        topics: [
+          "Hreflang и языковые версии",
+          "Многоязычная семантика",
+          "Локальные страницы и рынки",
+          "Структура между языками",
         ],
       },
       {

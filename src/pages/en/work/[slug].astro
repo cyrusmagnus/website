@@ -54,6 +54,9 @@ const facts = [
     label: getUiText(locale, data.period ? "work.case.period" : "work.case.year"),
     value: data.period ?? String(data.year),
   },
+  ...(data.participationPeriod
+    ? [{ label: getUiText(locale, "work.case.participation"), value: data.participationPeriod }]
+    : []),
   { label: getUiText(locale, "work.case.role"), value: data.role },
   ...(data.location ? [{ label: getUiText(locale, "work.case.location"), value: data.location }] : []),
 ].filter((fact) => fact.value);
@@ -106,7 +109,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
             data.website && (
               <a href={data.website} class="btn btn-ghost mt-8" {...outbound(data.website)}>
                 <Roll text={getUiText(locale, "work.visitSite")} />
-                <span class="btn-dot">
+                <span class="btn-dot btn-arrow">
                   <Icon name="arrow-up-right" class="size-4" />
                 </span>
               </a>
@@ -348,10 +351,16 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
     aspect-ratio: 4 / 3;
     border-radius: var(--radius);
     transform: rotate(2deg) scale(0.92);
-    transition: transform 0.9s var(--ease-out-expo);
+    transition: transform var(--dur-ui) var(--ease-ui);
   }
 
-  .next:hover .next-media {
+  .next:focus-visible .next-media {
     transform: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .next:hover .next-media {
+      transform: none;
+    }
   }
 </style>

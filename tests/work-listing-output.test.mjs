@@ -35,6 +35,23 @@ test("published work detail routes contain seven projects per language", async (
       assert.match(detail, /<link rel="canonical"/);
       assert.match(detail, /hreflang="en"/);
       assert.match(detail, /hreflang="ru"/);
+      assert.match(detail, /class="case-evidence reveal/, `${route} shows evidence media`);
+      assert.match(detail, /class="evidence-media media/, `${route} renders the evidence image`);
+      assert.match(
+        detail,
+        /<a[^>]*href="\/[^"]+\.webp"[^>]*target="_blank"[^>]*rel="noopener"/,
+        `${route} links evidence media at full size`,
+      );
+      assert.match(
+        detail,
+        /(?:Открыть в полном размере|Open full size)/,
+        `${route} shows the full-size link label`,
+      );
+      assert.doesNotMatch(
+        detail,
+        /Период моего участия|My participation period/,
+        `${route} hides unconfirmed participation dates`,
+      );
     }
   }
 });

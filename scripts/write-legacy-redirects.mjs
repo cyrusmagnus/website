@@ -6,9 +6,15 @@ const redirects = [
   ["/ru/work/", "/work/", 301],
   ["/ru/services/", "/services/", 301],
   ["/ru/studio/", "/studio/", 301],
-  ["/ru/journal/", "/journal/", 301],
+  ["/ru/journal/", "/work/", 301],
   ["/ru/contact/", "/contact/", 301],
-  ["/ru/rss.xml", "/rss.xml", 301],
+  ["/ru/rss.xml", "/work/", 301],
+  ["/journal/", "/work/", 301],
+  ["/journal/*", "/work/", 301],
+  ["/en/journal/", "/en/work/", 301],
+  ["/en/journal/*", "/en/work/", 301],
+  ["/rss.xml", "/work/", 301],
+  ["/en/rss.xml", "/en/work/", 301],
 ];
 
 const slugFor = (slug, fallback) => {
@@ -44,10 +50,7 @@ async function entriesIn(directory, id) {
   return entries;
 }
 
-for (const [collection, route] of [
-  ["work", "work"],
-  ["journal", "journal"],
-]) {
+for (const [collection, route] of [["work", "work"]]) {
   const root = join("src", "content", collection);
   const directories = await readdir(root, { withFileTypes: true });
   const entries = [];

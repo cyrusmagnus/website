@@ -12,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = profile[locale];
+const expertiseHref = routePathFor(siteRoutes, "expertise", locale);
 const alternates = {
   en: routePathFor(siteRoutes, "about", "en"),
   ru: routePathFor(siteRoutes, "about", "ru"),
@@ -50,14 +51,40 @@ const alternates = {
 
     <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="experience-title">
       <h2 id="experience-title" class="meta">{copy.experienceTitle}</h2>
-      <ul class="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      <p class="mt-4 max-w-[70ch] text-mute">{copy.experienceNote}</p>
+      <p class="mt-2 max-w-[70ch] text-mute">{copy.growthNote}</p>
+      <ol class="mt-8 border-t border-line">
         {copy.experience.map((item) => (
-          <li class="border-t border-line pt-4">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-8">
+            <div class="min-w-0">
               <h3 class="display display-sm">{item.company}</h3>
-              <p class="meta">{item.period}</p>
+              <p class="mt-2 font-medium">{item.role}</p>
             </div>
-            <p class="mt-3 max-w-[52ch] text-mute">{item.text}</p>
+            <div class="min-w-0">
+              <p class="meta">{item.period}</p>
+              <p class="mt-2">
+                <span class:list={["chip chip-sm", item.current && "chip-solid"]}>{item.employment}</span>
+              </p>
+            </div>
+            <p class="min-w-0 max-w-[52ch] text-mute">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="specializations-title">
+      <h2 id="specializations-title" class="meta">{copy.specializationsTitle}</h2>
+      <ul class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+        {copy.specializations.map((item) => (
+          <li class="min-w-0 border-t border-line pt-4">
+            <h3 class="display display-sm">
+              {expertiseHref ? (
+                <a class="link-under" href={`${expertiseHref}#${item.id}`}>{item.title}</a>
+              ) : (
+                item.title
+              )}
+            </h3>
+            <p class="mt-2 text-sm text-mute">{item.text}</p>
           </li>
         ))}
       </ul>
@@ -65,9 +92,9 @@ const alternates = {
 
     <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="tools-title">
       <h2 id="tools-title" class="meta">{copy.toolsTitle}</h2>
-      <ul class="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
         {copy.toolGroups.map((group) => (
-          <li class="border-t border-line pt-3">
+          <li class="min-w-0 border-t border-line pt-3">
             <h3 class="meta">{group.title}</h3>
             <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-mute">
               {group.items.map((item) => <li>{item}</li>)}
@@ -78,8 +105,8 @@ const alternates = {
     </section>
 
     <nav class="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap gap-x-8 gap-y-4" aria-label={copy.heading}>
-      <a class="link-under text-ink" href={routePathFor(siteRoutes, "expertise", locale)}>{copy.expertiseLink}</a>
-      <a class="link-under text-ink" href={routePathFor(siteRoutes, "work", locale)}>{copy.workLink}</a>
+      <a class="link-under" href={routePathFor(siteRoutes, "expertise", locale)}>{copy.expertiseLink}</a>
+      <a class="link-under" href={routePathFor(siteRoutes, "work", locale)}>{copy.workLink}</a>
     </nav>
   </section>
 </BaseLayout>

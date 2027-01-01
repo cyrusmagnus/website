@@ -18,6 +18,7 @@ const alternates = {
 const projectKeys: Record<string, readonly string[]> = {
   "technical-seo": ["sbg", "frank-media"],
   "search-analytics": ["okko", "frostix"],
+  "international-seo": ["sbg", "frostix", "slabshop"],
   "website-optimization": ["slabshop", "okko"],
   geo: ["drivo", "flametree", "frostix"],
 };
@@ -67,7 +68,7 @@ const workByKey = new Map((await getWork(locale)).map((item) => [item.data.trans
                   <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2" aria-label={`${area.title}: ${copy.relatedLabel}`}>
                     {projects.map((item) => (
                       <li>
-                        <a class="link-under text-ink" href={workHref(item, locale)}>{item.data.title}</a>
+                        <a class="link-under" href={workHref(item, locale)}>{item.data.title}</a>
                       </li>
                     ))}
                   </ul>
