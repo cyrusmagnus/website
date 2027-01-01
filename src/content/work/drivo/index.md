@@ -20,8 +20,13 @@ stills: []
 evidenceMedia: []
 claims:
   - status: measured-seo-result
-    statement: "Drivo appeared among the top five recommendations in New York; AI assistants accounted for about 700 visits per month, separate from ordinary organic search."
-    metric: "Top 5 recommendations · ~700 AI-assistant visits/month"
+    statement: "Drivo appeared among the top five AI recommendations for car rental in New York."
+    metric: "Top 5 AI recommendations"
+    period: "2026 reported results"
+    sourceId: drivo-public-case
+  - status: measured-seo-result
+    statement: "AI assistants generated about 700 visits per month, tracked separately from ordinary organic search."
+    metric: "≈700 AI-assistant visits/month"
     period: "2026 reported results"
     sourceId: drivo-public-case
 featured: true
@@ -37,10 +42,13 @@ Drivo operates five rental locations in the New York area. The team worked to im
 
 ## Team work
 
-The team researched English- and Russian-language prompts, mapped local intent to location and comparison pages, updated rental information and structured data, and supported local listings and off-site activity. AI-assistant visibility and visits were tracked separately from ordinary organic-search traffic.
+- Researched about **500 prompts** in English and Russian, separating branded searches from rental-provider comparisons.
+- Grouped local intent across Drivo’s **five rental locations** and mapped it to location and comparison pages.
+- Updated **more than 50 landing pages** with pickup details, rental terms, FAQs and structured data; prepared `llms.txt`.
+- Tracked AI-assistant visits separately from ordinary organic search.
 
-## Results
+## Reported results
 
-The public source reports top-five AI recommendations in New York and about 700 monthly visits from AI assistants. These are project-level figures, not individual contributions.
+The public case reports top-five AI recommendations in New York and about 700 monthly visits from AI assistants. These are project-level figures, not individual contributions.
 
 [Source of results](https://pickles.team/en/cases/drivo-geo).

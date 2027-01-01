@@ -56,7 +56,6 @@ const facts = [
   },
   { label: getUiText(locale, "work.case.role"), value: data.role },
   ...(data.location ? [{ label: getUiText(locale, "work.case.location"), value: data.location }] : []),
-  ...(data.topics.length ? [{ label: getUiText(locale, "work.case.topics"), value: data.topics.join(", ") }] : []),
 ].filter((fact) => fact.value);
 const measuredClaims = data.claims.filter((claim) => claim.status === "measured-seo-result");
 const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo-result");
@@ -137,7 +136,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
 
   {
     measuredClaims.length > 0 && (
-      <section class="shell section" aria-labelledby="results-title">
+      <section class="shell case-section" aria-labelledby="results-title">
         <h2 id="results-title" class="display display-lg">{getUiText(locale, "work.case.results")}</h2>
         <ul class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 sm:grid-cols-2">
           {measuredClaims.map((claim) => (
@@ -153,7 +152,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
     )
   }
 
-  <section class="shell section pb-[clamp(3rem,2rem+4vw,6rem)]" aria-label={getUiText(locale, "work.case.story")}>
+  <section class="shell case-section" aria-label={getUiText(locale, "work.case.story")}>
     <div class="prose case-prose mx-auto max-w-[44rem]">
       <Content />
     </div>
@@ -184,7 +183,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
 
   {
     data.evidenceMedia.length > 0 && (
-      <section class="shell section" aria-labelledby="evidence-media-title">
+      <section class="shell case-section" aria-labelledby="evidence-media-title">
         <h2 id="evidence-media-title" class="display display-lg">{getUiText(locale, "work.case.media")}</h2>
         <div class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(3rem,6vw,6rem)]">
           {data.evidenceMedia.map((block) => <CaseEvidence block={block} locale={locale} />)}
@@ -195,7 +194,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
 
   {
     otherClaims.length > 0 && (
-      <section class="shell section" aria-labelledby="claims-title">
+      <section class="shell case-section" aria-labelledby="claims-title">
         <h2 id="claims-title" class="display display-lg">{getUiText(locale, "work.case.evidence")}</h2>
         <ul class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 sm:grid-cols-2">
           {otherClaims.map((claim) => (
@@ -219,7 +218,7 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
               {getUiText(locale, "work.nextProject")}
               <Icon name="arrow-right" class="size-4" />
             </p>
-            <p class="display display-xxl mt-6">{next.data.title}</p>
+            <p class="display display-xxl next-title mt-6">{next.data.title}</p>
             <p class="subhead mt-4 text-[clamp(1.2rem,0.9rem+1.2vw,2rem)]">{next.data.headline}</p>
           </div>
           <div class="media next-media lg:col-span-5" data-vt={transitionName(next)}>
@@ -233,12 +232,69 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
 
 <style>
   .case-head {
-    padding-bottom: clamp(3rem, 6vw, 6rem);
+    padding-bottom: clamp(2rem, 6vw, 6rem);
+  }
+
+  .case-section {
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .case-title,
+  .next-title {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .case-title {
-    font-size: clamp(3.2rem, 0.6rem + 10.5vw, 14rem);
-    line-height: 0.85;
+    font-size: clamp(2.4rem, 0.6rem + 9vw, 3.4rem);
+    line-height: 0.98;
+  }
+
+  .case-title .mask-line > span {
+    display: block;
+  }
+
+  .case-head > .shell > ul,
+  .case-head .chip {
+    max-width: 100%;
+  }
+
+  .case-head .chip {
+    height: auto;
+    min-height: 1.625rem;
+    white-space: normal;
+  }
+
+  .case-head .grid > *,
+  .case-head .subhead {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .case-head .subhead {
+    white-space: normal;
+  }
+
+  .case-head dl > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 47.999rem) {
+    .case-head .grid {
+      gap: 1.5rem;
+    }
+
+    .case-head .grid > div {
+      order: -1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .case-title {
+      font-size: clamp(3.2rem, 0.6rem + 10.5vw, 14rem);
+      line-height: 0.85;
+    }
   }
 
   .case-cover {

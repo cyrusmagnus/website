@@ -115,4 +115,37 @@ const copy = homeCopy[locale];
     background: var(--signal);
     transform: rotate(45deg);
   }
+
+  @media (max-width: 47.999rem) {
+    .stack-card {
+      aspect-ratio: auto;
+    }
+
+    .stack-inner {
+      height: auto;
+    }
+
+    .stack-inner > .media {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .stack-overlay {
+      position: relative;
+      inset: auto;
+      min-height: 15rem;
+      gap: 2rem;
+      background: #263447;
+    }
+
+    .stack-overlay > div:first-child {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .stack-overlay > div:first-child > ul {
+      justify-content: flex-start;
+    }
+  }
 </style>
