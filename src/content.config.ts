@@ -34,6 +34,8 @@ const work = defineCollection({
       /** Only set when the person's own participation dates are confirmed. */
       participationPeriod: z.string().optional(),
       role: z.string().optional(),
+      /** Historical project results predate the person's involvement and are not his own. */
+      resultAttribution: z.literal("project-before-participation").optional(),
       year: z.number().int(),
       location: z.string().optional(),
       /** The project's own colour: the page header and the hover wash on cards. */

@@ -23,11 +23,47 @@ test("redirects every public journal index and nested route to the work catalog"
     "/en/journal/ /en/work/ 301",
     "/en/journal/* /en/work/ 301",
     "/ru/journal/ /work/ 301",
+    "/ru/journal/* /work/ 301",
     "/rss.xml /work/ 301",
     "/en/rss.xml /en/work/ 301",
   ]) {
     assert.ok(redirects.includes(line), `Missing redirect ${line}`);
   }
+});
+
+const matchesRule = (pathname, rule) => {
+  if (rule === pathname) return true;
+  if (!rule.endsWith("/*")) return false;
+  const prefix = rule.slice(0, -1);
+  return pathname.startsWith(prefix) && pathname.length > prefix.length;
+};
+
+test("direct article, pagination, category, legacy and feed URLs are redirected", () => {
+  const rules = readFileSync("dist/_redirects", "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => line.split(" "));
+  const targetFor = (pathname) => rules.find(([from]) => matchesRule(pathname, from))?.[1];
+  const expected = {
+    "/journal/": "/work/",
+    "/journal/nedelya-zapuska/": "/work/",
+    "/journal/2/": "/work/",
+    "/journal/category/process/2/": "/work/",
+    "/journal/rss.xml": "/work/",
+    "/ru/journal/": "/work/",
+    "/ru/journal/nedelya-zapuska/": "/work/",
+    "/ru/journal/rss.xml": "/work/",
+    "/en/journal/": "/en/work/",
+    "/en/journal/what-a-good-launch-week/": "/en/work/",
+    "/en/journal/2/": "/en/work/",
+    "/en/journal/category/process/": "/en/work/",
+    "/en/journal/rss.xml": "/en/work/",
+    "/rss.xml": "/work/",
+    "/ru/rss.xml": "/work/",
+    "/en/rss.xml": "/en/work/",
+  };
+  for (const [pathname, target] of Object.entries(expected))
+    assert.equal(targetFor(pathname), target, pathname);
 });
 
 test("no public journal pages are built", () => {

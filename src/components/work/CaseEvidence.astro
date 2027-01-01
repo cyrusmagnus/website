@@ -7,9 +7,10 @@ import type { Locale } from "@/lib/i18n";
 interface Props {
   block: Work["data"]["evidenceMedia"][number];
   locale: Locale;
+  historical?: boolean;
 }
 
-const { block, locale } = Astro.props;
+const { block, locale, historical = false } = Astro.props;
 const ratio = `${block.image.width} / ${block.image.height}`;
 const full = await getImage({ src: block.image, width: Math.min(block.image.width, 1600) });
 const openLabel = getUiText(locale, "work.case.openImage");
@@ -79,7 +80,11 @@ const openLabel = getUiText(locale, "work.case.openImage");
           </table>
         </div>
         <p class="meta mt-4">
-          {getUiText(locale, "work.case.evidence")}: {workClaimLabel(locale, block.table.status)}
+          {getUiText(locale, "work.case.evidence")}: {
+            historical && block.table.status === "measured-seo-result"
+              ? getUiText(locale, "work.case.historicalResult")
+              : workClaimLabel(locale, block.table.status)
+          }
         </p>
         {block.table.status === "measured-seo-result" && (
           <dl class="mt-3 grid gap-2 text-sm text-ink-2">

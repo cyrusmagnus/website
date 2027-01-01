@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Icon from "@/components/ui/Icon.astro";
 import SectionHead from "@/components/ui/SectionHead.astro";
+import { getUiText } from "@/i18n/utils";
 import { homeCopy } from "@/config/home";
 import { routePathFor, siteRoutes } from "@/config/routes";
 import { pad } from "@/lib/format";
@@ -55,6 +56,13 @@ const copy = homeCopy[locale];
                 <div class="min-w-0">
                   <p class="subhead text-[clamp(1.1rem,0.9rem+0.9vw,1.75rem)] text-white/90">{item.data.headline}</p>
                   <h3 class="display display-xl mt-2">{item.data.title}</h3>
+                  {
+                    item.data.resultAttribution === "project-before-participation" && (
+                      <p class="meta mt-2 text-white/85">
+                        {getUiText(locale, "work.card.historicalNote")}
+                      </p>
+                    )
+                  }
                 </div>
                 <div class="flex min-w-0 shrink-0 flex-col items-end gap-4">
                   <span class="meta hidden max-w-[30ch] text-right text-white/85 md:inline">

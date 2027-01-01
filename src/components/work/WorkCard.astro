@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getUiText } from "@/i18n/utils";
 import { transitionName, workHref, type Work } from "@/lib/work";
 
 interface Props {
@@ -9,7 +10,8 @@ interface Props {
 }
 
 const { work, eager = false, class: className } = Astro.props;
-const { title, headline, cover, coverAlt, topics, year, color } = work.data;
+const { title, headline, cover, coverAlt, topics, year, color, locale, resultAttribution } = work.data;
+const historical = resultAttribution === "project-before-participation";
 ---
 
 <article class:list={["work-card group", className]} style={`--tint:${color}`}>
@@ -31,6 +33,11 @@ const { title, headline, cover, coverAlt, topics, year, color } = work.data;
           {title}
         </h2>
         <p class="subhead mt-1.5 text-lg text-ink-2">{headline}</p>
+        {
+          historical && (
+            <p class="meta mt-2 text-ink-2">{getUiText(locale, "work.card.historicalNote")}</p>
+          )
+        }
       </div>
       <div class="meta pt-1">
         <p>{year}</p>

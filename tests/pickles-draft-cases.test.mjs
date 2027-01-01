@@ -7,6 +7,28 @@ const projects = ["drivo", "flametree", "frank-media", "frostix", "okko", "sbg",
 const historical = new Set(["frank-media", "okko"]);
 const routeFile = (route) => path.join("dist", route.slice(1), "index.html");
 
+const roles = {
+  sbg: {
+    ru: "Технический аудит, проверки RU/UZ и отчётность",
+    en: "Technical audit, RU/UZ checks and reporting",
+  },
+  slabshop: {
+    ru: "Техническое SEO, карта категорий и подборок, мониторинг поисковых позиций",
+    en: "Technical SEO, category and collection mapping, search rankings monitoring",
+  },
+};
+
+const roleLines = {
+  sbg: {
+    ru: "Моя роль: технический аудит, проверки RU/UZ и отчётность.",
+    en: "My role: technical audit, RU/UZ checks and reporting.",
+  },
+  slabshop: {
+    ru: "Моя роль: техническое SEO, карта категорий и подборок, мониторинг поисковых позиций.",
+    en: "My role: technical SEO, category and collection mapping, search rankings monitoring.",
+  },
+};
+
 test("the seven approved project pairs are public and keep their cited sources", () => {
   for (const key of projects) {
     for (const locale of ["en", "ru"]) {
@@ -16,10 +38,17 @@ test("the seven approved project pairs are public and keep their cited sources",
       assert.match(content, new RegExp(`^locale: ${locale}$`, "m"));
       assert.match(content, new RegExp(`^translationKey: ${key}$`, "m"));
       assert.match(content, /^draft: false$/m, file);
-      assert.match(
-        content,
-        /^role: (SEO-специалист \(Middle\) в команде проекта|Middle SEO Specialist on the project team)$/m,
-      );
+      const expectedRole =
+        roles[key]?.[locale] ??
+        (locale === "ru"
+          ? "SEO-специалист (Middle) в команде проекта"
+          : "Middle SEO Specialist on the project team");
+      assert.match(content, new RegExp(`^role: .+$`, "m"), `${file} role`);
+      assert.equal(content.match(/^role: (.*)$/m)?.[1], expectedRole, `${file} role`);
+      if (roleLines[key]) {
+        const roleLine = roleLines[key][locale];
+        assert.ok(content.includes(roleLine), `${file} states ${roleLine}`);
+      }
       assert.ok(
         content.includes(locale === "ru" ? "в составе команды" : "as part of the team"),
         `${file} describes team participation`,
@@ -41,6 +70,15 @@ test("the seven approved project pairs are public and keep their cited sources",
             locale === "ru" ? "последующий этап SEO-работы" : "later stage of SEO work",
           ),
           `${file} marks participation as a later stage`,
+        );
+        assert.match(content, /^resultAttribution: project-before-participation$/m, file);
+        assert.ok(
+          content.includes(
+            locale === "ru"
+              ? "исторические результаты проекта до моего подключения"
+              : "historical project results from before my involvement",
+          ),
+          `${file} marks results as project results from before involvement`,
         );
       } else {
         for (const heading of {

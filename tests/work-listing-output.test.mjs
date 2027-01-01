@@ -55,3 +55,53 @@ test("published work detail routes contain seven projects per language", async (
     }
   }
 });
+
+test("Frank Media and Okko label historical results as project results from before involvement", async () => {
+  const cases = [
+    {
+      detail: "/work/frank-media/index.html",
+      metaPhrase: "исторические результаты проекта до моего подключения",
+      heading: "Исторические результаты проекта",
+      resultLabel: "Исторический результат проекта до моего участия",
+      cardNote: "Результаты проекта до моего участия",
+    },
+    {
+      detail: "/en/work/frank-media/index.html",
+      metaPhrase: "historical project results from before my involvement",
+      heading: "Historical project results",
+      resultLabel: "Historical project result before my involvement",
+      cardNote: "Project results from before my involvement",
+    },
+    {
+      detail: "/work/okko/index.html",
+      metaPhrase: "исторические результаты проекта до моего подключения",
+      heading: "Исторические результаты проекта",
+      resultLabel: "Исторический результат проекта до моего участия",
+      cardNote: "Результаты проекта до моего участия",
+    },
+    {
+      detail: "/en/work/okko/index.html",
+      metaPhrase: "historical project results from before my involvement",
+      heading: "Historical project results",
+      resultLabel: "Historical project result before my involvement",
+      cardNote: "Project results from before my involvement",
+    },
+  ];
+  for (const expected of cases) {
+    const html = await readPage(expected.detail);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
+    assert.ok(description.includes(expected.metaPhrase), `${expected.detail} meta description`);
+    const ogDescription =
+      html.match(/<meta property="og:description" content="([^"]+)"/)?.[1] ?? "";
+    assert.ok(ogDescription.includes(expected.metaPhrase), `${expected.detail} og:description`);
+    assert.ok(html.includes(expected.heading), `${expected.detail} results heading`);
+    assert.ok(html.includes(expected.resultLabel), `${expected.detail} result cards`);
+  }
+  for (const [path, note] of [
+    ["/work/index.html", "Результаты проекта до моего участия"],
+    ["/en/work/index.html", "Project results from before my involvement"],
+  ]) {
+    const listing = await readPage(path);
+    assert.equal((listing.match(new RegExp(note, "g")) ?? []).length, 2, `${path} card notes`);
+  }
+});

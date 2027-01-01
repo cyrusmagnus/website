@@ -7,6 +7,7 @@ const redirects = [
   ["/ru/services/", "/services/", 301],
   ["/ru/studio/", "/studio/", 301],
   ["/ru/journal/", "/work/", 301],
+  ["/ru/journal/*", "/work/", 301],
   ["/ru/contact/", "/contact/", 301],
   ["/ru/rss.xml", "/work/", 301],
   ["/journal/", "/work/", 301],

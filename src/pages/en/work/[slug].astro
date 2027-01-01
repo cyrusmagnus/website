@@ -62,6 +62,8 @@ const facts = [
 ].filter((fact) => fact.value);
 const measuredClaims = data.claims.filter((claim) => claim.status === "measured-seo-result");
 const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo-result");
+const historicalResults = data.resultAttribution === "project-before-participation";
+const nextHistorical = next.data.resultAttribution === "project-before-participation";
 ---
 
 <BaseLayout
@@ -140,11 +142,17 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
   {
     measuredClaims.length > 0 && (
       <section class="shell case-section" aria-labelledby="results-title">
-        <h2 id="results-title" class="display display-lg">{getUiText(locale, "work.case.results")}</h2>
+        <h2 id="results-title" class="display display-lg">
+          {getUiText(locale, historicalResults ? "work.case.historicalResults" : "work.case.results")}
+        </h2>
         <ul class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 sm:grid-cols-2">
           {measuredClaims.map((claim) => (
             <li class="reveal border-t border-line pt-5">
-              <p class="meta claim-status" data-status={claim.status}>{workClaimLabel(locale, claim.status)}</p>
+              <p class="meta claim-status" data-status={claim.status}>
+                {historicalResults
+                  ? getUiText(locale, "work.case.historicalResult")
+                  : workClaimLabel(locale, claim.status)}
+              </p>
               <p class="display display-sm mt-4">{claim.metric}</p>
               <p class="mt-3 text-lg">{noOrphan(claim.statement)}</p>
               <p class="meta mt-4">{getUiText(locale, "work.case.period")}: {claim.period}</p>
@@ -189,7 +197,9 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
       <section class="shell case-section" aria-labelledby="evidence-media-title">
         <h2 id="evidence-media-title" class="display display-lg">{getUiText(locale, "work.case.media")}</h2>
         <div class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(3rem,6vw,6rem)]">
-          {data.evidenceMedia.map((block) => <CaseEvidence block={block} locale={locale} />)}
+          {data.evidenceMedia.map((block) => (
+            <CaseEvidence block={block} locale={locale} historical={historicalResults} />
+          ))}
         </div>
       </section>
     )
@@ -223,6 +233,11 @@ const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo
             </p>
             <p class="display display-xxl next-title mt-6">{next.data.title}</p>
             <p class="subhead mt-4 text-[clamp(1.2rem,0.9rem+1.2vw,2rem)]">{next.data.headline}</p>
+            {
+              nextHistorical && (
+                <p class="meta mt-3">{getUiText(locale, "work.card.historicalNote")}</p>
+              )
+            }
           </div>
           <div class="media next-media lg:col-span-5" data-vt={transitionName(next)}>
             <Image src={next.data.cover} alt="" widths={[600, 1000, 1400]} sizes="(min-width: 64rem) 40vw, 100vw" class="zoom-img" />
