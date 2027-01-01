@@ -4,7 +4,8 @@ export const homeCopy = {
     name: "Nikita Kiryasov",
     role: "SEO Specialist",
     intro:
-      "I audit websites, analyze search performance, and turn findings into actionable SEO improvements.",
+      "I investigate why websites lose search visibility and turn data into actionable SEO improvements.",
+    portraitAlt: "Portrait of Nikita Kiryasov",
     sectionLinksLabel: "Homepage sections",
     aboutLink: "About me",
     expertiseLink: "Areas of expertise",
@@ -51,7 +52,8 @@ export const homeCopy = {
     name: "Никита Кирясов",
     role: "SEO-специалист",
     intro:
-      "Проверяю техническое состояние сайтов, анализирую поисковые данные и превращаю выводы в конкретные задачи по SEO-оптимизации.",
+      "Разбираюсь, почему сайты теряют видимость в поиске, и превращаю данные в конкретные задачи по SEO-оптимизации.",
+    portraitAlt: "Портрет Никиты Кирясова",
     sectionLinksLabel: "Разделы главной страницы",
     aboutLink: "Обо мне",
     expertiseLink: "Экспертиза",
