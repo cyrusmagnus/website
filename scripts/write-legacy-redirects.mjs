@@ -69,10 +69,10 @@ const lines = [...new Map(redirects.map((redirect) => [redirect[0], redirect])).
   ([from, to, status]) => `${from} ${to} ${status}`,
 );
 const dist = "dist";
-const sitemapIndex = join(dist, "sitemap-index.xml");
+const sitemap = join(dist, "sitemap-0.xml");
 try {
-  await stat(sitemapIndex);
-  await copyFile(sitemapIndex, join(dist, "sitemap.xml"));
+  await stat(sitemap);
+  await copyFile(sitemap, join(dist, "sitemap.xml"));
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }

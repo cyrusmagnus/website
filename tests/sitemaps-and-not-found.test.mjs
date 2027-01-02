@@ -39,21 +39,14 @@ test("builds localized 404 pages with the correct interface language and no inde
   assert.equal(existsSync("dist/en/404/index.html"), false);
 });
 
-test("publishes a valid sitemap index at /sitemap.xml and retains legacy sitemap URLs", () => {
+test("publishes every page in /sitemap.xml and retains legacy sitemap URLs", () => {
   const sitemap = read("dist/sitemap.xml");
   const index = read("dist/sitemap-index.xml");
-  assert.equal(sitemap, index);
+  assert.match(index, /<sitemapindex\b[\s\S]*<\/sitemapindex>\s*$/);
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-  assert.match(sitemap, /<sitemapindex\b[\s\S]*<\/sitemapindex>\s*$/);
+  assert.match(sitemap, /<urlset\b[\s\S]*<\/urlset>\s*$/);
 
-  const childPaths = [
-    ...sitemap.matchAll(/<loc>https?:\/\/[^<]*?(\/sitemap-\d+\.xml)<\/loc>/g),
-  ].map((match) => match[1]);
-  assert.ok(childPaths.includes("/sitemap-0.xml"));
-  const child = read(`dist${childPaths[0]}`);
-  assert.match(child, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-  assert.match(child, /<urlset\b[\s\S]*<\/urlset>\s*$/);
-  const urls = [...child.matchAll(/<url>\s*<loc>(https?:\/\/[^<]+)<\/loc>/g)].map(
+  const urls = [...sitemap.matchAll(/<url>\s*<loc>(https?:\/\/[^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
   assert.equal(urls.length, 24);
