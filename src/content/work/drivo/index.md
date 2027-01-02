@@ -5,7 +5,7 @@ slug: drivo
 title: Drivo
 headline: GEO for local car-rental searches
 summary: "Case study: GEO and local SEO for a New York car-rental service — AI recommendations, ≈700 visits per month from AI assistants, and Search Console totals."
-cardResult: "Top-5 in tracked New York rental scenarios · ≈700 AI visits/month"
+cardResult: "Top 5 for tracked rental scenarios in New York City"
 disciplines: [digital]
 topics: [GEO, Local search, AI visibility, Car rental]
 sector: Car rental
@@ -13,19 +13,19 @@ market: United States · New York area
 period: 2025–2026 · Search Console snapshot 1 January 2027
 year: 2026
 role: Middle SEO Specialist on the project team
-color: "#263447"
+color: "#17253F"
 ink: light
 cover: ./cover.webp
-coverAlt: Concept artwork for local car-rental search, with a car silhouette against a muted city backdrop
+coverAlt: Car against the New York City skyline
 stills: []
 evidenceMedia:
   - kind: screenshot
     image: ./drivo.webp
-    alt: "Google Search Console web search performance chart for Drivo: 58.1k clicks, 4.98M impressions, CTR 1.2%, average position 15, with the 16-month filter selected"
-    caption: "Google Search Console Google Search (Web, total): 58.1k clicks and 4.98M impressions"
+    alt: "Google Search Console · Google Search (Web, total) performance chart for Drivo: 58.1k clicks, 4.98M impressions, CTR 1.2%, average position 15, with the 16-month filter selected"
+    caption: "Google Search Console · Google Search (Web, total): 58.1k clicks and 4.98M impressions"
     description: "Google Search Console, snapshot provided on 1 January 2027, with the 16-month filter selected. Actual available chart periods differ; these are totals for the selected view, not a claim of Google Search (Web, total) growth."
     table:
-      caption: "Google Search Console web search performance"
+      caption: "Google Search Console Google Search (Web, total) performance"
       period: "16-month filter · snapshot provided on 1 January 2027"
       unit: clicks · impressions · CTR · average position
       status: measured-seo-result
@@ -109,7 +109,11 @@ order: 100
 draft: false
 ---
 
-I contributed to the project's SEO as part of the team, as a Middle SEO Specialist.
+## My contribution
+
+I prepared structured data specifications for the homepage, car catalogue, blog and five rental locations. I identified broken links and duplicate metadata, analysed Core Web Vitals, and proposed internal linking improvements across articles, catalogue pages and rental locations. For AI search, I developed recommendations on presenting prices, reviews and FAQs, and contributed to updates to llms.txt.
+
+I worked as part of the team as a Middle SEO Specialist.
 
 ## Project task
 

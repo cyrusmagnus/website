@@ -114,14 +114,18 @@ test("project cards highlight the new measured results", async () => {
   for (const [path, phrases] of [
     [
       "/en/work/index.html",
-      ["Top-10 queries: 16 → 37 (×2.31)", "54 → 68 queries in top 10", "≈700 AI visits/month"],
+      [
+        "Top-10 queries: 16 → 37 (×2.31)",
+        "54 → 68 queries in top 10",
+        "Top 5 for tracked rental scenarios in New York City",
+      ],
     ],
     [
       "/work/index.html",
       [
         "Запросы в топ-10: 16 → 37 (×2,31)",
         "54 → 68 запросов в топ-10",
-        "≈700 визитов из ИИ в месяц",
+        "Топ-5 по отслеживаемым сценариям аренды в Нью-Йорке",
       ],
     ],
   ]) {

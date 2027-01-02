@@ -22,6 +22,7 @@ const sourceLabels: Record<string, string> = {
   "drivo-gsc-web-search-2027-01-01": "Google Search Console · Web performance snapshot",
   "drivo-gsc-ai-features-2027-01-01": "Google Search Console · generative AI features report",
   "drivo-public-case": "Published Drivo case study",
+  "frostix-public-case": "Published Frostix case study · pickles.team/cases/frostix-geo",
   "slabshop-topvisor-rankings-2026": "Topvisor ranking export · Google Uzbekistan (ru)",
   "slabshop-gsc-web-search-2027-01-01": "Google Search Console · Web performance snapshot",
   "slabshop-gsc-ai-features-2027-01-01": "Google Search Console · generative AI features report",
@@ -31,7 +32,9 @@ const sourceId = block.table?.sourceId;
 const sourceLabel = sourceId ? sourceLabels[sourceId] ?? "Project source" : "Project source";
 const sourceHref = sourceId === "drivo-public-case"
   ? locale === "ru" ? "https://pickles.team/cases/drivo-geo" : "https://pickles.team/en/cases/drivo-geo"
-  : undefined;
+  : sourceId === "frostix-public-case"
+    ? "https://pickles.team/cases/frostix-geo"
+    : undefined;
 ---
 
 <figure class="case-evidence reveal min-w-0">
