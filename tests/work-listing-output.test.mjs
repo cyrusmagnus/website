@@ -17,6 +17,19 @@ test("each localized Work index renders exactly seven public project cards", asy
   }
 });
 
+test("production pages expose verification tokens and load analytics", async () => {
+  const html = await readPage("/index.html");
+  assert.match(
+    html,
+    /<meta name="google-site-verification" content="eVngml9ysNYP7FoN9i-f1QfnQe-3RSOB-oFAUuajs4o">/,
+  );
+  assert.match(html, /<meta name="yandex-verification" content="16df7ea0c9dd2a5c">/);
+  assert.match(html, /googletagmanager\.com\/gtm\.js\?id='\+i/);
+  assert.match(html, /'GTM-5JFB72RB'/);
+  assert.match(html, /mc\.webvisor\.org\/metrika\/tag_ww\.js\?id=116862634/);
+  assert.doesNotMatch(html, /\{`\(function/);
+});
+
 test("each localized homepage features three work cards", async () => {
   for (const path of ["/en/index.html", "/index.html"]) {
     const html = await readPage(path);
@@ -115,17 +128,17 @@ test("project cards highlight the new measured results", async () => {
     [
       "/en/work/index.html",
       [
-        "Top-10 queries: 16 → 37 (×2.31)",
-        "54 → 68 queries in top 10",
-        "Top 5 for tracked rental scenarios in New York City",
+        "16 → 37 top-10 queries (×2.31)",
+        "54 → 68 top-10 queries",
+        "Top 5 AI recommendations for tracked rental scenarios in the New York area",
       ],
     ],
     [
       "/work/index.html",
       [
-        "Запросы в топ-10: 16 → 37 (×2,31)",
+        "16 → 37 запросов в топ-10 (×2,31)",
         "54 → 68 запросов в топ-10",
-        "Топ-5 по отслеживаемым сценариям аренды в Нью-Йорке",
+        "Топ-5 рекомендаций ИИ по отслеживаемым сценариям аренды в регионе Нью-Йорка",
       ],
     ],
   ]) {

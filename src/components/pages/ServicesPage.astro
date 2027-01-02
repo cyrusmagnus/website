@@ -16,10 +16,10 @@ const alternates = {
   ru: routePathFor(siteRoutes, "expertise", "ru"),
 };
 const projectKeys: Record<string, readonly string[]> = {
-  "technical-seo": ["sbg", "frank-media"],
-  "search-analytics": ["okko", "frostix"],
+  "technical-seo": ["sbg", "flametree"],
+  "search-analytics": ["sbg", "slabshop", "frostix"],
   "international-seo": ["sbg", "frostix", "slabshop"],
-  "website-optimization": ["slabshop", "okko"],
+  "website-optimization": ["slabshop", "drivo", "frostix"],
   geo: ["drivo", "flametree", "frostix"],
 };
 const workByKey = new Map((await getWork(locale)).map((item) => [item.data.translationKey, item]));
@@ -49,14 +49,14 @@ const workByKey = new Map((await getWork(locale)).map((item) => [item.data.trans
         return (
           <section
             id={area.id}
-            class="grid gap-6 border-b border-line py-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-12 lg:gap-10"
+            class="grid gap-6 border-b border-line py-[clamp(2rem,4vw,3.5rem)] xl:grid-cols-12 xl:gap-10"
             aria-labelledby={`${area.id}-title`}
           >
-            <div class="lg:col-span-5">
+            <div class="min-w-0 xl:col-span-5">
               <span class="meta">{String(index + 1).padStart(2, "0")}</span>
               <h2 id={`${area.id}-title`} class="display display-lg mt-3">{area.title}</h2>
             </div>
-            <div class="lg:col-span-7">
+            <div class="min-w-0 xl:col-span-7">
               <p class="lead max-w-[48ch]">{area.description}</p>
               <h3 class="meta mt-8">{area.topicsLabel}</h3>
               <ul class="mt-3 flex flex-wrap gap-2" aria-label={`${area.title}: ${area.topicsLabel}`}>

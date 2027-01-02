@@ -40,7 +40,7 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<header class="site-header" data-header data-tone={tone} style={surface ? `--surface:${surface}` : undefined}>
+<header class="site-header" data-header data-tone={tone} data-custom-surface={surface ? "true" : undefined} style={surface ? `--surface:${surface}` : undefined}>
   <div class="shell flex h-(--header-h) items-center justify-between gap-6">
     {homeHref ? (
       <a href={homeHref} class="relative z-10" aria-label={`${siteNames[locale]}, ${getUiText(locale, "a11y.home")}`}>
@@ -98,6 +98,10 @@ const isCurrent = (href: string) => {
     --bg: #0d0d0c;
   }
 
+  .site-header[data-custom-surface="true"] {
+    --fg: #fbfaf7;
+  }
+
   .site-header[data-hidden] {
     transform: translateY(-110%);
   }
@@ -109,9 +113,42 @@ const isCurrent = (href: string) => {
     transition: color var(--dur-ui) var(--ease-ui);
   }
 
+  .nav-link::before {
+    position: absolute;
+    right: 0;
+    bottom: 0.1rem;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-ui) var(--ease-ui);
+  }
+
   .nav-link:hover,
   .nav-link:focus-visible {
-    color: var(--signal);
+    color: #b43414;
+  }
+
+  .nav-link:hover::before,
+  .nav-link:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .site-header[data-tone="dark"] .nav-link:hover,
+  .site-header[data-tone="dark"] .nav-link:focus-visible {
+    color: var(--fg);
+  }
+
+  .site-header[data-tone="dark"] .nav-link:focus-visible,
+  .site-header[data-custom-surface="true"] .nav-link:focus-visible {
+    outline-color: var(--fg);
+  }
+
+  .site-header[data-custom-surface="true"] .nav-link:hover,
+  .site-header[data-custom-surface="true"] .nav-link:focus-visible {
+    color: var(--fg);
   }
 
   .nav-link[aria-current="page"]::after {

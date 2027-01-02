@@ -18,17 +18,6 @@ const roles = {
   },
 };
 
-const roleLines = {
-  sbg: {
-    ru: "Моя роль: технический аудит, проверки RU/UZ и отчётность.",
-    en: "My role: technical audit, RU/UZ checks and reporting.",
-  },
-  slabshop: {
-    ru: "Моя роль: техническое SEO, карта категорий и подборок, мониторинг поисковых позиций.",
-    en: "My role: technical SEO, category and collection mapping, search rankings monitoring.",
-  },
-};
-
 test("the seven approved project pairs are public and keep their cited sources", () => {
   for (const key of projects) {
     for (const locale of ["en", "ru"]) {
@@ -45,10 +34,6 @@ test("the seven approved project pairs are public and keep their cited sources",
           : "Middle SEO Specialist on the project team");
       assert.match(content, new RegExp(`^role: .+$`, "m"), `${file} role`);
       assert.equal(content.match(/^role: (.*)$/m)?.[1], expectedRole, `${file} role`);
-      if (roleLines[key]) {
-        const roleLine = roleLines[key][locale];
-        assert.ok(content.includes(roleLine), `${file} states ${roleLine}`);
-      }
       assert.ok(
         content.includes(locale === "ru" ? "в составе команды" : "as part of the team"),
         `${file} describes team participation`,

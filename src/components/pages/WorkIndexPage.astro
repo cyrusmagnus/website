@@ -12,6 +12,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const work = await getWork(locale);
+const currentWork = work.filter((item) => item.data.resultAttribution !== "project-before-participation");
+const historicalWork = work.filter((item) => item.data.resultAttribution === "project-before-participation");
 const isEnglish = locale === "en";
 const copy = localizedPages.ru.work;
 const title = isEnglish ? "SEO Work" : "SEO-портфолио";
@@ -45,9 +47,21 @@ const alternates = {
 
   <section class="shell pt-10 pb-[clamp(5rem,10vw,10rem)]" aria-label={isEnglish ? "SEO work" : "SEO-проекты"}>
     {work.length > 0 ? (
+      <>
       <div class="work-grid">
-        {work.map((item, index) => <WorkCard work={item} eager={index < 2} />)}
+        {currentWork.map((item, index) => <WorkCard work={item} eager={index < 2} />)}
       </div>
+      {historicalWork.length > 0 && (
+        <section class="mt-[clamp(5rem,9vw,9rem)]" aria-labelledby="historical-work-title">
+          <h2 id="historical-work-title" class="display display-sm mb-8">
+            {isEnglish ? "Projects I joined at a later stage" : "Проекты, к которым я подключился позже"}
+          </h2>
+          <div class="work-grid">
+            {historicalWork.map((item) => <WorkCard work={item} />)}
+          </div>
+        </section>
+      )}
+      </>
     ) : (
       <p class="lead max-w-[44ch]">
         {isEnglish ? "There are no published SEO case studies yet." : "Опубликованных SEO-кейсов пока нет."}

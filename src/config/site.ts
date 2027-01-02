@@ -37,8 +37,7 @@ export const siteConfig = {
   siteUrl: productionSiteUrl,
   language: "ru" as const,
   dateLocale: "ru-RU",
-  /** No approved social-card image; omit image metadata until a neutral asset is prepared. */
-  socialImage: "",
+  socialImage: "/social-preview.png",
   email: "kiryasovnikita0@gmail.com",
   action: { label: "Contact", href: "/contact/" },
   /** The short line beside the status dot in the header and hero. Leave empty to hide both. */
@@ -66,7 +65,7 @@ export const siteSeoDefaults: Partial<Record<Locale, { title: string; descriptio
   ru: {
     title: "Никита Кирясов — SEO-портфолио",
     description:
-      "SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle): техническое SEO, поисковая аналитика, международное SEO и GEO.",
+      "SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle): техническое SEO, поисковая аналитика, международное SEO, GEO и AI-поиск.",
   },
 };
 

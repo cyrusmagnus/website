@@ -28,6 +28,7 @@ const alternates = {
   description={copy.description}
   alternates={alternates}
   includeSiteSchema={false}
+  showContactCta={false}
 >
   <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
     <h1 class="display display-xl max-w-[14ch]">
@@ -50,6 +51,7 @@ const alternates = {
                 <span>{copy.telegramLabel}</span>
                 <span class="btn-dot"><Icon name={socialIcon(telegram.label)} class="size-5" /></span>
               </a>
+              <p class="mt-2 text-sm text-mute">@nikita_kiryasov</p>
             </li>
           )}
           {siteConfig.email && (
@@ -58,6 +60,7 @@ const alternates = {
                 <span>{copy.emailLabel}</span>
                 <span class="btn-dot"><Icon name="social-envelope" class="size-5" /></span>
               </a>
+              <p class="mt-2 break-all text-sm text-mute">{siteConfig.email}</p>
             </li>
           )}
         </ul>

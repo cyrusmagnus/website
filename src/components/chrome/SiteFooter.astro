@@ -15,9 +15,10 @@ interface Props {
   alternates?: Partial<Record<Locale, string>>;
   switcherFallbackKey?: SiteRouteKey;
   showSiteDetails?: boolean;
+  showContactCta?: boolean;
 }
 
-const { locale, pathname, alternates, switcherFallbackKey = "home", showSiteDetails = true } = Astro.props;
+const { locale, pathname, alternates, switcherFallbackKey = "home", showSiteDetails = true, showContactCta = true } = Astro.props;
 const contactHref = routePathFor(siteRoutes, "contact", locale);
 const hasPublicContact = Boolean(
   siteConfig.email || siteConfig.socials.length || (siteConfig.contact.enabled && siteConfig.contact.action),
@@ -45,16 +46,16 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer on-ink">
   <div class="shell pt-[clamp(5rem,3rem+6vw,9rem)]">
-    {showSiteDetails && hasPublicContact && contactHref && (
+    {showContactCta && showSiteDetails && hasPublicContact && contactHref && (
       <a href={contactHref} class="footer-cta group flex items-center gap-[0.15em]">
         <span class="display display-xl">{getUiText(locale, "common.letsTalk")}</span>
         <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" class="size-[0.5em]" stroke={1.5} /></span>
       </a>
     )}
 
-    <div class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
-      {showSiteDetails && <div class="lg:col-span-4">
-        {siteConfig.email && <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under">{siteConfig.email}</a>}
+    <div class="mt-16 grid gap-12 sm:grid-cols-2 xl:grid-cols-12">
+      {showSiteDetails && <div class="min-w-0 xl:col-span-4">
+        {siteConfig.email && <a href={`mailto:${siteConfig.email}`} class="footer-email display display-sm link-under">{siteConfig.email}</a>}
         <p class="mt-5 max-w-sm text-mute">{siteConfig.summary[locale]}</p>
         {siteConfig.socials.length > 0 && <ul class="mt-8 flex flex-wrap gap-2">
           {
@@ -70,7 +71,7 @@ const year = new Date().getFullYear();
       </div>}
       {
         footerColumns.map((column) => (
-          <nav aria-label={column.title} class="lg:col-span-2">
+          <nav aria-label={column.title} class="xl:col-span-2">
             <p class="meta">{column.title}</p>
             <ul class="mt-4 grid gap-2">
               {column.links.map((link) => (
@@ -84,7 +85,7 @@ const year = new Date().getFullYear();
           </nav>
         ))
       }
-      {showSiteDetails && <div class="grid gap-8 sm:grid-cols-2 lg:col-span-4">
+      {showSiteDetails && <div class="grid min-w-0 gap-8 sm:grid-cols-2 xl:col-span-4">
         {
           siteConfig.studios.map((studio) => (
             <div>
@@ -132,6 +133,12 @@ const year = new Date().getFullYear();
   /* Only when the page ends on a dark or coloured section, which would otherwise run into the footer. */
   :global(.page:has(> :is(.on-ink, .on-tint):last-child)) + .site-footer {
     border-top: 1px solid var(--line);
+  }
+
+  .footer-email {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .footer-arrow {

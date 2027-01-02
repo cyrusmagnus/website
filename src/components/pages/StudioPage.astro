@@ -52,7 +52,6 @@ const alternates = {
     <section class="mt-[clamp(4rem,8vw,7rem)] border-t border-line pt-8" aria-labelledby="experience-title">
       <h2 id="experience-title" class="meta">{copy.experienceTitle}</h2>
       <p class="mt-4 max-w-[70ch] text-mute">{copy.experienceNote}</p>
-      <p class="mt-2 max-w-[70ch] text-mute">{copy.growthNote}</p>
       <ol class="mt-8 border-t border-line">
         {copy.experience.map((item) => (
           <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-8">
@@ -70,6 +69,7 @@ const alternates = {
           </li>
         ))}
       </ol>
+      <p class="mt-5 max-w-[70ch] text-mute">{copy.growthNote}</p>
     </section>
 
     <section class="mt-[clamp(3rem,6vw,5rem)] border-t border-line pt-8" aria-labelledby="specializations-title">

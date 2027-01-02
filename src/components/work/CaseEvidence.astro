@@ -66,8 +66,9 @@ const sourceHref = sourceId === "drivo-public-case"
   </figcaption>
   {
     block.table && (
-      <div class="mt-7 min-w-0 rounded-[var(--radius)] border border-line bg-paper-2 p-5 sm:p-7">
-        <p class="meta">
+      <details class="mt-7 min-w-0 rounded-[var(--radius)] border border-line bg-paper-2 p-5 sm:p-7">
+        <summary class="cursor-pointer font-semibold">{getUiText(locale, "work.case.showData")}</summary>
+        <p class="meta mt-4">
           {block.table.period} · {getUiText(locale, "work.case.unit")}: {block.table.unit}
         </p>
         <div
@@ -122,7 +123,7 @@ const sourceHref = sourceId === "drivo-public-case"
             </div>
           </dl>
         )}
-      </div>
+      </details>
     )
   }
 </figure>

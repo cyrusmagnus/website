@@ -56,7 +56,7 @@ export const homeCopy = {
 
     title: "Nikita Kiryasov — SEO Portfolio",
     description:
-      "The personal SEO portfolio of Nikita Kiryasov, Middle SEO Specialist, focused on technical SEO, search analytics, international SEO, and GEO & AI Search.",
+      "The personal SEO portfolio of Nikita Kiryasov, Middle SEO Specialist, focused on technical SEO, search analytics, international SEO, GEO, and AI Search.",
   },
   ru: {
     name: "Никита Кирясов",
@@ -114,7 +114,7 @@ export const homeCopy = {
 
     title: "Никита Кирясов — SEO-портфолио",
     description:
-      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle). Техническое SEO, поисковая аналитика, международное SEO и GEO и AI-поиск.",
+      "Персональное SEO-портфолио Никиты Кирясова, SEO-специалиста (Middle). Техническое SEO, поисковая аналитика, международное SEO, GEO и AI-поиск.",
   },
 } as const;
 

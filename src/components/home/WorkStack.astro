@@ -30,7 +30,7 @@ const copy = homeCopy[locale];
   <div class="shell mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-[clamp(1rem,2vw,1.5rem)]">
     {
       work.map((item, index) => (
-        <article class="stack-card reveal">
+        <article class="stack-card reveal" style={`--tint:${item.data.color}`}>
           <a href={workHref(item)} class="stack-inner group" aria-label={`${item.data.title}: ${item.data.headline}`}>
             <div class="media absolute inset-0 rounded-[inherit]" data-vt={transitionName(item)}>
               <Image
@@ -158,7 +158,7 @@ const copy = homeCopy[locale];
       inset: auto;
       min-height: 15rem;
       gap: 2rem;
-      background: #263447;
+      background: var(--tint);
     }
 
     .stack-overlay > div:first-child {

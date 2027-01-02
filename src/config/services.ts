@@ -35,7 +35,7 @@ export const expertiseCopy = {
         id: "technical-seo",
         title: "Technical SEO",
         description:
-          "Technical SEO covers the site foundations that affect how search engines discover, crawl, and understand pages.",
+          "I run technical audits, investigate indexing problems, prepare prioritised specifications, and check implementation.",
         topicsLabel: "Focus areas",
         topics: [
           "Indexing and crawling",
@@ -49,7 +49,7 @@ export const expertiseCopy = {
         id: "search-analytics",
         title: "Search Analytics",
         description:
-          "Search analytics brings together search and website data to understand organic traffic and monitor search visibility.",
+          "I analyse search and website data, diagnose organic traffic changes, and monitor visibility and rankings.",
         topicsLabel: "Focus areas",
         topics: [
           "Google Search Console",
@@ -62,7 +62,7 @@ export const expertiseCopy = {
         id: "international-seo",
         title: "International SEO",
         description:
-          "International SEO connects language and market versions of a site so search engines and AI assistants read each version correctly.",
+          "I map demand by language and market, plan local pages, and check hreflang and cross-language site structure.",
         topicsLabel: "Focus areas",
         topics: [
           "Hreflang and language versions",
@@ -75,7 +75,7 @@ export const expertiseCopy = {
         id: "website-optimization",
         title: "Website Optimization",
         description:
-          "Website optimization connects search intent with useful landing-page structure, on-page elements, content, and internal links.",
+          "I research demand, map queries to landing pages, and prepare on-page, content, and internal-linking improvements.",
         topicsLabel: "Focus areas",
         topics: [
           "Keyword research and semantic core",
@@ -103,7 +103,7 @@ export const expertiseCopy = {
   ru: {
     title: "SEO-компетенции",
     description:
-      "Профессиональные направления Никиты Кирясова в SEO: техническое SEO, поисковая аналитика, оптимизация сайтов и GEO и AI-поиск.",
+      "Профессиональные направления Никиты Кирясова в SEO: техническое SEO, поисковая аналитика, оптимизация сайтов, GEO и AI-поиск.",
     heading: "SEO-компетенции",
     intro: "Профессиональные направления в поисковой оптимизации.",
     relatedLabel: "Примеры работ",
@@ -112,7 +112,7 @@ export const expertiseCopy = {
         id: "technical-seo",
         title: "Техническое SEO",
         description:
-          "Техническое SEO охватывает основы сайта, от которых зависит, как поисковые системы находят, сканируют и понимают страницы.",
+          "Провожу технические аудиты, разбираю причины проблем с индексацией, готовлю приоритетные ТЗ и проверяю внедрение.",
         topicsLabel: "Основные темы",
         topics: [
           "Индексация и сканирование",
@@ -126,7 +126,7 @@ export const expertiseCopy = {
         id: "search-analytics",
         title: "Поисковая аналитика",
         description:
-          "Поисковая аналитика объединяет данные поиска и сайта, чтобы изучать органический трафик и отслеживать видимость в поиске.",
+          "Анализирую данные поиска и сайта, разбираю изменения органического трафика, отслеживаю видимость и позиции.",
         topicsLabel: "Основные темы",
         topics: [
           "Google Search Console",
@@ -139,7 +139,7 @@ export const expertiseCopy = {
         id: "international-seo",
         title: "Международное SEO",
         description:
-          "Международное SEO связывает языковые и рыночные версии сайта, чтобы поисковые системы и ИИ-ассистенты корректно считывали каждую версию.",
+          "Исследую спрос по языкам и рынкам, планирую локальные страницы и проверяю hreflang и связь языковых версий.",
         topicsLabel: "Основные темы",
         topics: [
           "Hreflang и языковые версии",
@@ -152,7 +152,7 @@ export const expertiseCopy = {
         id: "website-optimization",
         title: "Оптимизация сайтов",
         description:
-          "Оптимизация сайтов связывает поисковый спрос со структурой посадочных страниц, on-page SEO, контентом и внутренними ссылками.",
+          "Собираю семантику, распределяю запросы по посадочным страницам и готовлю улучшения on-page SEO, контента и перелинковки.",
         topicsLabel: "Основные темы",
         topics: [
           "Семантическое ядро",

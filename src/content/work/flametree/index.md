@@ -4,7 +4,8 @@ translationKey: flametree
 slug: flametree
 title: Flametree
 headline: SEO and GEO for a banking AI platform
-summary: "Case study: SEO and GEO for a banking AI platform entering Mexico — query structure, audit findings, bilingual briefs, and AI visibility."
+cardResult: "15 → 80 monthly AI referral visits in the first three months"
+summary: "SEO and GEO case study for a banking AI platform entering Mexico: query structure, audit findings, bilingual briefs, and AI visibility."
 disciplines: [digital]
 topics: [SEO, GEO, Technical SEO, AI visibility]
 sector: AI platform for banks
@@ -37,7 +38,7 @@ claims:
 featured: false
 order: 100
 draft: false
-contribution: "I conducted technical audits of the main website and documentation, and prepared requirements for the English and Spanish page migration. I compared server-side and browser rendering, assessed indexability, language annotations and canonical URLs. I prepared a URL migration map and specifications for redirects, 404 errors and duplicate pages. Following implementation, I performed technical rechecks and developed performance recommendations.\\n\\nI worked as part of the team as a Middle SEO Specialist."
+contribution: "I worked as part of the team, auditing the main website and documentation and prepared requirements for the English and Spanish page migration.\\nI checked rendering, indexability, language annotations, and canonical URLs.\\nI mapped URL migration and prepared specifications for redirects, 404 errors, and duplicate pages.\\nI rechecked implementation and prepared performance recommendations."
 ---
 
 ## Project task
@@ -53,7 +54,7 @@ Flametree develops AI agents for banks and entered Mexico as its first Latin Ame
 
 ## Result
 
-During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. By the end of October, the team had logged 26 distinct live placements across 24 external platforms. Sales and inquiry figures are not stated in the case.
+AI-assistant referrals grew from **15 to 80 monthly visits in the first three months**; the period and traffic source are project-level measurements.
 
 ## Confirmation
 

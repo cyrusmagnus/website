@@ -5,12 +5,12 @@ slug: drivo
 title: Drivo
 headline: GEO for local car-rental searches
 summary: "Case study: GEO and local SEO for a New York car-rental service — AI recommendations, ≈700 visits per month from AI assistants, and Search Console totals."
-cardResult: "Top 5 for tracked rental scenarios in New York City"
+cardResult: "Top 5 AI recommendations for tracked rental scenarios in the New York area"
 disciplines: [digital]
 topics: [GEO, Local search, AI visibility, Car rental]
 sector: Car rental
 market: United States · New York area
-period: 2025–2026 · Search Console snapshot 1 January 2027
+period: "2025–2026"
 year: 2026
 role: Middle SEO Specialist on the project team
 color: "#17253F"
@@ -107,7 +107,7 @@ claims:
 featured: true
 order: 100
 draft: false
-contribution: "I prepared structured data specifications for the homepage, car catalogue, blog and five rental locations. I identified broken links and duplicate metadata, analysed Core Web Vitals, and proposed internal linking improvements across articles, catalogue pages and rental locations. For AI search, I developed recommendations on presenting prices, reviews and FAQs, and contributed to updates to llms.txt.\\n\\nI worked as part of the team as a Middle SEO Specialist."
+contribution: "I prepared structured-data specifications for the homepage, car catalogue, blog, and five rental locations.\\nI identified broken links and duplicate metadata, analysed Core Web Vitals, and proposed internal-linking improvements.\\nI prepared AI-search recommendations for prices, reviews, and FAQs, and contributed to llms.txt updates.\\nI worked as part of the team as a Middle SEO Specialist."
 ---
 
 ## Project task
@@ -124,11 +124,7 @@ Drivo operates five rental locations in the New York area: two in Brooklyn and t
 
 ## Result
 
-The Google Search Console snapshot provided on 1 January 2027, with the 16-month filter selected, shows **58.1k clicks**, **4.98M impressions**, CTR **1.2%**, and average position **15** for Google Search (Web, total). The actual available chart periods differ, so the figures are reported as totals for the selected view, not as a claim of Google Search (Web, total) growth.
-
-Google's generative AI features report (beta) shows **2.52k clicks**, **106k impressions**, and CTR **2.4%** over its available period from around 18 May 2026. These are clicks in Google's beta report, not visits from ChatGPT or other AI assistants, and they are not added to the standard Search Console totals.
-
-Recommendations grew in stages. In November 2025, Drivo appeared in AI answers rarely and almost disappeared when the company name was removed from the question. In May–June 2026, it held positions 5–7 in selections for Brooklyn and airport rentals. Follow-up checks then placed Drivo in the top five recommendations for tracked car-rental scenarios in the New York area, most often for Brooklyn and airport pickup. Separately, AI assistants generated about **700 visits per month**, tracked as a separate project-level metric.
+Google Search Console recorded **58.1k clicks** and **4.98M impressions** in the selected 16-month view; its generative AI features report recorded **2.52k clicks** and **106k impressions**, a subset of Web Search traffic. Separately, tracked New York rental scenarios reached top-five AI recommendations, with about **700 visits per month from AI assistants**.
 
 ## Confirmation
 

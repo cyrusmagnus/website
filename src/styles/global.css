@@ -76,6 +76,7 @@
   --line: rgb(13 13 12 / 0.13);
   --line-strong: rgb(13 13 12 / 0.3);
   --signal: #ff4f1a;
+  --interactive: #b43414;
 
   --header-h: 4.5rem;
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
@@ -93,6 +94,7 @@
   --ink: #f3f1ec;
   --ink-2: #cfccc5;
   --mute: #9b9891;
+  --interactive: #f3f1ec;
   --line: rgb(243 241 236 / 0.14);
   --line-strong: rgb(243 241 236 / 0.32);
   color-scheme: dark;
@@ -112,6 +114,7 @@
   --line: rgb(251 250 247 / 0.22);
   --line-strong: rgb(251 250 247 / 0.45);
   --paper: var(--tint);
+  --interactive: var(--ink);
 }
 .on-tint.ink-dark {
   --ink: #0d0d0c;
@@ -120,6 +123,7 @@
   --line: rgb(13 13 12 / 0.18);
   --line-strong: rgb(13 13 12 / 0.4);
   --paper: var(--tint);
+  --interactive: var(--ink);
 }
 
 @layer base {
@@ -284,7 +288,7 @@
   .link-under:focus-visible {
     background-size: 100% 1px;
     background-position-x: 0;
-    color: var(--signal);
+    color: var(--interactive);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -292,13 +296,13 @@
     .link:hover {
       background-size: 100% 1px;
       background-position-x: 0;
-      color: var(--signal);
+      color: var(--interactive);
     }
 
     .link-under:hover {
       background-size: 0 1px;
       background-position-x: 100%;
-      color: var(--signal);
+      color: var(--interactive);
     }
   }
 
@@ -579,7 +583,8 @@
     }
 
     .group:hover .zoom-img,
-    .group:focus-visible .zoom-img {
+    .group:focus-visible .zoom-img,
+    .work-card:has(> a:focus-visible) .zoom-img {
       transform: none;
     }
   }

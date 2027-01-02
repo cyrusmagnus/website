@@ -83,7 +83,11 @@ const historical = resultAttribution === "project-before-participation";
       transform var(--dur-ui) var(--ease-ui);
   }
 
-  .group:focus-visible .card-dot {
+  .work-card:has(> a:focus-visible) .zoom-img {
+    transform: scale(1.04);
+  }
+
+  .work-card:has(> a:focus-visible) .card-dot {
     opacity: 1;
     transform: none;
   }

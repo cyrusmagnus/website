@@ -47,7 +47,6 @@ const share = await getImage({ src: data.cover, width: 1200 });
 const [paired, ...wide] = data.stills;
 
 const facts = [
-  { label: getUiText(locale, "work.case.client"), value: data.title },
   { label: getUiText(locale, "work.case.sector"), value: data.sector },
   { label: getUiText(locale, "work.case.market"), value: data.market },
   {
@@ -63,6 +62,7 @@ const facts = [
 const measuredClaims = data.claims.filter((claim) => claim.status === "measured-seo-result");
 const otherClaims = data.claims.filter((claim) => claim.status !== "measured-seo-result");
 const historicalResults = data.resultAttribution === "project-before-participation";
+const contributionItems = data.contribution?.split("\\n").filter(Boolean) ?? [];
 const nextHistorical = next.data.resultAttribution === "project-before-participation";
 ---
 
@@ -93,8 +93,14 @@ const nextHistorical = next.data.resultAttribution === "project-before-participa
         <span class="mask-line" style="--i:1"><span>{data.title}</span></span>
       </h1>
       <p class="subhead rise mt-4 text-[clamp(1.25rem,0.9rem+1.4vw,2.25rem)]" style="--i:2">{data.headline}</p>
+      {data.cardResult && !historicalResults && (
+        <p class="rise mt-5 max-w-[60ch] text-base font-semibold" style="--i:3">
+          <span class="meta">{getUiText(locale, "work.card.result")}: </span>{data.cardResult}
+          <span class="mt-1 block text-sm font-normal text-ink-2">{getUiText(locale, "work.case.role")}: {data.role}</span>
+        </p>
+      )}
 
-      <div class="rise mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-10 lg:grid-cols-12" style="--i:3">
+      <div class="rise mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-10 lg:grid-cols-12" style="--i:4">
         <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-3">
           {
             facts.map((fact) => (
@@ -149,9 +155,9 @@ const nextHistorical = next.data.resultAttribution === "project-before-participa
           <h2 id="contribution-title" class="display display-lg">
             {getUiText(locale, "work.case.contribution")}
           </h2>
-          <div class="prose case-prose mt-8 max-w-[44rem]">
-            {data.contribution.split("\\n\\n").map((paragraph) => <p>{paragraph}</p>)}
-          </div>
+          <ul class="prose case-prose mt-8 max-w-[44rem] grid gap-3">
+            {contributionItems.map((item) => <li>{item}</li>)}
+          </ul>
         </section>
       )
     }
