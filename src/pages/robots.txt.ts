@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 
 export function GET() {
   const sitemap = siteConfig.siteUrl
-    ? `Sitemap: ${new URL("/sitemap-index.xml", siteConfig.siteUrl).toString()}\n`
+    ? `Sitemap: ${new URL("/sitemap.xml", siteConfig.siteUrl).toString()}\n`
     : "";
 
   return new Response(`User-agent: *\nAllow: /\n${sitemap}`, {

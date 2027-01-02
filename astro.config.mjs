@@ -21,7 +21,8 @@ export default defineConfig({
       ? [
           sitemap({
             /* The journal is closed: exclude /journal/, /en/journal/ and nested routes. */
-            filter: (page) => !/^\/(en\/)?(journal(\/|$)|rss\.xml)/.test(new URL(page).pathname),
+            filter: (page) =>
+              !/^\/(en\/)?(journal(\/|$)|rss\.xml|404\/?$)/.test(new URL(page).pathname),
           }),
         ]
       : []),

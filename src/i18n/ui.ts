@@ -121,9 +121,9 @@ const en = {
   "contact.demoNotice": "Demo form: messages are not sent until a form endpoint is set.",
 
   "errors.notFound": "Page not found.",
-  "errors.notFoundTitle": "Lost the light.",
+  "errors.notFoundTitle": "404 — Page not found",
   "errors.notFoundDescription":
-    "This page has moved or never existed. The work is still where it always was.",
+    "This page may have been moved or removed. Return to the homepage or explore my case studies.",
 } as const;
 
 type UiKey = keyof typeof en;
@@ -251,9 +251,9 @@ const ru: UiDictionary = {
     "Демонстрационная форма: сообщения не отправляются, пока не настроен обработчик.",
 
   "errors.notFound": "Страница не найдена.",
-  "errors.notFoundTitle": "Похоже, свет потерялся.",
+  "errors.notFoundTitle": "404 — Страница не найдена",
   "errors.notFoundDescription":
-    "Эта страница была перемещена или никогда не существовала. Кейсы по-прежнему на месте.",
+    "Возможно, страница была перемещена или удалена. Вернитесь на главную или посмотрите мои кейсы.",
 };
 
 export const UI_TRANSLATIONS = {

@@ -87,7 +87,7 @@ const schema = structuredData ?? (includeSiteSchema ? websiteSchema(locale, orig
     {canonical && <link rel="canonical" href={canonical} />}
     {prevUrl && origin && <link rel="prev" href={new URL(prevUrl, origin).toString()} />}
     {nextUrl && origin && <link rel="next" href={new URL(nextUrl, origin).toString()} />}
-    {siteConfig.siteUrl && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {siteConfig.siteUrl && <link rel="sitemap" href="/sitemap.xml" />}
     {LOCALES.map((alternateLocale) => {
       const path = alternates?.[alternateLocale];
       return !noindex && path && origin ? <link rel="alternate" hreflang={alternateLocale} href={new URL(path, origin).toString()} /> : null;

@@ -1,0 +1,30 @@
+---
+import Button from "@/components/ui/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteRoutes } from "@/config/routes";
+import { getUiText } from "@/i18n/utils";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const title = getUiText(locale, "errors.notFoundTitle");
+const description = getUiText(locale, "errors.notFoundDescription");
+---
+
+<BaseLayout locale={locale} title={title} description={description} noindex>
+  <section class="shell flex min-h-svh flex-col justify-end pt-(--header-h) pb-[clamp(3rem,8vw,7rem)]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>{title}</span></span>
+    </h1>
+    <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--i:4">
+      <p class="lead max-w-[34ch]">{description}</p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={siteRoutes.home[locale]!} label={getUiText(locale, "common.backHome")} />
+        <Button href={siteRoutes.work[locale]!} label={getUiText(locale, "common.seeWork")} variant="ghost" arrow={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

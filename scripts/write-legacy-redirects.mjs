@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const redirects = [
@@ -68,4 +68,29 @@ for (const [collection, route] of [["work", "work"]]) {
 const lines = [...new Map(redirects.map((redirect) => [redirect[0], redirect])).values()].map(
   ([from, to, status]) => `${from} ${to} ${status}`,
 );
-await writeFile(join("dist", "_redirects"), `${lines.join("\n")}\n`);
+const dist = "dist";
+const sitemapIndex = join(dist, "sitemap-index.xml");
+try {
+  await stat(sitemapIndex);
+  await copyFile(sitemapIndex, join(dist, "sitemap.xml"));
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
+const localized404Directory = join(dist, "en", "404");
+const localized404Index = join(localized404Directory, "index.html");
+try {
+  await stat(localized404Index);
+  await mkdir(join(dist, "en"), { recursive: true });
+  await rename(localized404Index, join(dist, "en", "404.html"));
+  await rm(localized404Directory, { recursive: true, force: true });
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+  try {
+    await stat(join(dist, "en", "404.html"));
+  } catch {
+    throw new Error("Astro did not generate dist/en/404.html or dist/en/404/index.html");
+  }
+}
+
+await writeFile(join(dist, "_redirects"), `${lines.join("\n")}\n`);
