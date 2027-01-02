@@ -107,13 +107,8 @@ claims:
 featured: true
 order: 100
 draft: false
+contribution: "I prepared structured data specifications for the homepage, car catalogue, blog and five rental locations. I identified broken links and duplicate metadata, analysed Core Web Vitals, and proposed internal linking improvements across articles, catalogue pages and rental locations. For AI search, I developed recommendations on presenting prices, reviews and FAQs, and contributed to updates to llms.txt.\\n\\nI worked as part of the team as a Middle SEO Specialist."
 ---
-
-## My contribution
-
-I prepared structured data specifications for the homepage, car catalogue, blog and five rental locations. I identified broken links and duplicate metadata, analysed Core Web Vitals, and proposed internal linking improvements across articles, catalogue pages and rental locations. For AI search, I developed recommendations on presenting prices, reviews and FAQs, and contributed to updates to llms.txt.
-
-I worked as part of the team as a Middle SEO Specialist.
 
 ## Project task
 

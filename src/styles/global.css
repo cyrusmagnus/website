@@ -151,6 +151,10 @@
     border-radius: 2px;
   }
 
+  .on-tint.ink-light :focus-visible {
+    outline-color: var(--ink);
+  }
+
   h1,
   h2,
   h3,

@@ -28,6 +28,8 @@ const work = defineCollection({
       /** Existing site taxonomy; SEO topics can be supplied without changing its filters. */
       disciplines: z.array(z.enum(disciplineKeys)).min(1),
       topics: z.array(z.string().trim().min(1)).default([]),
+      /** Localized individual contribution, shown before the cover when applicable. */
+      contribution: z.string().optional(),
       /** Optional facts remain absent until confirmed; values are localized with this entry. */
       sector: z.string().optional(),
       market: z.string().optional(),

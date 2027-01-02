@@ -37,13 +37,8 @@ claims:
 featured: false
 order: 100
 draft: false
+contribution: "I conducted technical audits of the main website and documentation, and prepared requirements for the English and Spanish page migration. I compared server-side and browser rendering, assessed indexability, language annotations and canonical URLs. I prepared a URL migration map and specifications for redirects, 404 errors and duplicate pages. Following implementation, I performed technical rechecks and developed performance recommendations.\\n\\nI worked as part of the team as a Middle SEO Specialist."
 ---
-
-## My contribution
-
-I conducted technical audits of the main website and documentation, and prepared requirements for the English and Spanish page migration. I compared server-side and browser rendering, assessed indexability, language annotations and canonical URLs. I prepared a URL migration map and specifications for redirects, 404 errors and duplicate pages. Following implementation, I performed technical rechecks and developed performance recommendations.
-
-I worked as part of the team as a Middle SEO Specialist.
 
 ## Project task
 
@@ -58,7 +53,7 @@ Flametree develops AI agents for banks and entered Mexico as its first Latin Ame
 
 ## Result
 
-During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. By October, the team had published 26 unique placements across 24 external platforms. Sales and inquiry figures are not stated in the case.
+During the first three months of the project team's work, visits from AI assistants grew from 15 to 80 per month. By the end of October, the team had logged 26 distinct live placements across 24 external platforms. Sales and inquiry figures are not stated in the case.
 
 ## Confirmation
 

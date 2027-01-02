@@ -143,6 +143,18 @@ const nextHistorical = next.data.resultAttribution === "project-before-participa
         </section>
       )
     }
+    {
+      data.contribution && !historicalResults && (
+        <section class="shell case-section" aria-labelledby="contribution-title">
+          <h2 id="contribution-title" class="display display-lg">
+            {getUiText(locale, "work.case.contribution")}
+          </h2>
+          <div class="prose case-prose mt-8 max-w-[44rem]">
+            {data.contribution.split("\\n\\n").map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </section>
+      )
+    }
   </header>
 
   <div class="case-cover" style={`--tint:${data.color}`}>
@@ -154,8 +166,8 @@ const nextHistorical = next.data.resultAttribution === "project-before-participa
       <Image
         src={data.cover}
         alt={data.coverAlt}
-        widths={[800, 1400, 2000, 2400]}
-        sizes="100vw"
+        widths={[400, 800, 840]}
+        sizes="(min-width: 920px) 840px, calc(100vw - clamp(2rem, 0.8rem + 5.2vw, 5rem))"
         loading="eager"
         fetchpriority="high"
       />
@@ -324,7 +336,15 @@ const nextHistorical = next.data.resultAttribution === "project-before-participa
   }
 
   .cover-frame {
+    width: min(100%, 840px);
+    margin-inline: auto;
     border-radius: var(--radius);
+  }
+
+  .cover-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .case-prose :global(h2:first-child) {
